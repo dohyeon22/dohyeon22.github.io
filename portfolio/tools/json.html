@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔧 JSON 포맷터 | 20s-build tools</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--bg:#090a10;--bg2:#10121b;--card:#161824;--card2:#1c1f2e;--border:#262a3d;--accent:#7c6cff;--accent2:#ff6584;--accent3:#38bdf8;--text:#eef0f8;--text2:#9ba1bd;--radius:16px;--transition:.22s ease;--mono:'JetBrains Mono','Cascadia Code','Fira Code','Courier New',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+nav{border-bottom:1px solid var(--border);background:rgba(9,10,16,.9);backdrop-filter:blur(18px);padding:14px 0;position:sticky;top:0;z-index:10}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--text);text-decoration:none}.accent{color:var(--accent)}
+.back-btn{background:rgba(124,108,255,.12);border:1px solid rgba(124,108,255,.28);color:#c4b5fd;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all var(--transition)}
+.back-btn:hover{background:var(--accent);color:#fff}
+
+.app{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;min-height:0}
+.toolbar{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--border);background:rgba(13,17,27,.7);flex-wrap:wrap}
+.tbtn{font-family:inherit;font-size:.78rem;font-weight:600;padding:7px 16px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;transition:all var(--transition)}
+.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+.tbtn.primary{background:rgba(124,108,255,.14);border-color:rgba(124,108,255,.4);color:#c4b5fd}
+.tbtn.primary:hover{background:rgba(124,108,255,.25)}
+.status{font-size:.74rem;padding:5px 12px;border-radius:999px;margin-left:auto;border:1px solid}
+.ok{background:rgba(124,108,255,.1);color:#c4b5fd;border-color:rgba(124,108,255,.3)}
+.err{background:rgba(255,101,132,.1);color:var(--accent2);border-color:rgba(255,101,132,.3)}
+.indent-sel{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:7px 10px;border-radius:8px;font-family:inherit;font-size:.76rem;cursor:pointer;outline:none}
+
+.pane{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--border)}
+.pane:last-child{border-right:none}
+.pane-hdr{padding:10px 16px;border-bottom:1px solid var(--border);font-size:.72rem;font-weight:700;color:var(--text2);letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;background:rgba(13,17,27,.5)}
+.cpbtn{font-family:inherit;font-size:.7rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;transition:.15s}
+.cpbtn:hover{border-color:var(--accent);color:var(--accent)}
+textarea{flex:1;width:100%;background:transparent;border:none;color:var(--text);padding:16px;font-family:var(--mono);font-size:.82rem;resize:none;outline:none;line-height:1.65}
+textarea::placeholder{color:var(--text2)}
+.output{flex:1;overflow:auto;padding:16px;font-family:var(--mono);font-size:.82rem;line-height:1.65;white-space:pre;word-break:break-all}
+
+/* syntax */
+.jk{color:#93c5fd}.js{color:#a5f3fc}.jn{color:#fb7185}.jb{color:#86efac}.jnull{color:var(--text2);opacity:.6}
+
+@media(max-width:680px){.app{grid-template-columns:1fr;grid-template-rows:auto 240px 1fr}.pane{border-right:none;border-bottom:1px solid var(--border)}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">20s<span class="accent">-build</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ JSON 포맷터</span></a>
+    <a href="index.html" class="back-btn">← 툴 목록</a>
+  </div>
+</nav>
+
+<div class="app">
+  <div class="toolbar">
+    <button class="tbtn primary" onclick="fmt()">⚡ 포맷</button>
+    <button class="tbtn" onclick="minify()">📦 압축</button>
+    <button class="tbtn" onclick="sortKeys()">🔤 키 정렬</button>
+    <button class="tbtn" onclick="document.getElementById('inp').value='';render('')">🗑 초기화</button>
+    <select class="indent-sel" id="indSel" onchange="fmt()">
+      <option value="2">들여쓰기 2칸</option>
+      <option value="4">들여쓰기 4칸</option>
+      <option value="tab">탭</option>
+    </select>
+    <span class="status ok" id="st">준비</span>
+  </div>
+
+  <div class="pane">
+    <div class="pane-hdr"><span>INPUT</span></div>
+    <textarea id="inp" placeholder='{"name":"20s-build","tools":13,"active":true}' oninput="onInput(this.value)" spellcheck="false"></textarea>
+  </div>
+
+  <div class="pane">
+    <div class="pane-hdr"><span>OUTPUT</span><button class="cpbtn" onclick="cpOut()">복사</button></div>
+    <div class="output" id="out"></div>
+  </div>
+</div>
+
+<script>
+let parsed=null;
+function indent(){const v=document.getElementById('indSel').value;return v==='tab'?'\t':parseInt(v)}
+function onInput(v){if(!v.trim()){render('');setSt('준비','ok');parsed=null;return}try{parsed=JSON.parse(v);setSt('✓ 유효한 JSON','ok')}catch(e){setSt('✗ '+e.message.slice(0,55),'err');parsed=null}}
+function fmt(){const v=document.getElementById('inp').value.trim();if(!v)return;try{parsed=JSON.parse(v);render(JSON.stringify(parsed,null,indent()));setSt('✓ 포맷 완료','ok')}catch(e){setSt('✗ '+e.message.slice(0,55),'err')}}
+function minify(){if(!parsed)return;const o=JSON.stringify(parsed);document.getElementById('out').textContent=o;setSt('✓ 압축: '+o.length+'자','ok')}
+function sortKeys(){if(!parsed)return;parsed=srt(parsed);render(JSON.stringify(parsed,null,indent()));setSt('✓ 키 정렬 완료','ok')}
+function srt(o){if(Array.isArray(o))return o.map(srt);if(o&&typeof o==='object'){const r={};Object.keys(o).sort().forEach(k=>r[k]=srt(o[k]));return r}return o}
+function hl(s){return s.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*):)/g,'<span class="jk">$1</span>').replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*")/g,'<span class="js">$1</span>').replace(/\b(-?\d+\.?\d*([eE][+-]?\d+)?)\b/g,'<span class="jn">$1</span>').replace(/\b(true|false)\b/g,'<span class="jb">$1</span>').replace(/\bnull\b/g,'<span class="jnull">null</span>')}
+function render(s){const el=document.getElementById('out');if(!s){el.innerHTML='';return}el.innerHTML=hl(s.replace(/</g,'&lt;').replace(/>/g,'&gt;'))}
+function setSt(m,c){const el=document.getElementById('st');el.textContent=m;el.className='status '+c}
+function cpOut(){const t=document.getElementById('out').textContent;if(t)navigator.clipboard.writeText(t).then(()=>setSt('✓ 복사됨','ok'))}
+
+document.getElementById('inp').value='{"name":"20s-build","tools":["JSON포맷터","비밀번호생성기","뽀모도로"],"year":2026,"active":true,"links":{"portfolio":"https://dohyeon22.github.io/portfolio/"}}';
+fmt();
+</script>
+</body>
+</html>
