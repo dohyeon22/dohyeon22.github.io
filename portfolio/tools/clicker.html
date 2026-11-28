@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🖱️ 오토클리커 | 20s-build tools</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--bg:#090a10;--bg2:#10121b;--card:#161824;--card2:#1c1f2e;--border:#262a3d;--accent:#7c6cff;--accent2:#ff6584;--accent3:#38bdf8;--text:#eef0f8;--text2:#9ba1bd;--radius:16px;--transition:.22s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+nav{position:sticky;top:0;z-index:100;padding:14px 0;backdrop-filter:blur(18px);background:rgba(9,10,16,.85);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.5px}
+.accent{color:var(--accent)}
+.back-btn{background:rgba(124,108,255,.12);border:1px solid rgba(124,108,255,.28);color:#c4b5fd;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all var(--transition)}
+.back-btn:hover{background:var(--accent);color:#fff}
+main{flex:1;max-width:900px;margin:0 auto;padding:48px 24px;width:100%;display:flex;flex-direction:column;gap:32px}
+.page-header h1{font-size:1.8rem;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+.page-header p{color:var(--text2);font-size:.9rem}
+
+/* stats strip */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;transition:all var(--transition)}
+.s-val{font-size:2rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:4px}
+.s-label{font-size:.74rem;color:var(--text2)}
+
+/* click zone */
+.click-zone{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:48px 32px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;user-select:none;transition:all var(--transition);position:relative;overflow:hidden;text-align:center}
+.click-zone::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,108,255,.04),transparent);opacity:0;transition:var(--transition)}
+.click-zone:hover{border-color:rgba(124,108,255,.55);background:var(--card2)}
+.click-zone:hover::before{opacity:1}
+.click-zone:active{transform:scale(.98);border-color:var(--accent);box-shadow:0 0 40px rgba(124,108,255,.2)}
+.click-count{font-size:5rem;font-weight:900;color:var(--accent);line-height:1;transition:transform .08s;text-shadow:0 0 40px rgba(124,108,255,.3)}
+.click-count.pop{transform:scale(1.1)}
+.click-hint{font-size:.82rem;color:var(--text2)}
+.cps-num{font-size:1.1rem;font-weight:700;color:var(--text2)}
+
+/* modes */
+.modes-row{display:flex;gap:8px;flex-wrap:wrap}
+.mode-btn{background:transparent;border:1px solid var(--border);color:var(--text2);padding:8px 20px;border-radius:999px;font-size:.82rem;font-weight:500;cursor:pointer;transition:all var(--transition);font-family:inherit}
+.mode-btn:hover{border-color:var(--accent);color:var(--text)}
+.mode-btn.active{background:rgba(124,108,255,.14);border-color:rgba(124,108,255,.5);color:#c4b5fd}
+
+/* challenge */
+.challenge-bar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 24px;display:none}
+.challenge-bar.show{display:block}
+.bar-label{font-size:.82rem;color:var(--text2);margin-bottom:10px}
+.bar-track{height:6px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:999px;width:0;transition:.08s}
+
+/* controls */
+.ctrl-row{display:flex;gap:12px}
+.btn{font-family:inherit;font-size:.88rem;font-weight:700;padding:12px 28px;border-radius:12px;border:none;cursor:pointer;transition:all var(--transition)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{box-shadow:0 4px 24px rgba(124,108,255,.5);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+
+/* ripple */
+.ripple{position:absolute;border-radius:50%;background:rgba(124,108,255,.35);transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(5);opacity:0}}
+@media(max-width:600px){.stats-strip{grid-template-columns:repeat(2,1fr)}.s-val{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">20s<span class="accent">-build</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ 오토클리커</span></a>
+    <a href="index.html" class="back-btn">← 툴 목록</a>
+  </div>
+</nav>
+<main>
+  <div class="page-header">
+    <h1>🖱️ 오토클리커 카운터</h1>
+    <p>클릭 속도·횟수 카운터 — CPS 실시간 측정 · 챌린지 모드</p>
+  </div>
+
+  <div class="stats-strip">
+    <div class="s-card"><div class="s-val" id="s-cnt">0</div><div class="s-label">총 클릭</div></div>
+    <div class="s-card"><div class="s-val" id="s-cps">0.0</div><div class="s-label">현재 CPS</div></div>
+    <div class="s-card"><div class="s-val" id="s-max">0.0</div><div class="s-label">최고 CPS</div></div>
+    <div class="s-card"><div class="s-val" id="s-sess">0</div><div class="s-label">경과 시간(s)</div></div>
+  </div>
+
+  <div class="click-zone" id="zone">
+    <div class="click-count" id="cnt">0</div>
+    <div class="cps-num" id="cpsLive">CPS: 0.00</div>
+    <div class="click-hint">여기를 클릭하세요</div>
+  </div>
+
+  <div class="modes-row">
+    <button class="mode-btn active" data-m="free">자유 모드</button>
+    <button class="mode-btn" data-m="5">5초 챌린지</button>
+    <button class="mode-btn" data-m="10">10초 챌린지</button>
+    <button class="mode-btn" data-m="30">30초 챌린지</button>
+  </div>
+
+  <div class="challenge-bar" id="chalBar">
+    <div class="bar-label" id="chalLabel">남은 시간: 10.0s</div>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+
+  <div class="ctrl-row">
+    <button class="btn btn-primary" id="startBtn">▶ 시작</button>
+    <button class="btn btn-ghost" id="resetBtn">↺ 리셋</button>
+  </div>
+</main>
+<script>
+let count=0,maxCps=0,totalClicks=0,sessStart=null,sessTimer=null;
+let mode='free',chalDur=10000,chalRunning=false,chalTimer=null,chalStart=null;
+let cpsWin=[],cpsTimer=null;
+
+const zone=document.getElementById('zone');
+const cntEl=document.getElementById('cnt');
+const cpsLive=document.getElementById('cpsLive');
+const startBtn=document.getElementById('startBtn');
+const chalBar=document.getElementById('chalBar');
+const chalLabel=document.getElementById('chalLabel');
+const barFill=document.getElementById('barFill');
+
+function ripple(e){
+  const r=document.createElement('span');r.className='ripple';
+  const rect=zone.getBoundingClientRect();
+  const s=Math.max(rect.width,rect.height)/2;
+  r.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-rect.left-s/2}px;top:${e.clientY-rect.top-s/2}px`;
+  zone.appendChild(r);setTimeout(()=>r.remove(),500);
+}
+
+function updateCps(){
+  const now=Date.now();
+  cpsWin=cpsWin.filter(t=>now-t<1000);
+  const cps=cpsWin.length;
+  cpsLive.textContent=`CPS: ${cps.toFixed(2)}`;
+  document.getElementById('s-cps').textContent=cps.toFixed(1);
+  if(cps>maxCps){maxCps=cps;document.getElementById('s-max').textContent=maxCps.toFixed(1)}
+}
+
+zone.addEventListener('click',e=>{
+  if(mode!=='free'&&!chalRunning)return;
+  ripple(e);
+  count++;totalClicks++;
+  cntEl.textContent=count;
+  document.getElementById('s-cnt').textContent=totalClicks;
+  cntEl.classList.remove('pop');void cntEl.offsetWidth;cntEl.classList.add('pop');
+  cpsWin.push(Date.now());updateCps();
+  if(!sessStart){sessStart=Date.now();sessTimer=setInterval(()=>document.getElementById('s-sess').textContent=Math.floor((Date.now()-sessStart)/1000),500)}
+  if(mode!=='free'&&chalRunning){barFill.style.width=Math.min((Date.now()-chalStart)/chalDur*100,100)+'%'}
+});
+
+document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');mode=b.dataset.m;
+  if(mode==='free'){chalBar.classList.remove('show');startBtn.textContent='▶ 시작'}
+  else{chalDur=parseInt(mode)*1000;chalBar.classList.add('show');chalLabel.textContent=`남은 시간: ${mode}s`;barFill.style.width='0';startBtn.textContent='▶ 챌린지 시작'}
+  resetAll();
+}));
+
+startBtn.addEventListener('click',()=>{
+  if(mode==='free'){resetAll();return}
+  if(chalRunning)return;
+  resetAll();chalRunning=true;chalStart=Date.now();
+  startBtn.textContent='⏳ 진행중...';
+  chalTimer=setInterval(()=>{
+    const left=(chalDur-(Date.now()-chalStart))/1000;
+    if(left<=0){clearInterval(chalTimer);chalRunning=false;chalLabel.textContent=`완료! ${count}클릭 · avg ${(count/(chalDur/1000)).toFixed(2)} CPS`;barFill.style.width='100%';startBtn.textContent='▶ 다시 시작';return}
+    chalLabel.textContent=`남은 시간: ${left.toFixed(1)}s`;
+    barFill.style.width=((1-left/(chalDur/1000))*100)+'%';
+  },50);
+});
+
+document.getElementById('resetBtn').addEventListener('click',resetAll);
+
+function resetAll(){
+  count=0;cntEl.textContent='0';cpsLive.textContent='CPS: 0.00';
+  cpsWin=[];chalRunning=false;
+  clearInterval(chalTimer);clearInterval(sessTimer);
+  sessStart=null;document.getElementById('s-sess').textContent='0';
+  document.getElementById('s-cps').textContent='0.0';
+  if(mode!=='free'){chalLabel.textContent=`남은 시간: ${mode}s`;barFill.style.width='0';startBtn.textContent='▶ 챌린지 시작'}
+  else startBtn.textContent='▶ 시작';
+}
+setInterval(updateCps,100);
+</script>
+</body>
+</html>
