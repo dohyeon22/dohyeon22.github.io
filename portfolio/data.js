@@ -13,14 +13,18 @@ window.PORTFOLIO_SEED = {
     "skills": [
       "Python",
       "Playwright",
-      "Gemini API",
-      "Blogger API v3",
-      "YouTube Data API",
       "FastAPI",
       "SQLite",
       "Oracle Cloud (ARM64)",
-      "Linux Cron & Nginx",
+      "Nginx · HTTPS",
+      "Linux Cron · Systemd",
+      "Hermes Agent (68 Skills)",
+      "Discord Bot Gateway",
+      "MCP (GitHub · Notion · WP · Gumroad)",
+      "Multi-LLM Routing",
       "AI Agent Harness",
+      "Gemini · OpenAI API",
+      "Blogger · YouTube API",
       "OAuth2",
       "Tkinter GUI"
     ]
@@ -43,11 +47,78 @@ window.PORTFOLIO_SEED = {
     {
       "id": "server-harness",
       "title": "24시간 서버 + AI 하네스 구축",
-      "description": "오라클 클라우드(ARM64) 등 상시 서버에 다중 AI 라우팅, 비용 가드, 헬스체크, 자동 백업 하네스 구축.",
+      "description": "오라클 클라우드(ARM64) 등 상시 서버에 디스코드 원격 관제, MCP 연동, 비용 가드, 헬스체크, 자동 백업 하네스 구축.",
       "price": "기능별 협의",
-      "tags": ["Oracle Cloud", "AI Harness", "FastAPI", "Cron"]
+      "tags": ["Oracle Cloud", "Discord Bot", "MCP", "AI Harness"]
     }
   ],
+  "architecture": {
+    "title": "기반 기술 & 24시간 운영 구조",
+    "subtitle": "겉으로 보이는 화면 뒤에서 실제로 시스템을 멈추지 않게 받쳐주는 핵심 기술 스택을 알기 쉽게 정리했습니다.",
+    "pillars": [
+      {
+        "icon": "☁️",
+        "title": "오라클 클라우드 24시간 무인 서버",
+        "plain": "PC를 꺼도 365일 멈추지 않고 돌아가는 전용 리눅스 클라우드 서버와 보안 웹 환경을 직접 구축합니다.",
+        "specs": [
+          "Oracle Cloud ARM64 (Ubuntu)",
+          "Nginx 리버스 프록시",
+          "Let's Encrypt SSL (HTTPS)",
+          "FastAPI + Uvicorn (/hub/)",
+          "systemd · Watchdog 자동 복구"
+        ]
+      },
+      {
+        "icon": "💬",
+        "title": "디스코드 원격 에이전트 관제 (Hermes)",
+        "plain": "외부에서도 디스코드 채팅방에서 명령하면 서버 AI가 68개 모듈형 스킬을 선택해 실행하고 결과를 보고합니다.",
+        "specs": [
+          "Hermes Gateway (Discord 상시 연결)",
+          "18개 분야 68개 모듈형 AI 스킬",
+          "Holographic 장기 기억 + FTS5 검색",
+          "무한루프·중복응답 방지 가드레일",
+          "원격 크론 스케줄 & 상태 알림"
+        ]
+      },
+      {
+        "icon": "🔌",
+        "title": "외부 서비스 표준 연결 (MCP 4종)",
+        "plain": "AI가 코드만 짜는 데 그치지 않고 GitHub 배포, 노션 문서, 워드프레스, 디지털 상품 플랫폼까지 직접 연결합니다.",
+        "specs": [
+          "GitHub MCP (코드 커밋 · Pages 배포)",
+          "Notion MCP (문서 · DB 자동화)",
+          "WordPress MCP (블로그 발행 연동)",
+          "Gumroad MCP (디지털 상품 연동)"
+        ]
+      },
+      {
+        "icon": "🛡️",
+        "title": "AI 하네스 안전장치 & 무중단 백업",
+        "plain": "AI가 비용을 과다 사용하거나 잘못된 글을 올리지 못하게 중간에서 검수·차단하고 매일 새벽 자동으로 백업합니다.",
+        "specs": [
+          "다중 AI 라우팅 + 비용 잠금(Cost Guard)",
+          "429 장애 쿨다운 · 중복 실행 차단",
+          "블로그 SEO·보안 / FFprobe 영상 검증",
+          "매일 04:00 SQLite 무결성 핫 스냅샷",
+          "다른 AI용 인수인계서(HANDOFF) 자동 생성"
+        ]
+      }
+    ],
+    "skill_groups": [
+      {
+        "name": "수익화 · 콘텐츠 · SNS",
+        "items": ["aihub-autopilot", "aihub-monetize", "blog-seo-magnet", "social-media", "media", "creative"]
+      },
+      {
+        "name": "AI 에이전트 · 하네스",
+        "items": ["autonomous-ai-agents", "harness-operations", "aihub-master", "research", "note-taking"]
+      },
+      {
+        "name": "서버 · 개발 · 보안",
+        "items": ["devops", "software-development", "security", "web", "productivity", "email", "apple"]
+      }
+    ]
+  },
   "projects": [
     {
       "id": 1,
@@ -90,14 +161,14 @@ window.PORTFOLIO_SEED = {
     {
       "id": 3,
       "title": "AI-HUB 멀티 모델 하네스 & 서버 관제탑",
-      "description": "여러 AI 모델(ChatGPT·Claude·Gemini·Hermes)이 협업해도 깨지지 않도록 프로바이더 쿨다운, 비용 가드, SEO/영상 품질 게이트, DB 스냅샷, 인계 브리프를 자동 관리하는 중앙 하네스.",
-      "tech": ["Python", "FastAPI", "SQLite", "Hermes Agent", "Nginx HTTPS", "GitHub MCP"],
+      "description": "여러 AI 모델(ChatGPT·Claude·Gemini·Hermes)이 협업해도 깨지지 않도록 디스코드 게이트웨이, MCP 4종, 비용 가드, SEO/영상 품질 게이트, DB 스냅샷, 인계 브리프를 자동 관리하는 중앙 하네스.",
+      "tech": ["Python", "FastAPI", "SQLite", "Hermes Agent", "Discord Bot", "GitHub MCP", "Nginx HTTPS"],
       "status": "완성",
       "category": "AI시스템",
       "highlights": [
-        "프로바이더 장애 감지·쿨다운 & 비용 폭주 차단",
-        "블로그 SEO·HTML 보안 태그 & 쇼츠 FFprobe 검증 게이트",
-        "원클릭 시스템 헬스체크(doctor) & AI 인계서 자동 생성",
+        "디스코드 봇 원격 관제 + 68개 모듈형 스킬 실행",
+        "GitHub·Notion·WordPress·Gumroad MCP 표준 연동",
+        "프로바이더 쿨다운 · 비용 폭주 차단 · SEO/FFprobe 검증",
         "안전 SQLite 스냅샷 백업 & 포트폴리오 자동 동기화"
       ],
       "demo_url": "https://dohyeon-calc.duckdns.org",
