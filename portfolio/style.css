@@ -539,3 +539,88 @@ body {
   .process-step { max-width: 100%; width: 100%; }
   .search-input { width: 100%; }
 }
+
+/* ── 매크로·프로그램 섹션 ───────────────────────────── */
+.prog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.prog-card {
+  background: #12141f;
+  border: 1px solid #1e2035;
+  border-radius: 14px;
+  padding: 20px;
+  transition: border-color .2s, transform .2s;
+}
+.prog-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.prog-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.prog-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+.prog-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e8e8f0;
+}
+.prog-tags { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.ptag {
+  font-size: .72rem;
+  background: #1e2035;
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: 600;
+}
+.prog-desc {
+  font-size: .88rem;
+  color: #888899;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.prog-hotkeys {
+  font-size: .78rem;
+  font-family: 'Consolas', monospace;
+  color: #4cffb0;
+  background: #0d0f1a;
+  border-radius: 7px;
+  padding: 5px 10px;
+  display: inline-block;
+}
+.prog-dl-box {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #12141f;
+  border: 1px solid #1e2035;
+  border-radius: 14px;
+  padding: 18px 24px;
+  flex-wrap: wrap;
+}
+.prog-dl-icon { font-size: 1.8rem; }
+.prog-dl-title { font-size: .9rem; color: #e8e8f0; font-weight: 600; margin-bottom: 4px; }
+.prog-dl-code {
+  font-family: 'Consolas', monospace;
+  font-size: .85rem;
+  color: var(--accent);
+  background: #0d0f1a;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+.prog-dl-btn { margin-left: auto; }
+@media(max-width:600px) {
+  .prog-grid { grid-template-columns: 1fr; }
+  .prog-dl-btn { margin-left: 0; }
+}
