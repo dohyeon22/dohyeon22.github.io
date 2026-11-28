@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📱 QR코드 생성기 | 20s-build tools</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--bg:#090a10;--bg2:#10121b;--card:#161824;--card2:#1c1f2e;--border:#262a3d;--accent:#7c6cff;--text:#eef0f8;--text2:#9ba1bd;--radius:16px;--transition:.22s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+nav{position:sticky;top:0;z-index:100;padding:14px 0;backdrop-filter:blur(18px);background:rgba(9,10,16,.85);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:720px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--text);text-decoration:none}.accent{color:var(--accent)}
+.back-btn{background:rgba(124,108,255,.12);border:1px solid rgba(124,108,255,.28);color:#c4b5fd;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all var(--transition)}
+.back-btn:hover{background:var(--accent);color:#fff}
+main{flex:1;max-width:720px;margin:0 auto;padding:48px 24px;width:100%;display:flex;flex-direction:column;gap:24px}
+.page-header h1{font-size:1.8rem;font-weight:800;margin-bottom:6px}.page-header p{color:var(--text2);font-size:.9rem}
+
+.input-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:16px}
+input[type=text],textarea{width:100%;background:var(--bg2);border:2px solid var(--border);color:var(--text);padding:14px 16px;font-size:.95rem;border-radius:12px;outline:none;font-family:inherit;transition:border-color var(--transition)}
+input[type=text]:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt-label{font-size:.78rem;color:var(--text2);font-weight:600;margin-bottom:8px}
+select{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:11px 12px;font-size:.86rem;border-radius:10px;outline:none;cursor:pointer;font-family:inherit;transition:border-color var(--transition)}
+select:focus{border-color:var(--accent)}
+
+/* qr display */
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+.qr-box{width:240px;height:240px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.qr-box img{width:100%;height:100%;object-fit:contain}
+.qr-placeholder{color:#ccc;font-size:.82rem;text-align:center;padding:20px}
+.qr-actions{display:flex;gap:12px}
+.btn{font-family:inherit;font-size:.84rem;font-weight:700;padding:11px 24px;border-radius:11px;border:none;cursor:pointer;transition:all var(--transition)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{box-shadow:0 4px 24px rgba(124,108,255,.5);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+.qr-url{font-size:.74rem;color:var(--text2);text-align:center;max-width:280px;word-break:break-all;opacity:.7}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">20s<span class="accent">-build</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ QR코드 생성기</span></a>
+    <a href="index.html" class="back-btn">← 툴 목록</a>
+  </div>
+</nav>
+<main>
+  <div class="page-header">
+    <h1>📱 QR코드 생성기</h1>
+    <p>URL · 텍스트 → QR코드 즉시 생성 · PNG 다운로드</p>
+  </div>
+
+  <div class="input-card">
+    <div>
+      <div class="opt-label">텍스트 또는 URL 입력</div>
+      <textarea id="qrText" placeholder="https://dohyeon22.github.io/portfolio/&#10;또는 아무 텍스트나 입력하세요" rows="3" oninput="debounce()"></textarea>
+    </div>
+    <div class="options">
+      <div>
+        <div class="opt-label">크기</div>
+        <select id="qrSize">
+          <option value="200">200 × 200</option>
+          <option value="300" selected>300 × 300</option>
+          <option value="400">400 × 400</option>
+          <option value="500">500 × 500</option>
+        </select>
+      </div>
+      <div>
+        <div class="opt-label">오류 복원</div>
+        <select id="qrEcc">
+          <option value="L">L — 낮음 (7%)</option>
+          <option value="M" selected>M — 중간 (15%)</option>
+          <option value="Q">Q — 높음 (25%)</option>
+          <option value="H">H — 최고 (30%)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generate()">⚡ QR코드 생성</button>
+  </div>
+
+  <div class="qr-wrap">
+    <div class="qr-box" id="qrBox">
+      <div class="qr-placeholder">위에서 텍스트를 입력하면<br>QR코드가 여기 나타납니다</div>
+    </div>
+    <div class="qr-actions" id="qrActions" style="display:none">
+      <button class="btn btn-primary" onclick="download()">⬇ PNG 다운로드</button>
+      <button class="btn btn-ghost" onclick="copyImg()">복사</button>
+    </div>
+    <div class="qr-url" id="qrUrlLabel"></div>
+  </div>
+</main>
+<script>
+let lastUrl='';let debTimer=null;
+function debounce(){clearTimeout(debTimer);debTimer=setTimeout(generate,500)}
+
+function generate(){
+  const text=document.getElementById('qrText').value.trim();
+  if(!text)return;
+  const size=document.getElementById('qrSize').value;
+  const ecc=document.getElementById('qrEcc').value;
+  const url=`https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&ecc=${ecc}&data=${encodeURIComponent(text)}`;
+  lastUrl=url;
+  const box=document.getElementById('qrBox');
+  box.innerHTML='<div class="qr-placeholder">생성 중...</div>';
+  const img=new Image();
+  img.onload=()=>{box.innerHTML='';box.appendChild(img);document.getElementById('qrActions').style.display='flex';document.getElementById('qrUrlLabel').textContent=text.length>60?text.slice(0,60)+'...':text};
+  img.onerror=()=>{box.innerHTML='<div class="qr-placeholder" style="color:#ff4466">생성 실패<br>다시 시도해주세요</div>'};
+  img.src=url;img.style.cssText='width:100%;height:100%;object-fit:contain';
+  img.crossOrigin='anonymous';
+}
+
+function download(){
+  if(!lastUrl)return;
+  const a=document.createElement('a');a.href=lastUrl;a.download='qrcode.png';a.target='_blank';a.click();
+}
+
+function copyImg(){
+  const img=document.querySelector('#qrBox img');
+  if(!img)return;
+  const c=document.createElement('canvas');c.width=300;c.height=300;
+  const ctx=c.getContext('2d');ctx.drawImage(img,0,0,300,300);
+  c.toBlob(b=>navigator.clipboard.write([new ClipboardItem({'image/png':b})]));
+}
+</script>
+</body>
+</html>
