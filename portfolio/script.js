@@ -1,0 +1,297 @@
+const STORAGE_KEY = 'portfolio_20s_build_data_v1';
+let portfolioData = null;
+let activeCategory = 'ALL';
+let searchQuery = '';
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      portfolioData = JSON.parse(saved);
+    }
+  } catch (e) {}
+
+  if (!portfolioData) {
+    try {
+      const res = await fetch('./projects.json?t=' + Date.now());
+      if (res.ok) {
+        portfolioData = await res.json();
+      }
+    } catch (e) {
+      // file:// 로컬 실행에서는 fetch가 차단되므로 window.PORTFOLIO_SEED 사용
+    }
+  }
+
+  if (!portfolioData && window.PORTFOLIO_SEED) {
+    portfolioData = JSON.parse(JSON.stringify(window.PORTFOLIO_SEED));
+  }
+
+  renderAll();
+}
+
+function renderAll() {
+  if (!portfolioData) return;
+  renderSkills(portfolioData.owner?.skills || []);
+  renderProjects(portfolioData.projects || []);
+  renderServices(portfolioData.services || []);
+  renderAdminList(portfolioData.projects || []);
+  document.getElementById('stat-projects').textContent = (portfolioData.projects || []).length;
+  const updated = portfolioData.last_updated || '2026-11-28';
+  document.getElementById('last-updated-note').textContent =
+    `최근 업데이트: ${updated} · GitHub & 오라클 서버 하네스 자동 연동`;
+}
+
+function renderSkills(skills) {
+  const bar = document.getElementById('skills-bar');
+  bar.innerHTML = skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('');
+}
+
+function renderProjects(projects) {
+  const grid = document.getElementById('project-grid');
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = projects.filter(p => {
+    const catOk = activeCategory === 'ALL' || p.category === activeCategory;
+    if (!catOk) return false;
+    if (!q) return true;
+    const blob = [p.title, p.description, p.category, ...(p.tech || []), ...(p.highlights || [])]
+      .join(' ')
+      .toLowerCase();
+    return blob.includes(q);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text2);padding:40px;">조건에 맞는 프로젝트가 없습니다.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => {
+    const safeUrl = (u) => (u && /^https?:\/\//i.test(u)) ? u : '';
+    const demo = safeUrl(p.demo_url);
+    const repo = safeUrl(p.repo_url);
+    return `
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-category">${escapeHtml(p.category)}</span>
+          <span class="project-status status-${escapeHtml(p.status)}">${escapeHtml(p.status)}</span>
+        </div>
+        <h3 class="project-title">${escapeHtml(p.title)}</h3>
+        ${p.metric ? `<div class="project-metric">📈 ${escapeHtml(p.metric)}</div>` : ''}
+        <p class="project-desc">${escapeHtml(p.description)}</p>
+        <ul class="project-highlights">
+          ${(p.highlights || []).map(h => `<li>${escapeHtml(h)}</li>`).join('')}
+        </ul>
+        <div class="project-tech">
+          ${(p.tech || []).map(t => `<span class="tech-badge">${escapeHtml(t)}</span>`).join('')}
+        </div>
+        ${(demo || repo) ? `
+          <div class="project-links">
+            ${demo ? `<a class="project-link" href="${escapeHtml(demo)}" target="_blank" rel="noopener">실제 보기 ↗</a>` : ''}
+            ${repo ? `<a class="project-link" href="${escapeHtml(repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+          </div>
+        ` : ''}
+        <div class="project-meta">
+          <span>제작: ${escapeHtml(p.created_by || '본인')}</span>
+          <span>${escapeHtml(p.date || '')}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderServices(services) {
+  const grid = document.getElementById('service-grid');
+  grid.innerHTML = services.map(s => `
+    <div class="service-card">
+      <h3 class="service-title">${escapeHtml(s.title)}</h3>
+      <p class="service-desc">${escapeHtml(s.description)}</p>
+      <div class="service-tags">
+        ${(s.tags || []).map(t => `<span class="service-tag">${escapeHtml(t)}</span>`).join('')}
+      </div>
+      <div class="service-price">💬 ${escapeHtml(s.price)}</div>
+    </div>
+  `).join('');
+}
+
+function renderAdminList(projects) {
+  const list = document.getElementById('admin-project-list');
+  document.getElementById('admin-count').textContent = projects.length;
+  list.innerHTML = projects.map(p => `
+    <li>
+      <span>[${escapeHtml(p.category)}] ${escapeHtml(p.title)}</span>
+      <button type="button" class="btn-del-item" data-id="${p.id}">삭제</button>
+    </li>
+  `).join('');
+  list.querySelectorAll('.btn-del-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.id);
+      portfolioData.projects = portfolioData.projects.filter(x => Number(x.id) !== id);
+      portfolioData.last_updated = new Date().toISOString().slice(0, 10);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+      renderAll();
+      showToast('프로젝트가 삭제되었습니다.');
+    });
+  });
+}
+
+function downloadText(filename, text) {
+  const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function pushToGitHub() {
+  const token = document.getElementById('gh-pat-input').value.trim();
+  const statusEl = document.getElementById('admin-status-msg');
+  if (!token) {
+    statusEl.textContent = 'GitHub 토큰(ghp_...)을 먼저 입력하세요.';
+    return;
+  }
+  statusEl.textContent = 'GitHub Pages에 업로드 중...';
+  const files = [
+    { path: 'portfolio/projects.json', content: JSON.stringify(portfolioData, null, 2) + '\n' },
+    { path: 'portfolio/data.js', content: 'window.PORTFOLIO_SEED = ' + JSON.stringify(portfolioData, null, 2) + ';\n' },
+  ];
+  try {
+    for (const f of files) {
+      const apiUrl = `https://api.github.com/repos/dohyeon22/dohyeon22.github.io/contents/${f.path}`;
+      let sha = undefined;
+      const getRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}` } });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha;
+      }
+      const b64 = btoa(unescape(encodeURIComponent(f.content)));
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          Authorization: `token ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: `chore(portfolio): update ${f.path} (${portfolioData.last_updated})`,
+          content: b64,
+          sha,
+        }),
+      });
+      if (!putRes.ok) {
+        const err = await putRes.text();
+        throw new Error(`${f.path} 실패: ${putRes.status} ${err.slice(0, 100)}`);
+      }
+    }
+    statusEl.textContent = '✅ GitHub Pages 배포 완료! 1~2분 뒤 반영됩니다.';
+    showToast('GitHub Pages 배포 완료!');
+  } catch (err) {
+    statusEl.textContent = '❌ 실패: ' + err.message;
+  }
+}
+
+document.querySelectorAll('.filter-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    renderProjects(portfolioData?.projects || []);
+  });
+});
+
+document.getElementById('project-search').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderProjects(portfolioData?.projects || []);
+});
+
+const modal = document.getElementById('admin-modal');
+const openModal = () => { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); };
+const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); };
+document.getElementById('open-admin-btn').addEventListener('click', openModal);
+document.getElementById('hero-add-btn').addEventListener('click', openModal);
+document.getElementById('close-admin-btn').addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+document.getElementById('add-project-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nextId = Math.max(0, ...(portfolioData.projects || []).map(x => Number(x.id) || 0)) + 1;
+  const highlights = document.getElementById('f-highlights').value
+    .split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+  const tech = document.getElementById('f-tech').value
+    .split(',').map(s => s.trim()).filter(Boolean);
+  const today = new Date().toISOString().slice(0, 10);
+
+  portfolioData.projects.unshift({
+    id: nextId,
+    title: document.getElementById('f-title').value.trim(),
+    category: document.getElementById('f-category').value,
+    status: document.getElementById('f-status').value,
+    description: document.getElementById('f-desc').value.trim(),
+    highlights: highlights.length ? highlights : ['자동화 구현 완료'],
+    tech: tech.length ? tech : ['Python', 'AI'],
+    demo_url: document.getElementById('f-demo').value.trim(),
+    repo_url: 'https://github.com/dohyeon22',
+    metric: document.getElementById('f-metric').value.trim(),
+    created_by: document.getElementById('f-creator').value.trim() || '본인',
+    date: today.slice(0, 7),
+  });
+  portfolioData.last_updated = today;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+  e.target.reset();
+  document.getElementById('f-creator').value = '본인 + AI';
+  renderAll();
+  showToast('새 프로젝트가 추가되었습니다!');
+});
+
+document.getElementById('export-json-btn').addEventListener('click', () => {
+  downloadText('projects.json', JSON.stringify(portfolioData, null, 2) + '\n');
+});
+
+document.getElementById('export-datajs-btn').addEventListener('click', () => {
+  downloadText('data.js', 'window.PORTFOLIO_SEED = ' + JSON.stringify(portfolioData, null, 2) + ';\n');
+});
+
+document.getElementById('copy-ai-prompt-btn').addEventListener('click', async () => {
+  const prompt = `내 포트폴리오에 방금 만든 프로젝트를 등록해줘.\n\n[로컬 PC 등록]\npython C:\\Users\\dohye\\Projects\\portfolio\\portfolio_cli.py add --title "프로젝트명" --category "블로그자동화" --status "완성" --desc "설명" --tech "Python,API" --highlights "핵심성과1,핵심성과2" --creator "AI이름" --sync\n\n[오라클 서버 등록]\n/home/ubuntu/aihub/venv/bin/python3 /home/ubuntu/aihub/core/harness_ctl.py portfolio-add ...`;
+  await navigator.clipboard.writeText(prompt);
+  showToast('다른 AI용 자동등록 명령을 복사했습니다!');
+});
+
+document.getElementById('reset-local-btn').addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  portfolioData = null;
+  loadData();
+  showToast('원본 데이터로 초기화했습니다.');
+});
+
+document.getElementById('push-github-btn').addEventListener('click', pushToGitHub);
+
+document.getElementById('copy-email-btn').addEventListener('click', async () => {
+  const email = document.getElementById('contact-email-txt').textContent.trim();
+  try {
+    await navigator.clipboard.writeText(email);
+    showToast(`이메일 복사됨: ${email}`);
+  } catch {
+    showToast(email);
+  }
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.padding = window.scrollY > 50 ? '10px 0' : '15px 0';
+});
+
+loadData();
