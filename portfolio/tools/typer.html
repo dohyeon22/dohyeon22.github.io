@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⌨️ 타이핑 속도 측정 | 20s-build tools</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--bg:#090a10;--bg2:#10121b;--card:#161824;--card2:#1c1f2e;--border:#262a3d;--accent:#7c6cff;--accent2:#ff6584;--accent3:#38bdf8;--text:#eef0f8;--text2:#9ba1bd;--radius:16px;--transition:.22s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+nav{position:sticky;top:0;z-index:100;padding:14px 0;backdrop-filter:blur(18px);background:rgba(9,10,16,.85);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:780px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--text);text-decoration:none}.accent{color:var(--accent)}
+.back-btn{background:rgba(124,108,255,.12);border:1px solid rgba(124,108,255,.28);color:#c4b5fd;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all var(--transition)}
+.back-btn:hover{background:var(--accent);color:#fff}
+main{flex:1;max-width:780px;margin:0 auto;padding:48px 24px;width:100%;display:flex;flex-direction:column;gap:24px}
+.page-header h1{font-size:1.8rem;font-weight:800;margin-bottom:6px}.page-header p{color:var(--text2);font-size:.9rem}
+
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+.sv{font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:4px}
+.su{font-size:.62rem;color:var(--text2);font-weight:700;letter-spacing:.04em}
+.sl{font-size:.7rem;color:var(--text2);margin-top:3px}
+
+.progress{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:2px;width:0;transition:.2s}
+
+.text-box{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:24px;font-size:1.15rem;line-height:2;letter-spacing:.015em;min-height:120px;font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
+.ch{display:inline}.ch.ok{color:var(--accent)}.ch.err{color:var(--accent2);text-decoration:underline;text-underline-offset:3px}
+.ch.cursor{border-left:2px solid var(--accent);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.type-input{width:100%;background:var(--card);border:2px solid var(--border);color:var(--text);padding:14px 18px;font-size:1rem;border-radius:12px;outline:none;font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;transition:border-color var(--transition)}
+.type-input:focus{border-color:var(--accent)}
+.type-input:disabled{opacity:.45;cursor:not-allowed}
+
+.ctrl-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:.86rem;font-weight:700;padding:11px 24px;border-radius:11px;border:none;cursor:pointer;transition:all var(--transition)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{box-shadow:0 4px 24px rgba(124,108,255,.5);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+.lang-tabs{display:flex;background:var(--card);border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-left:auto}
+.ltab{font-family:inherit;font-size:.8rem;font-weight:600;padding:9px 18px;border:none;background:transparent;color:var(--text2);cursor:pointer;transition:.2s}
+.ltab.active{background:rgba(124,108,255,.16);color:#c4b5fd}
+
+/* result modal */
+.result{display:none;background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:32px;text-align:center}
+.result.show{display:block}
+.result h2{font-size:1.5rem;font-weight:800;margin-bottom:20px}
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
+.res-grid .sv{font-size:2rem}
+@media(max-width:600px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">20s<span class="accent">-build</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ 타이핑 속도</span></a>
+    <a href="index.html" class="back-btn">← 툴 목록</a>
+  </div>
+</nav>
+<main>
+  <div class="page-header"><h1>⌨️ 타이핑 속도 측정</h1><p>WPM · 정확도 실시간 측정 — 한국어 / 영어 타이핑 테스트</p></div>
+
+  <div class="stat-strip">
+    <div class="sc"><div class="sv" id="wpm">0</div><div class="su">WPM</div><div class="sl">타이핑 속도</div></div>
+    <div class="sc"><div class="sv" id="acc">100</div><div class="su">%</div><div class="sl">정확도</div></div>
+    <div class="sc"><div class="sv" id="elap">0</div><div class="su">s</div><div class="sl">경과 시간</div></div>
+    <div class="sc"><div class="sv" id="chars">0</div><div class="su">자</div><div class="sl">입력 글자</div></div>
+  </div>
+
+  <div class="progress"><div class="prog-bar" id="pb"></div></div>
+  <div class="text-box" id="tb"></div>
+  <input class="type-input" id="inp" placeholder="여기에 위 텍스트를 입력하세요..." autocomplete="off" autocorrect="off" spellcheck="false">
+
+  <div class="ctrl-row">
+    <button class="btn btn-primary" onclick="newSentence()">↺ 새 문장</button>
+    <div class="lang-tabs">
+      <button class="ltab active" data-l="ko">한국어</button>
+      <button class="ltab" data-l="en">English</button>
+    </div>
+  </div>
+
+  <div class="result" id="res">
+    <h2>🎉 완료!</h2>
+    <div class="res-grid">
+      <div class="sc"><div class="sv" id="rw">0</div><div class="sl">WPM</div></div>
+      <div class="sc"><div class="sv" id="ra">0</div><div class="sl">정확도 %</div></div>
+      <div class="sc"><div class="sv" id="rt">0</div><div class="sl">시간 (초)</div></div>
+      <div class="sc"><div class="sv" id="rc">0</div><div class="sl">글자 수</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="newSentence()">다시 하기</button>
+  </div>
+</main>
+<script>
+const KO=['인공지능은 반복 업무를 자동화하여 사람이 더 창의적인 일에 집중할 수 있도록 도와줍니다.','코드 한 줄이 세상을 바꿀 수 있습니다. 오늘도 멋진 무언가를 만들어 보세요.','블로그 자동화와 유튜브 파이프라인을 직접 구축하면 잠자는 동안에도 수익이 발생합니다.','오라클 클라우드 서버는 무료로 사용할 수 있으며 24시간 무인 운영이 가능합니다.','파이썬과 플레이라이트를 활용하면 웹 자동화를 쉽게 구현할 수 있습니다.'];
+const EN=['The quick brown fox jumps over the lazy dog near the riverbank at sunset.','Artificial intelligence automates repetitive tasks so humans can focus on creative work.','Building an automated blog pipeline lets you earn money while you sleep each night.','Python and Playwright make web automation simple and powerful for developers worldwide.','Every line of code you write today brings you one step closer to your biggest goals.'];
+let lang='ko',text='',st=null,iv=null,done=false;
+
+function newSentence(){
+  const list=lang==='ko'?KO:EN;
+  text=list[Math.floor(Math.random()*list.length)];
+  st=null;done=false;clearInterval(iv);
+  document.getElementById('inp').value='';
+  document.getElementById('inp').disabled=false;
+  document.getElementById('inp').focus();
+  document.getElementById('res').classList.remove('show');
+  document.getElementById('pb').style.width='0';
+  ['wpm','elap','chars'].forEach(id=>document.getElementById(id).textContent='0');
+  document.getElementById('acc').textContent='100';
+  renderText('');
+}
+
+function renderText(val){
+  let h='';
+  for(let i=0;i<text.length;i++){
+    if(i<val.length)h+=`<span class="ch ${val[i]===text[i]?'ok':'err'}">${text[i]==' '?'&nbsp;':text[i]}</span>`;
+    else if(i===val.length)h+=`<span class="ch cursor">${text[i]==' '?'&nbsp;':text[i]}</span>`;
+    else h+=`<span class="ch">${text[i]==' '?'&nbsp;':text[i]}</span>`;
+  }
+  document.getElementById('tb').innerHTML=h;
+}
+
+document.getElementById('inp').addEventListener('input',function(){
+  if(done)return;
+  const val=this.value;
+  if(!st&&val.length>0){
+    st=Date.now();
+    iv=setInterval(()=>{
+      const s=Math.floor((Date.now()-st)/1000);
+      document.getElementById('elap').textContent=s;
+      const w=val.trim().split(/\s+/).filter(Boolean).length;
+      const m=(Date.now()-st)/60000||.001;
+      document.getElementById('wpm').textContent=Math.round(w/m);
+    },200);
+  }
+  renderText(val);
+  document.getElementById('chars').textContent=val.length;
+  document.getElementById('pb').style.width=(val.length/text.length*100)+'%';
+  let wr=0;for(let i=0;i<val.length;i++)if(val[i]!==text[i])wr++;
+  const acc=val.length?Math.max(0,Math.round((1-wr/val.length)*100)):100;
+  document.getElementById('acc').textContent=acc;
+  if(val===text){
+    done=true;clearInterval(iv);this.disabled=true;
+    const el=(Date.now()-st)/1000;
+    const wpm=Math.round(text.trim().split(/\s+/).length/(el/60));
+    document.getElementById('rw').textContent=wpm;
+    document.getElementById('ra').textContent=acc;
+    document.getElementById('rt').textContent=el.toFixed(1);
+    document.getElementById('rc').textContent=val.length;
+    document.getElementById('res').classList.add('show');
+  }
+});
+
+document.querySelectorAll('.ltab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.ltab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');lang=b.dataset.l;newSentence();
+}));
+newSentence();
+</script>
+</body>
+</html>
