@@ -35,21 +35,36 @@ window.PORTFOLIO_SEED = {
       "title": "블로그 완전 자동화 구축",
       "description": "티스토리·블로그스팟 등 키워드 발굴부터 SEO 본문, 썸네일, 예약 발행까지 무인 파이프라인 구축. 애드센스 최적화 구조 포함.",
       "price": "기능별 협의",
-      "tags": ["티스토리", "블로그스팟", "애드센스", "SEO"]
+      "tags": [
+        "티스토리",
+        "블로그스팟",
+        "애드센스",
+        "SEO"
+      ]
     },
     {
       "id": "yt-shorts",
       "title": "유튜브 쇼츠 자동화 파이프라인",
       "description": "AI 대본·이미지·TTS·자막·물리 시뮬레이션 영상 렌더링부터 다채널 예약 업로드까지 자동화.",
       "price": "기능별 협의",
-      "tags": ["유튜브쇼츠", "FFmpeg", "AI영상", "자동예약"]
+      "tags": [
+        "유튜브쇼츠",
+        "FFmpeg",
+        "AI영상",
+        "자동예약"
+      ]
     },
     {
       "id": "server-harness",
       "title": "24시간 서버 + AI 하네스 구축",
       "description": "오라클 클라우드(ARM64) 등 상시 서버에 디스코드 원격 관제, MCP 연동, 비용 가드, 헬스체크, 자동 백업 하네스 구축.",
       "price": "기능별 협의",
-      "tags": ["Oracle Cloud", "Discord Bot", "MCP", "AI Harness"]
+      "tags": [
+        "Oracle Cloud",
+        "Discord Bot",
+        "MCP",
+        "AI Harness"
+      ]
     }
   ],
   "architecture": {
@@ -107,15 +122,36 @@ window.PORTFOLIO_SEED = {
     "skill_groups": [
       {
         "name": "수익화 · 콘텐츠 · SNS",
-        "items": ["aihub-autopilot", "aihub-monetize", "blog-seo-magnet", "social-media", "media", "creative"]
+        "items": [
+          "aihub-autopilot",
+          "aihub-monetize",
+          "blog-seo-magnet",
+          "social-media",
+          "media",
+          "creative"
+        ]
       },
       {
         "name": "AI 에이전트 · 하네스",
-        "items": ["autonomous-ai-agents", "harness-operations", "aihub-master", "research", "note-taking"]
+        "items": [
+          "autonomous-ai-agents",
+          "harness-operations",
+          "aihub-master",
+          "research",
+          "note-taking"
+        ]
       },
       {
         "name": "서버 · 개발 · 보안",
-        "items": ["devops", "software-development", "security", "web", "productivity", "email", "apple"]
+        "items": [
+          "devops",
+          "software-development",
+          "security",
+          "web",
+          "productivity",
+          "email",
+          "apple"
+        ]
       }
     ]
   },
@@ -124,7 +160,14 @@ window.PORTFOLIO_SEED = {
       "id": 1,
       "title": "티스토리 AI 무인 블로그 자동화 & GUI",
       "description": "Gemini 스트리밍 API + Pillow 썸네일 생성 + Playwright 카카오 세션 유지로 하루 2편 피크타임 자동 예약 발행. 원클릭 Tkinter 대시보드 포함.",
-      "tech": ["Python", "Playwright", "Gemini API", "Pillow", "SQLite", "Tkinter"],
+      "tech": [
+        "Python",
+        "Playwright",
+        "Gemini API",
+        "Pillow",
+        "SQLite",
+        "Tkinter"
+      ],
       "status": "완성",
       "category": "블로그자동화",
       "highlights": [
@@ -137,13 +180,39 @@ window.PORTFOLIO_SEED = {
       "repo_url": "https://github.com/dohyeon22",
       "metric": "무인 예약발행 가동중",
       "created_by": "본인 + Antigravity",
-      "date": "2026-11"
+      "date": "2026-11",
+      "screenshots": [
+        {
+          "label": "GUI 대시보드 — 대기열 & 메가버튼",
+          "url": "https://i.imgur.com/placeholder1.png",
+          "emoji": "🖥️",
+          "desc": "티스토리 대시보드: 주제 대기열, 자동완성 버튼, 로그 콘솔"
+        },
+        {
+          "label": "티스토리 블로그 발행 결과",
+          "url": "https://20s-build.tistory.com",
+          "emoji": "📝",
+          "desc": "AI가 자동 생성·발행한 SEO 최적화 블로그 포스트"
+        },
+        {
+          "label": "썸네일 자동 생성 예시",
+          "url": "https://i.imgur.com/placeholder2.png",
+          "emoji": "🖼️",
+          "desc": "Pillow로 1200×630 안전영역 자동 렌더링"
+        }
+      ]
     },
     {
       "id": 2,
       "title": "블로그스팟 24시간 서버 자동화",
       "description": "오라클 클라우드 A1 서버에서 Cron으로 하루 2회 자동 실행되는 헤드리스 Blogger API v3 발행 엔진 및 OAuth2 토큰 자동 갱신.",
-      "tech": ["Python", "Google Blogger API v3", "OAuth2", "Oracle Cloud", "Cron"],
+      "tech": [
+        "Python",
+        "Google Blogger API v3",
+        "OAuth2",
+        "Oracle Cloud",
+        "Cron"
+      ],
       "status": "운영중",
       "category": "블로그자동화",
       "highlights": [
@@ -156,13 +225,35 @@ window.PORTFOLIO_SEED = {
       "repo_url": "https://github.com/dohyeon22",
       "metric": "서버 Cron 연동 완료",
       "created_by": "본인 + Antigravity",
-      "date": "2026-11"
+      "date": "2026-11",
+      "screenshots": [
+        {
+          "label": "오라클 서버 Cron 실행 로그",
+          "url": "",
+          "emoji": "☁️",
+          "desc": "PC 없이 24시간 서버에서 자동 발행되는 Cron 출력 로그"
+        },
+        {
+          "label": "Blogger API v3 발행 결과",
+          "url": "",
+          "emoji": "📰",
+          "desc": "OAuth2 자동 갱신 + AI 콘텐츠 → Blogger 발행 완료"
+        }
+      ]
     },
     {
       "id": 3,
       "title": "AI-HUB 멀티 모델 하네스 & 서버 관제탑",
       "description": "여러 AI 모델(ChatGPT·Claude·Gemini·Hermes)이 협업해도 깨지지 않도록 디스코드 게이트웨이, MCP 4종, 비용 가드, SEO/영상 품질 게이트, DB 스냅샷, 인계 브리프를 자동 관리하는 중앙 하네스.",
-      "tech": ["Python", "FastAPI", "SQLite", "Hermes Agent", "Discord Bot", "GitHub MCP", "Nginx HTTPS"],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Hermes Agent",
+        "Discord Bot",
+        "GitHub MCP",
+        "Nginx HTTPS"
+      ],
       "status": "완성",
       "category": "AI시스템",
       "highlights": [
@@ -175,13 +266,39 @@ window.PORTFOLIO_SEED = {
       "repo_url": "https://github.com/dohyeon22",
       "metric": "통합 하네스 v2 가동",
       "created_by": "본인 + AI 협업",
-      "date": "2026-11"
+      "date": "2026-11",
+      "screenshots": [
+        {
+          "label": "디스코드 Hermes 봇 원격 관제",
+          "url": "",
+          "emoji": "💬",
+          "desc": "디스코드에서 명령 → 68개 스킬 중 선택 실행 → 결과 보고"
+        },
+        {
+          "label": "오라클 서버 대학생 계산기 웹",
+          "url": "https://dohyeon-calc.duckdns.org",
+          "emoji": "🌐",
+          "desc": "24시간 Nginx HTTPS 서버에서 서비스 중인 무료 계산기"
+        },
+        {
+          "label": "MCP 4종 연동 구조",
+          "url": "",
+          "emoji": "🔌",
+          "desc": "GitHub·Notion·WordPress·Gumroad MCP 표준 연결 아키텍처"
+        }
+      ]
     },
     {
       "id": 4,
       "title": "유튜브 쇼츠 AI 스튜디오 V4 파이프라인",
       "description": "썰·정보형·물리 시뮬레이션(공 반사) 등 다중 포맷 쇼츠 대본·이미지·TTS·영상을 자동 렌더링하고 유튜브 예약 게시를 지원하는 파이프라인.",
-      "tech": ["Python", "YouTube API", "FFmpeg", "Pillow", "SQLite"],
+      "tech": [
+        "Python",
+        "YouTube API",
+        "FFmpeg",
+        "Pillow",
+        "SQLite"
+      ],
       "status": "운영중",
       "category": "유튜브자동화",
       "highlights": [
@@ -193,8 +310,29 @@ window.PORTFOLIO_SEED = {
       "repo_url": "https://github.com/dohyeon22",
       "metric": "V4 렌더링 파이프라인 완성",
       "created_by": "본인 + ChatGPT",
-      "date": "2026-11"
+      "date": "2026-11",
+      "screenshots": [
+        {
+          "label": "물리 바운스 시뮬레이션 쇼츠",
+          "url": "",
+          "emoji": "🎬",
+          "desc": "공이 실시간으로 튀는 물리 엔진 쇼츠 — Python만으로 렌더링"
+        },
+        {
+          "label": "TOP5 랭킹형 쇼츠 프레임",
+          "url": "",
+          "emoji": "🏆",
+          "desc": "AI 대본 → Pillow 이미지 → FFmpeg 1080×1920 자동 편집"
+        },
+        {
+          "label": "유튜브 예약 게시 파이프라인",
+          "url": "",
+          "emoji": "📅",
+          "desc": "YouTube Data API v3로 자동 예약 업로드 & 상태 추적"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-11-28"
+  "last_updated": "2026-11-28",
+  "_ai_instructions": "AI 에이전트 등록 규격: projects 배열에 {id(int), title, description, tech(array), status('완성'|'운영중'|'개발중'), category('블로그자동화'|'유튜브자동화'|'AI시스템'|'웹서비스'), highlights(array), demo_url, repo_url, metric, created_by, date('YYYY-MM')} 형식으로 추가하고 data.js 와 projects.json 을 함께 갱신하세요 (또는 portfolio_cli.py add 사용)."
 };
