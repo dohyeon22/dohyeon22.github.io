@@ -41,6 +41,9 @@ async function loadData() {
   if (!portfolioData && window.PORTFOLIO_SEED) {
     portfolioData = JSON.parse(JSON.stringify(window.PORTFOLIO_SEED));
   }
+  if (portfolioData && !portfolioData.architecture && window.PORTFOLIO_SEED?.architecture) {
+    portfolioData.architecture = window.PORTFOLIO_SEED.architecture;
+  }
 
   renderAll();
 }
@@ -50,6 +53,7 @@ function renderAll() {
   renderSkills(portfolioData.owner?.skills || []);
   renderProjects(portfolioData.projects || []);
   renderServices(portfolioData.services || []);
+  renderArchitecture(portfolioData.architecture || window.PORTFOLIO_SEED?.architecture);
   renderAdminList(portfolioData.projects || []);
   document.getElementById('stat-projects').textContent = (portfolioData.projects || []).length;
   const updated = portfolioData.last_updated || '2026-11-28';
@@ -126,6 +130,38 @@ function renderServices(services) {
       <div class="service-price">💬 ${escapeHtml(s.price)}</div>
     </div>
   `).join('');
+}
+
+function renderArchitecture(arch) {
+  const grid = document.getElementById('arch-grid');
+  const groupsEl = document.getElementById('arch-skill-groups');
+  if (!grid || !arch) return;
+  if (arch.title) document.getElementById('arch-title').textContent = arch.title;
+  if (arch.subtitle) document.getElementById('arch-sub').textContent = arch.subtitle;
+
+  grid.innerHTML = (arch.pillars || []).map(p => `
+    <div class="arch-card">
+      <div class="arch-card-head">
+        <span class="arch-icon">${escapeHtml(p.icon || '⚙️')}</span>
+        <h3>${escapeHtml(p.title)}</h3>
+      </div>
+      <p class="arch-plain">${escapeHtml(p.plain)}</p>
+      <div class="arch-specs">
+        ${(p.specs || []).map(sp => `<span class="arch-spec">${escapeHtml(sp)}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  if (groupsEl && arch.skill_groups) {
+    groupsEl.innerHTML = arch.skill_groups.map(g => `
+      <div>
+        <div class="arch-group-title">${escapeHtml(g.name)}</div>
+        <div class="arch-group-items">
+          ${(g.items || []).map(it => `<span>${escapeHtml(it)}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
 }
 
 function renderAdminList(projects) {
