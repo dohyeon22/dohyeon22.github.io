@@ -66,6 +66,57 @@ function renderSkills(skills) {
   bar.innerHTML = skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('');
 }
 
+// ── 스크린샷 모달 ───────────────────────────────────────────────────────────
+let _shotModal = null;
+
+function _ensureShotModal() {
+  if (_shotModal) return _shotModal;
+  _shotModal = document.getElementById('shot-modal');
+  if (!_shotModal) return null;
+  _shotModal.addEventListener('click', (e) => {
+    if (e.target === _shotModal) closeShotModal();
+  });
+  document.getElementById('shot-modal-close').addEventListener('click', closeShotModal);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeShotModal(); });
+  return _shotModal;
+}
+
+function openShotModal(project) {
+  const m = _ensureShotModal();
+  if (!m) return;
+  document.getElementById('shot-modal-title').textContent = project.title;
+  const grid = document.getElementById('shot-grid');
+  const shots = project.screenshots || [];
+  if (!shots.length) {
+    grid.innerHTML = '<div class="shot-empty">📂 스크린샷이 아직 등록되지 않았습니다.<br><span>데모 링크나 GitHub에서 확인하세요.</span></div>';
+  } else {
+    grid.innerHTML = shots.map(s => {
+      const hasImg = s.url && /^https?:\/\//i.test(s.url) && !/placeholder/i.test(s.url);
+      return `
+        <div class="shot-card">
+          <div class="shot-visual ${hasImg ? '' : 'shot-no-img'}">
+            ${hasImg
+              ? `<img src="${escapeHtml(s.url)}" alt="${escapeHtml(s.label)}" loading="lazy" onerror="this.parentElement.classList.add('shot-no-img');this.remove();this.parentElement.innerHTML+='<span class=shot-emoji>${escapeHtml(s.emoji||'🖼️')}</span>'">`
+              : `<span class="shot-emoji">${escapeHtml(s.emoji || '🖼️')}</span>`
+            }
+          </div>
+          <div class="shot-info">
+            <div class="shot-label">${escapeHtml(s.label)}</div>
+            <div class="shot-desc">${escapeHtml(s.desc)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+}
+
+function closeShotModal() {
+  const m = document.getElementById('shot-modal');
+  if (m) { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }
+}
+
 function renderProjects(projects) {
   const grid = document.getElementById('project-grid');
   const q = searchQuery.trim().toLowerCase();
@@ -88,8 +139,9 @@ function renderProjects(projects) {
     const safeUrl = (u) => (u && /^https?:\/\//i.test(u)) ? u : '';
     const demo = safeUrl(p.demo_url);
     const repo = safeUrl(p.repo_url);
+    const hasShots = (p.screenshots || []).length > 0;
     return `
-      <div class="project-card">
+      <div class="project-card" data-pid="${p.id}">
         <div class="project-top">
           <span class="project-category">${escapeHtml(p.category)}</span>
           <span class="project-status status-${escapeHtml(p.status)}">${escapeHtml(p.status)}</span>
@@ -103,12 +155,11 @@ function renderProjects(projects) {
         <div class="project-tech">
           ${(p.tech || []).map(t => `<span class="tech-badge">${escapeHtml(t)}</span>`).join('')}
         </div>
-        ${(demo || repo) ? `
-          <div class="project-links">
-            ${demo ? `<a class="project-link" href="${escapeHtml(demo)}" target="_blank" rel="noopener">실제 보기 ↗</a>` : ''}
-            ${repo ? `<a class="project-link" href="${escapeHtml(repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
-          </div>
-        ` : ''}
+        <div class="project-links">
+          ${demo ? `<a class="project-link" href="${escapeHtml(demo)}" target="_blank" rel="noopener">실제 보기 ↗</a>` : ''}
+          ${repo ? `<a class="project-link" href="${escapeHtml(repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+          <button type="button" class="project-link btn-shot" data-pid="${p.id}">📸 작업 미리보기</button>
+        </div>
         <div class="project-meta">
           <span>제작: ${escapeHtml(p.created_by || '본인')}</span>
           <span>${escapeHtml(p.date || '')}</span>
@@ -116,6 +167,16 @@ function renderProjects(projects) {
       </div>
     `;
   }).join('');
+
+  // 미리보기 버튼 이벤트
+  grid.querySelectorAll('.btn-shot').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pid = Number(btn.dataset.pid);
+      const proj = (portfolioData?.projects || []).find(x => Number(x.id) === pid);
+      if (proj) openShotModal(proj);
+    });
+  });
 }
 
 function renderServices(services) {
