@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔍 텍스트 돋보기 | 20s-build tools</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--bg:#090a10;--bg2:#10121b;--card:#161824;--card2:#1c1f2e;--border:#262a3d;--accent:#7c6cff;--text:#eef0f8;--text2:#9ba1bd;--radius:16px;--transition:.22s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+nav{position:sticky;top:0;z-index:100;padding:14px 0;backdrop-filter:blur(18px);background:rgba(9,10,16,.85);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:860px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--text);text-decoration:none}.accent{color:var(--accent)}
+.back-btn{background:rgba(124,108,255,.12);border:1px solid rgba(124,108,255,.28);color:#c4b5fd;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all var(--transition)}
+.back-btn:hover{background:var(--accent);color:#fff}
+main{flex:1;max-width:860px;margin:0 auto;padding:40px 24px;width:100%;display:flex;flex-direction:column;gap:24px}
+.page-header h1{font-size:1.8rem;font-weight:800;margin-bottom:6px}.page-header p{color:var(--text2);font-size:.9rem}
+
+.controls{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:18px}
+.ctrl-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ctrl-label{font-size:.82rem;color:var(--text2);font-weight:600;min-width:70px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:rgba(255,255,255,.1);border-radius:2px;outline:none;cursor:pointer;flex:1;min-width:120px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 0 10px rgba(124,108,255,.5)}
+.range-val{font-family:'JetBrains Mono',monospace;font-size:.88rem;color:var(--accent);min-width:48px;text-align:right}
+.font-btns{display:flex;gap:6px;flex-wrap:wrap}
+.fbtn{font-family:inherit;font-size:.76rem;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;transition:all var(--transition)}
+.fbtn:hover,.fbtn.active{background:rgba(124,108,255,.12);border-color:rgba(124,108,255,.4);color:#c4b5fd}
+.theme-btns{display:flex;gap:8px}
+.tbtn{width:32px;height:32px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:.15s;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.tbtn:hover,.tbtn.active{border-color:var(--accent)}
+
+/* text display */
+.text-display{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:28px;min-height:200px;line-height:1.6;transition:all .3s;position:relative}
+.text-display[contenteditable=true]:focus{border-color:rgba(124,108,255,.5);outline:none}
+.text-display[contenteditable=true]:empty::before{content:attr(data-placeholder);color:var(--text2);opacity:.6}
+
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:.84rem;font-weight:700;padding:10px 22px;border-radius:11px;border:none;cursor:pointer;transition:all var(--transition)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{box-shadow:0 4px 24px rgba(124,108,255,.5);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+
+/* fullscreen */
+.fullscreen-overlay{display:none;position:fixed;inset:0;z-index:999;padding:40px;overflow:auto;align-items:center;justify-content:center}
+.fullscreen-overlay.show{display:flex}
+.fullscreen-text{max-width:1000px;width:100%;line-height:1.6}
+.fs-close{position:fixed;top:20px;right:28px;font-family:inherit;font-size:.84rem;font-weight:700;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;cursor:pointer;z-index:1000;backdrop-filter:blur(10px)}
+.fs-close:hover{background:rgba(124,108,255,.5)}
+
+.meta-bar{display:flex;gap:16px;font-size:.76rem;color:var(--text2);flex-wrap:wrap}
+.meta-bar span{display:flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">20s<span class="accent">-build</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ 텍스트 돋보기</span></a>
+    <a href="index.html" class="back-btn">← 툴 목록</a>
+  </div>
+</nav>
+<main>
+  <div class="page-header">
+    <h1>🔍 텍스트 돋보기</h1>
+    <p>글자 크기·폰트·줄간격 조절 — 발표·집중·어르신 가독성 모드</p>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-row">
+      <span class="ctrl-label">글자 크기</span>
+      <input type="range" id="fontSize" min="12" max="120" value="20" oninput="apply()">
+      <span class="range-val" id="fsVal">20px</span>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label">줄 간격</span>
+      <input type="range" id="lineH" min="10" max="30" value="16" step="1" oninput="apply()">
+      <span class="range-val" id="lhVal">1.6</span>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label">자간</span>
+      <input type="range" id="letterS" min="-5" max="20" value="0" oninput="apply()">
+      <span class="range-val" id="lsVal">0px</span>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label">폰트</span>
+      <div class="font-btns" id="fontBtns">
+        <button class="fbtn active" data-f="Pretendard,'Malgun Gothic',sans-serif">한글 기본</button>
+        <button class="fbtn" data-f="'JetBrains Mono','Courier New',monospace">모노스페이스</button>
+        <button class="fbtn" data-f="Georgia,serif">세리프</button>
+        <button class="fbtn" data-f="'Nanum Pen Script',cursive">손글씨</button>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label">배경</span>
+      <div class="theme-btns">
+        <button class="tbtn active" data-bg="#161824" data-cl="#eef0f8" title="다크">🌙</button>
+        <button class="tbtn" data-bg="#ffffff" data-cl="#1a1a2e" title="라이트">☀️</button>
+        <button class="tbtn" data-bg="#1a2a1a" data-cl="#c8f0c8" title="그린">🌿</button>
+        <button class="tbtn" data-bg="#1a1a0a" data-cl="#f0e8c8" title="크림">🧈</button>
+        <button class="tbtn" data-bg="#000000" data-cl="#ffffff" title="블랙">⬛</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="toggleFS()">⛶ 전체화면 보기</button>
+    <button class="btn btn-ghost" onclick="copy()">📋 텍스트 복사</button>
+    <button class="btn btn-ghost" onclick="loadSample()">샘플 텍스트</button>
+    <button class="btn btn-ghost" onclick="resetAll()">↺ 초기화</button>
+  </div>
+
+  <div class="meta-bar" id="meta">
+    <span>글자 수: <strong id="mChar">0</strong></span>
+    <span>단어 수: <strong id="mWord">0</strong></span>
+    <span>줄 수: <strong id="mLine">1</strong></span>
+  </div>
+
+  <div class="text-display" id="textEl" contenteditable="true" data-placeholder="여기에 텍스트를 입력하거나 붙여넣으세요. 발표 자료, 읽기 어려운 글, 집중하고 싶은 내용 등 무엇이든 OK." oninput="updateMeta()"></div>
+</main>
+
+<div class="fullscreen-overlay" id="fsOverlay">
+  <button class="fs-close" onclick="toggleFS()">✕ 닫기 (Esc)</button>
+  <div class="fullscreen-text" id="fsText"></div>
+</div>
+
+<script>
+let curFont="Pretendard,'Malgun Gothic',sans-serif";
+let curBg='#161824',curCl='#eef0f8';
+
+function apply(){
+  const fs=document.getElementById('fontSize').value;
+  const lh=parseInt(document.getElementById('lineH').value)/10;
+  const ls=document.getElementById('letterS').value;
+  document.getElementById('fsVal').textContent=fs+'px';
+  document.getElementById('lhVal').textContent=lh.toFixed(1);
+  document.getElementById('lsVal').textContent=ls+'px';
+  const el=document.getElementById('textEl');
+  el.style.fontSize=fs+'px';
+  el.style.lineHeight=lh;
+  el.style.letterSpacing=ls+'px';
+  el.style.fontFamily=curFont;
+  el.style.background=curBg;
+  el.style.color=curCl;
+  updateMeta();
+}
+
+document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');curFont=b.dataset.f;apply();
+}));
+document.querySelectorAll('.tbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');curBg=b.dataset.bg;curCl=b.dataset.cl;apply();
+}));
+
+function updateMeta(){
+  const txt=document.getElementById('textEl').innerText||'';
+  document.getElementById('mChar').textContent=txt.replace(/\n/g,'').length;
+  document.getElementById('mWord').textContent=txt.trim()?txt.trim().split(/\s+/).length:0;
+  document.getElementById('mLine').textContent=txt.split('\n').length;
+}
+
+function toggleFS(){
+  const o=document.getElementById('fsOverlay');
+  const ft=document.getElementById('fsText');
+  if(o.classList.contains('show')){o.classList.remove('show');return}
+  ft.textContent=document.getElementById('textEl').innerText||'(텍스트 없음)';
+  ft.style.cssText=document.getElementById('textEl').style.cssText;
+  o.style.background=curBg;
+  o.classList.add('show');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('fsOverlay').classList.remove('show')});
+
+function copy(){navigator.clipboard.writeText(document.getElementById('textEl').innerText)}
+function resetAll(){
+  document.getElementById('fontSize').value=20;document.getElementById('lineH').value=16;document.getElementById('letterS').value=0;
+  curFont="Pretendard,'Malgun Gothic',sans-serif";curBg='#161824';curCl='#eef0f8';
+  document.querySelectorAll('.fbtn').forEach((b,i)=>{b.classList.toggle('active',i===0)});
+  document.querySelectorAll('.tbtn').forEach((b,i)=>{b.classList.toggle('active',i===0)});
+  apply();
+}
+function loadSample(){
+  document.getElementById('textEl').innerText='AI(인공지능)는 반복적인 업무를 자동화하여 사람이 더 창의적이고 중요한 일에 집중할 수 있도록 도와줍니다.\n\n블로그 자동화, 유튜브 파이프라인, 24시간 무인 서버 운영 등 다양한 형태로 활용할 수 있습니다.\n\n이 텍스트 돋보기 도구는 20s-build가 직접 만든 무료 웹 툴입니다.';
+  apply();updateMeta();
+}
+apply();
+</script>
+</body>
+</html>
