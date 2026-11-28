@@ -8,7 +8,7 @@ window.PORTFOLIO_SEED = {
       "github": "https://github.com/dohyeon22",
       "demo": "https://dohyeon-calc.duckdns.org",
       "portfolio_url": "https://dohyeon22.github.io/portfolio/",
-      "email": "gimul9999@nate.com"
+      "email": "dohyeon2233@naver.com"
     },
     "skills": [
       "Python",
@@ -156,32 +156,6 @@ window.PORTFOLIO_SEED = {
     ]
   },
   "projects": [
-    {
-      "id": 5,
-      "title": "AIHUB 24시간 쇼츠 제작 제어판",
-      "description": "오라클 서버 독립 제작 대기열과 Windows 제어판. 하루 최대 10편 목표, 20개 원본 시각 실험과 권리 확인된 스토리 소재 처리. 프레임 100개와 로컬 자동 테스트 검증; 서버 무인 실운영 및 공개 업로드는 확인 중.",
-      "tech": [
-        "Python",
-        "FFmpeg",
-        "Pillow",
-        "SQLite",
-        "Linux Cron",
-        "Tkinter"
-      ],
-      "status": "개발중",
-      "category": "유튜브자동화",
-      "highlights": [
-        "20개 독립 시각 실험 설계",
-        "하루 최대 10편 슬롯·중복 방지",
-        "영상 해시 및 디코딩 검증",
-        "기존 블로그·하네스와 분리된 제작 경로"
-      ],
-      "demo_url": "",
-      "repo_url": "https://github.com/dohyeon22",
-      "metric": "",
-      "created_by": "본인 + ChatGPT",
-      "date": "2026-11"
-    },
     {
       "id": 1,
       "title": "티스토리 AI 무인 블로그 자동화 & GUI",
@@ -359,5 +333,6 @@ window.PORTFOLIO_SEED = {
       ]
     }
   ],
-  "last_updated": "2026-11-28"
+  "last_updated": "2026-11-28",
+  "_ai_instructions": "AI 에이전트 등록 규격: projects 배열에 {id(int), title, description, tech(array), status('완성'|'운영중'|'개발중'), category('블로그자동화'|'유튜브자동화'|'AI시스템'|'웹서비스'), highlights(array), demo_url, repo_url, metric, created_by, date('YYYY-MM')} 형식으로 추가하고 data.js 와 projects.json 을 함께 갱신하세요 (또는 portfolio_cli.py add 사용)."
 };
