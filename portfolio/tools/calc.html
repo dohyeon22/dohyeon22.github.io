@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧮 공학용 계산기 | 20s-build tools</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--bg:#090a10;--bg2:#10121b;--card:#161824;--card2:#1c1f2e;--border:#262a3d;--accent:#7c6cff;--accent2:#ff6584;--text:#eef0f8;--text2:#9ba1bd;--radius:16px;--transition:.22s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+nav{position:sticky;top:0;z-index:100;padding:14px 0;backdrop-filter:blur(18px);background:rgba(9,10,16,.85);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--text);text-decoration:none}.accent{color:var(--accent)}
+.back-btn{background:rgba(124,108,255,.12);border:1px solid rgba(124,108,255,.28);color:#c4b5fd;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all var(--transition)}
+.back-btn:hover{background:var(--accent);color:#fff}
+main{flex:1;max-width:900px;margin:0 auto;padding:48px 24px;width:100%;display:flex;gap:28px;align-items:flex-start}
+.calc-wrap{flex:0 0 320px}
+.history-wrap{flex:1;min-width:0}
+.page-header{margin-bottom:20px}
+.page-header h1{font-size:1.5rem;font-weight:800;margin-bottom:4px}.page-header p{color:var(--text2);font-size:.86rem}
+
+/* display */
+.display{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px}
+.display-expr{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--text2);min-height:1.4em;text-align:right;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.display-val{font-family:'JetBrains Mono',monospace;font-size:2.4rem;font-weight:700;color:var(--text);text-align:right;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.display-val.error{color:var(--accent2);font-size:1.1rem}
+
+/* buttons */
+.btn-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.btn-grid.sci{grid-template-columns:repeat(5,1fr);margin-bottom:7px}
+.k{background:var(--card2);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:600;padding:0;height:52px;border-radius:11px;cursor:pointer;transition:all var(--transition);line-height:1}
+.k:hover{background:#222638;border-color:rgba(124,108,255,.4);color:var(--accent)}
+.k:active{transform:scale(.95)}
+.k.op{color:#c4b5fd;background:rgba(124,108,255,.1);border-color:rgba(124,108,255,.2)}
+.k.op:hover{background:rgba(124,108,255,.2)}
+.k.eq{background:var(--accent);color:#fff;border-color:var(--accent)}
+.k.eq:hover{box-shadow:0 0 20px rgba(124,108,255,.5);background:#9178ff}
+.k.clr{color:var(--accent2);background:rgba(255,101,132,.08);border-color:rgba(255,101,132,.2)}
+.k.clr:hover{background:rgba(255,101,132,.18)}
+.k.sci-k{font-size:.72rem;padding:0 4px}
+
+/* history */
+.history-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;max-height:460px;overflow-y:auto}
+.history-box h3{font-size:.88rem;color:var(--text2);margin-bottom:12px;font-weight:600}
+.h-item{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:.15s}
+.h-item:last-child{border-bottom:none}
+.h-item:hover{background:rgba(124,108,255,.04);border-radius:8px;padding-left:6px}
+.h-expr{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--text2)}
+.h-val{font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--accent);font-weight:700}
+.hist-empty{color:var(--text2);font-size:.82rem;opacity:.6;padding:12px 0}
+
+@media(max-width:680px){main{flex-direction:column}.calc-wrap{flex:none;width:100%}.btn-grid{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">20s<span class="accent">-build</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ 공학용 계산기</span></a>
+    <a href="index.html" class="back-btn">← 툴 목록</a>
+  </div>
+</nav>
+<main>
+  <div class="calc-wrap">
+    <div class="page-header"><h1>🧮 공학용 계산기</h1><p>삼각함수·로그·제곱근 · 키보드 지원</p></div>
+    <div class="display">
+      <div class="display-expr" id="expr"></div>
+      <div class="display-val" id="disp">0</div>
+    </div>
+
+    <!-- scientific row -->
+    <div class="btn-grid sci">
+      <button class="k sci-k" onclick="sci('sin(')">sin</button>
+      <button class="k sci-k" onclick="sci('cos(')">cos</button>
+      <button class="k sci-k" onclick="sci('tan(')">tan</button>
+      <button class="k sci-k" onclick="sci('Math.log(')">ln</button>
+      <button class="k sci-k" onclick="sci('Math.log10(')">log</button>
+      <button class="k sci-k" onclick="sci('Math.sqrt(')">√</button>
+      <button class="k sci-k" onclick="sci('Math.PI')">π</button>
+      <button class="k sci-k" onclick="sci('Math.E')">e</button>
+      <button class="k sci-k" onclick="sci('**2')">x²</button>
+      <button class="k sci-k" onclick="sci('**')">xʸ</button>
+    </div>
+
+    <div class="btn-grid">
+      <button class="k clr" onclick="clear2()">AC</button>
+      <button class="k clr" onclick="del()">⌫</button>
+      <button class="k op" onclick="push('(')">(</button>
+      <button class="k op" onclick="push(')')">)</button>
+      <button class="k op" onclick="push('%')">%</button>
+
+      <button class="k" onclick="push('7')">7</button>
+      <button class="k" onclick="push('8')">8</button>
+      <button class="k" onclick="push('9')">9</button>
+      <button class="k op" onclick="push('/')">÷</button>
+      <button class="k op" onclick="push('*')">×</button>
+
+      <button class="k" onclick="push('4')">4</button>
+      <button class="k" onclick="push('5')">5</button>
+      <button class="k" onclick="push('6')">6</button>
+      <button class="k op" onclick="push('-')">−</button>
+      <button class="k op" onclick="push('+')">+</button>
+
+      <button class="k" onclick="push('1')">1</button>
+      <button class="k" onclick="push('2')">2</button>
+      <button class="k" onclick="push('3')">3</button>
+      <button class="k" onclick="push('.')">.</button>
+      <button class="k eq" onclick="calc()" style="grid-row:span 2">=</button>
+
+      <button class="k" onclick="push('0')" style="grid-column:span 2">0</button>
+      <button class="k op" onclick="push('**')">^</button>
+      <button class="k op" onclick="toggleSign()">±</button>
+    </div>
+  </div>
+
+  <div class="history-wrap">
+    <div style="height:68px"></div>
+    <div class="history-box">
+      <h3>계산 히스토리</h3>
+      <div id="history"><div class="hist-empty">계산 결과가 여기에 기록됩니다</div></div>
+    </div>
+  </div>
+</main>
+<script>
+let expr='',result='0',history=[];
+const D=document.getElementById('disp');
+const E=document.getElementById('expr');
+
+function display(v){D.textContent=v;D.className='display-val'+(v==='Error'?' error':'')}
+function push(v){
+  const map={'÷':'/','×':'*','−':'-'};
+  expr+=map[v]||v;display(expr);E.textContent='';
+}
+function sci(v){expr+=v;display(expr)}
+function clear2(){expr='';result='0';display('0');E.textContent=''}
+function del(){expr=expr.slice(0,-1);display(expr||'0')}
+function toggleSign(){if(!expr)return;expr=expr.startsWith('-')?expr.slice(1):'-'+expr;display(expr)}
+
+function calc(){
+  if(!expr)return;
+  try{
+    const safe=expr.replace(/sin/g,'Math.sin').replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan').replace(/√/g,'Math.sqrt').replace(/π/g,'Math.PI');
+    // convert degrees for trig
+    const withDeg=safe.replace(/Math\.(sin|cos|tan)\(/g,'Math.$1(Math.PI/180*');
+    const r=Function('"use strict";return ('+withDeg+')')();
+    const rs=parseFloat(r.toPrecision(12)).toString();
+    const h={expr,result:rs};
+    history.unshift(h);if(history.length>20)history.pop();
+    renderHistory();
+    E.textContent=expr+' =';
+    expr=rs;result=rs;display(rs);
+  }catch{display('Error');setTimeout(()=>{display(result||'0');expr=result||''},1200)}
+}
+
+function renderHistory(){
+  const el=document.getElementById('history');
+  if(!history.length){el.innerHTML='<div class="hist-empty">계산 결과가 여기에 기록됩니다</div>';return}
+  el.innerHTML=history.map(h=>`<div class="h-item" onclick="useHist('${h.result}')"><div class="h-expr">${h.expr}</div><div class="h-val">${h.result}</div></div>`).join('');
+}
+
+function useHist(v){expr=v;display(v);E.textContent=''}
+
+document.addEventListener('keydown',e=>{
+  if(/^[0-9+\-*/.()%]$/.test(e.key))push(e.key);
+  else if(e.key==='Enter'||e.key==='=')calc();
+  else if(e.key==='Backspace')del();
+  else if(e.key==='Escape')clear2();
+});
+</script>
+</body>
+</html>
