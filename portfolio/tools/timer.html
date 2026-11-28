@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⏱️ 뽀모도로 타이머 | 20s-build tools</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--bg:#090a10;--bg2:#10121b;--card:#161824;--card2:#1c1f2e;--border:#262a3d;--accent:#7c6cff;--accent2:#ff6584;--accent3:#38bdf8;--text:#eef0f8;--text2:#9ba1bd;--radius:16px;--transition:.22s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+nav{position:sticky;top:0;z-index:100;padding:14px 0;backdrop-filter:blur(18px);background:rgba(9,10,16,.85);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:700px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--text);text-decoration:none}.accent{color:var(--accent)}
+.back-btn{background:rgba(124,108,255,.12);border:1px solid rgba(124,108,255,.28);color:#c4b5fd;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all var(--transition)}
+.back-btn:hover{background:var(--accent);color:#fff}
+main{flex:1;max-width:700px;margin:0 auto;padding:48px 24px;width:100%;display:flex;flex-direction:column;align-items:center;gap:28px}
+.page-header{text-align:center}.page-header h1{font-size:1.8rem;font-weight:800;margin-bottom:6px}.page-header p{color:var(--text2);font-size:.9rem}
+
+/* mode tabs */
+.mode-tabs{display:flex;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px}
+.mtab{font-family:inherit;font-size:.82rem;font-weight:600;padding:9px 20px;border-radius:9px;border:none;background:transparent;color:var(--text2);cursor:pointer;transition:.2s}
+.mtab.active{background:rgba(124,108,255,.16);color:#c4b5fd}
+
+/* custom */
+.custom-row{display:flex;gap:12px;align-items:center;display:none}
+.custom-row.show{display:flex}
+.custom-row input{font-family:'JetBrains Mono',monospace;background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:10px;width:72px;font-size:.95rem;text-align:center;outline:none;transition:border-color var(--transition)}
+.custom-row input:focus{border-color:var(--accent)}
+.custom-row label{font-size:.82rem;color:var(--text2)}
+
+/* timer ring */
+.timer-wrap{position:relative;width:260px;height:260px}
+svg.ring{width:260px;height:260px;position:absolute;top:0;left:0;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.05);stroke-width:10}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-dasharray:753.98;stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1),stroke .4s;filter:drop-shadow(0 0 12px rgba(124,108,255,.6))}
+.timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.timer-time{font-size:3.2rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.timer-phase{font-size:.78rem;color:var(--text2);font-weight:600;letter-spacing:.08em}
+
+/* session dots */
+.sess-dots{display:flex;gap:10px}
+.sdot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.1);transition:.4s;border:1px solid var(--border)}
+.sdot.done{background:var(--accent);box-shadow:0 0 10px rgba(124,108,255,.6);border-color:var(--accent)}
+
+/* controls */
+.ctrl-row{display:flex;gap:14px}
+.btn{font-family:inherit;font-size:.9rem;font-weight:700;padding:13px 32px;border-radius:12px;border:none;cursor:pointer;transition:all var(--transition);min-width:120px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{box-shadow:0 4px 24px rgba(124,108,255,.5);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+
+.status-msg{font-size:.88rem;color:var(--text2);text-align:center;min-height:1.4em}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">20s<span class="accent">-build</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ 뽀모도로</span></a>
+    <a href="index.html" class="back-btn">← 툴 목록</a>
+  </div>
+</nav>
+<main>
+  <div class="page-header"><h1>⏱️ 뽀모도로 타이머</h1><p>집중-휴식 사이클로 생산성을 극대화하세요</p></div>
+
+  <div class="mode-tabs">
+    <button class="mtab active" data-work="25" data-break="5">뽀모도로 25/5</button>
+    <button class="mtab" data-work="52" data-break="17">딥워크 52/17</button>
+    <button class="mtab" data-work="90" data-break="20">울트라디안 90/20</button>
+    <button class="mtab" data-work="0" data-break="0">커스텀</button>
+  </div>
+
+  <div class="custom-row" id="customRow">
+    <label>집중</label>
+    <input type="number" id="cWork" value="25" min="1" max="180"> 분
+    <label>휴식</label>
+    <input type="number" id="cBreak" value="5" min="1" max="60"> 분
+  </div>
+
+  <div class="timer-wrap">
+    <svg class="ring" viewBox="0 0 260 260">
+      <circle class="ring-bg" cx="130" cy="130" r="120"/>
+      <circle class="ring-fg" id="ring" cx="130" cy="130" r="120"/>
+    </svg>
+    <div class="timer-center">
+      <div class="timer-time" id="timeDisplay">25:00</div>
+      <div class="timer-phase" id="phaseLabel">집중 시간</div>
+    </div>
+  </div>
+
+  <div class="sess-dots" id="sessDots">
+    <div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div>
+  </div>
+
+  <div class="ctrl-row">
+    <button class="btn btn-primary" id="startBtn">▶ 시작</button>
+    <button class="btn btn-ghost" id="resetBtn">↺ 리셋</button>
+  </div>
+
+  <div class="status-msg" id="msg">시작 버튼을 눌러 집중을 시작하세요</div>
+</main>
+<script>
+const CIRC=2*Math.PI*120;
+let wMin=25,bMin=5,total=25*60,rem=25*60,running=false,isBreak=false,sess=0,timer=null;
+
+function fmt(s){return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function render(){
+  document.getElementById('timeDisplay').textContent=fmt(rem);
+  document.getElementById('phaseLabel').textContent=isBreak?'휴식 중 ☕':'집중 시간 🎯';
+  const pct=rem/total;
+  document.getElementById('ring').style.strokeDashoffset=(1-pct)*CIRC;
+  document.getElementById('ring').style.stroke=isBreak?'#38bdf8':'#7c6cff';
+  document.getElementById('ring').style.filter=isBreak?'drop-shadow(0 0 12px rgba(56,189,248,.6))':'drop-shadow(0 0 12px rgba(124,108,255,.6))';
+}
+function beep(f,d){try{const ctx=new AudioContext();const o=ctx.createOscillator();const g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;g.gain.setValueAtTime(.4,0);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d/1000);o.start();o.stop(ctx.currentTime+d/1000)}catch(e){}}
+function switchPhase(){beep(880,350);if(!isBreak){sess++;document.querySelectorAll('.sdot').forEach((d,i)=>d.classList.toggle('done',i<sess%4));document.getElementById('msg').textContent=`🎉 ${sess}번째 집중 완료! 잠깐 쉬세요`}else{document.getElementById('msg').textContent='다시 집중을 시작하세요!'}isBreak=!isBreak;rem=total=(isBreak?bMin:wMin)*60;render()}
+function tick(){if(rem<=0){clearInterval(timer);running=false;document.getElementById('startBtn').textContent='▶ 시작';switchPhase();return}rem--;render()}
+document.getElementById('startBtn').addEventListener('click',()=>{
+  if(running){clearInterval(timer);running=false;document.getElementById('startBtn').textContent='▶ 계속';document.getElementById('msg').textContent='⏸ 일시정지'}
+  else{running=true;timer=setInterval(tick,1000);document.getElementById('startBtn').textContent='⏸ 일시정지';document.getElementById('msg').textContent=isBreak?'잠깐 쉬세요 ☕':'집중하세요! 🎯'}
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  clearInterval(timer);running=false;isBreak=false;rem=total=wMin*60;
+  document.getElementById('startBtn').textContent='▶ 시작';document.getElementById('msg').textContent='리셋 완료';
+  render();
+});
+document.querySelectorAll('.mtab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.mtab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.getElementById('customRow').classList.toggle('show',b.dataset.work==='0');
+  if(b.dataset.work!=='0'){wMin=parseInt(b.dataset.work);bMin=parseInt(b.dataset.break)}
+  clearInterval(timer);running=false;isBreak=false;rem=total=wMin*60;
+  document.getElementById('startBtn').textContent='▶ 시작';render();
+}));
+['cWork','cBreak'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{
+  wMin=parseInt(document.getElementById('cWork').value)||25;
+  bMin=parseInt(document.getElementById('cBreak').value)||5;
+  clearInterval(timer);running=false;isBreak=false;rem=total=wMin*60;render();
+}));
+render();
+</script>
+</body>
+</html>
