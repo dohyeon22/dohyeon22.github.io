@@ -54,6 +54,7 @@ function renderAll() {
   renderProjects(portfolioData.projects || []);
   renderServices(portfolioData.services || []);
   renderArchitecture(portfolioData.architecture || window.PORTFOLIO_SEED?.architecture);
+  renderToolsPreview();
   renderAdminList(portfolioData.projects || []);
   document.getElementById('stat-projects').textContent = (portfolioData.projects || []).length;
   const updated = portfolioData.last_updated || '2026-11-28';
@@ -66,7 +67,38 @@ function renderSkills(skills) {
   bar.innerHTML = skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('');
 }
 
-// ── 스크린샷 모달 ───────────────────────────────────────────────────────────
+const TOOLS_PREVIEW=[
+  {name:'🖱️ 오토클리커',desc:'CPS 측정 · 챌린지 모드',tag:'테스트',url:'./tools/clicker.html'},
+  {name:'⌨️ 타이핑 속도',desc:'WPM · 정확도 실시간 측정',tag:'테스트',url:'./tools/typer.html'},
+  {name:'🔑 비밀번호 생성기',desc:'강도 측정 · 10개 일괄 생성',tag:'보안',url:'./tools/password.html'},
+  {name:'⏱️ 뽀모도로 타이머',desc:'집중-휴식 사이클 · 알림음',tag:'편의',url:'./tools/timer.html'},
+  {name:'📐 단위 변환기',desc:'길이·무게·온도·데이터·속도',tag:'편의',url:'./tools/converter.html'},
+  {name:'🔧 JSON 포맷터',desc:'포맷·압축·키정렬·문법강조',tag:'개발',url:'./tools/json.html'},
+  {name:'🎨 컬러 피커',desc:'HEX/RGB/HSL · 그라디언트',tag:'개발',url:'./tools/color.html'},
+  {name:'⚡ 반응속도 테스트',desc:'ms 단위 측정 · 5회 평균',tag:'테스트',url:'./tools/reaction.html'},
+  {name:'📱 QR코드 생성기',desc:'URL→QR · PNG 다운로드',tag:'편의',url:'./tools/qr.html'},
+  {name:'🔐 해시 생성기',desc:'SHA-256/1/512 · 브라우저 처리',tag:'보안',url:'./tools/hash.html'},
+  {name:'🧮 공학용 계산기',desc:'삼각함수·로그·히스토리',tag:'편의',url:'./tools/calc.html'},
+  {name:'🔍 텍스트 돋보기',desc:'글자크기·폰트·전체화면',tag:'편의',url:'./tools/magnifier.html'},
+  {name:'📦 Base64',desc:'텍스트↔Base64 · 파일 인코딩',tag:'개발',url:'./tools/base64.html'},
+];
+
+function renderToolsPreview(){
+  const grid=document.getElementById('tool-preview-grid');
+  if(!grid)return;
+  grid.innerHTML=TOOLS_PREVIEW.map(t=>`
+    <a class="tool-preview-card" href="${t.url}" target="_blank" rel="noopener">
+      <div class="tp-top">
+        <span class="tp-emoji">${t.name.split(' ')[0]}</span>
+        <span class="tp-tag">${t.tag}</span>
+      </div>
+      <div class="tp-name">${t.name.slice(t.name.indexOf(' ')+1)}</div>
+      <div class="tp-desc">${t.desc}</div>
+      <div class="tp-cta">열기 →</div>
+    </a>
+  `).join('');
+}
+
 let _shotModal = null;
 
 function _ensureShotModal() {
