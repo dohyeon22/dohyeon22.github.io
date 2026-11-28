@@ -137,7 +137,27 @@
       "repo_url": "https://github.com/dohyeon22",
       "metric": "무인 예약발행 가동중",
       "created_by": "본인 + Antigravity",
-      "date": "2026-11"
+      "date": "2026-11",
+      "screenshots": [
+        {
+          "label": "GUI 대시보드 — 대기열 & 메가버튼",
+          "url": "https://i.imgur.com/placeholder1.png",
+          "emoji": "🖥️",
+          "desc": "티스토리 대시보드: 주제 대기열, 자동완성 버튼, 로그 콘솔"
+        },
+        {
+          "label": "티스토리 블로그 발행 결과",
+          "url": "https://20s-build.tistory.com",
+          "emoji": "📝",
+          "desc": "AI가 자동 생성·발행한 SEO 최적화 블로그 포스트"
+        },
+        {
+          "label": "썸네일 자동 생성 예시",
+          "url": "https://i.imgur.com/placeholder2.png",
+          "emoji": "🖼️",
+          "desc": "Pillow로 1200×630 안전영역 자동 렌더링"
+        }
+      ]
     },
     {
       "id": 2,
@@ -156,7 +176,21 @@
       "repo_url": "https://github.com/dohyeon22",
       "metric": "서버 Cron 연동 완료",
       "created_by": "본인 + Antigravity",
-      "date": "2026-11"
+      "date": "2026-11",
+      "screenshots": [
+        {
+          "label": "오라클 서버 Cron 실행 로그",
+          "url": "",
+          "emoji": "☁️",
+          "desc": "PC 없이 24시간 서버에서 자동 발행되는 Cron 출력 로그"
+        },
+        {
+          "label": "Blogger API v3 발행 결과",
+          "url": "",
+          "emoji": "📰",
+          "desc": "OAuth2 자동 갱신 + AI 콘텐츠 → Blogger 발행 완료"
+        }
+      ]
     },
     {
       "id": 3,
@@ -175,7 +209,27 @@
       "repo_url": "https://github.com/dohyeon22",
       "metric": "통합 하네스 v2 가동",
       "created_by": "본인 + AI 협업",
-      "date": "2026-11"
+      "date": "2026-11",
+      "screenshots": [
+        {
+          "label": "디스코드 Hermes 봇 원격 관제",
+          "url": "",
+          "emoji": "💬",
+          "desc": "디스코드에서 명령 → 68개 스킬 중 선택 실행 → 결과 보고"
+        },
+        {
+          "label": "오라클 서버 대학생 계산기 웹",
+          "url": "https://dohyeon-calc.duckdns.org",
+          "emoji": "🌐",
+          "desc": "24시간 Nginx HTTPS 서버에서 서비스 중인 무료 계산기"
+        },
+        {
+          "label": "MCP 4종 연동 구조",
+          "url": "",
+          "emoji": "🔌",
+          "desc": "GitHub·Notion·WordPress·Gumroad MCP 표준 연결 아키텍처"
+        }
+      ]
     },
     {
       "id": 4,
@@ -193,7 +247,27 @@
       "repo_url": "https://github.com/dohyeon22",
       "metric": "V4 렌더링 파이프라인 완성",
       "created_by": "본인 + ChatGPT",
-      "date": "2026-11"
+      "date": "2026-11",
+      "screenshots": [
+        {
+          "label": "물리 바운스 시뮬레이션 쇼츠",
+          "url": "",
+          "emoji": "🎬",
+          "desc": "공이 실시간으로 튀는 물리 엔진 쇼츠 — Python만으로 렌더링"
+        },
+        {
+          "label": "TOP5 랭킹형 쇼츠 프레임",
+          "url": "",
+          "emoji": "🏆",
+          "desc": "AI 대본 → Pillow 이미지 → FFmpeg 1080×1920 자동 편집"
+        },
+        {
+          "label": "유튜브 예약 게시 파이프라인",
+          "url": "",
+          "emoji": "📅",
+          "desc": "YouTube Data API v3로 자동 예약 업로드 & 상태 추적"
+        }
+      ]
     }
   ],
   "last_updated": "2026-11-28",
