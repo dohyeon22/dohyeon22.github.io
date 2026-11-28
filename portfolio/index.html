@@ -261,6 +261,22 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- 스크린샷 미리보기 모달 -->
+<div class="modal-backdrop" id="shot-modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal shot-modal-box">
+    <div class="modal-header">
+      <div>
+        <h3>📸 작업 미리보기</h3>
+        <div class="modal-sub" id="shot-modal-title"></div>
+      </div>
+      <button type="button" class="modal-close" id="shot-modal-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="shot-grid" id="shot-grid"></div>
+    </div>
+  </div>
+</div>
+
 <script src="data.js"></script>
 <script src="script.js"></script>
 </body>
