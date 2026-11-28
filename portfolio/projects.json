@@ -8,7 +8,7 @@
       "github": "https://github.com/dohyeon22",
       "demo": "https://dohyeon-calc.duckdns.org",
       "portfolio_url": "https://dohyeon22.github.io/portfolio/",
-      "email": "gimul9999@nate.com"
+      "email": "dohyeon2233@naver.com"
     },
     "skills": [
       "Python",
@@ -35,36 +35,21 @@
       "title": "블로그 완전 자동화 구축",
       "description": "티스토리·블로그스팟 등 키워드 발굴부터 SEO 본문, 썸네일, 예약 발행까지 무인 파이프라인 구축. 애드센스 최적화 구조 포함.",
       "price": "기능별 협의",
-      "tags": [
-        "티스토리",
-        "블로그스팟",
-        "애드센스",
-        "SEO"
-      ]
+      "tags": ["티스토리", "블로그스팟", "애드센스", "SEO"]
     },
     {
       "id": "yt-shorts",
       "title": "유튜브 쇼츠 자동화 파이프라인",
       "description": "AI 대본·이미지·TTS·자막·물리 시뮬레이션 영상 렌더링부터 다채널 예약 업로드까지 자동화.",
       "price": "기능별 협의",
-      "tags": [
-        "유튜브쇼츠",
-        "FFmpeg",
-        "AI영상",
-        "자동예약"
-      ]
+      "tags": ["유튜브쇼츠", "FFmpeg", "AI영상", "자동예약"]
     },
     {
       "id": "server-harness",
       "title": "24시간 서버 + AI 하네스 구축",
       "description": "오라클 클라우드(ARM64) 등 상시 서버에 디스코드 원격 관제, MCP 연동, 비용 가드, 헬스체크, 자동 백업 하네스 구축.",
       "price": "기능별 협의",
-      "tags": [
-        "Oracle Cloud",
-        "Discord Bot",
-        "MCP",
-        "AI Harness"
-      ]
+      "tags": ["Oracle Cloud", "Discord Bot", "MCP", "AI Harness"]
     }
   ],
   "architecture": {
@@ -122,78 +107,24 @@
     "skill_groups": [
       {
         "name": "수익화 · 콘텐츠 · SNS",
-        "items": [
-          "aihub-autopilot",
-          "aihub-monetize",
-          "blog-seo-magnet",
-          "social-media",
-          "media",
-          "creative"
-        ]
+        "items": ["aihub-autopilot", "aihub-monetize", "blog-seo-magnet", "social-media", "media", "creative"]
       },
       {
         "name": "AI 에이전트 · 하네스",
-        "items": [
-          "autonomous-ai-agents",
-          "harness-operations",
-          "aihub-master",
-          "research",
-          "note-taking"
-        ]
+        "items": ["autonomous-ai-agents", "harness-operations", "aihub-master", "research", "note-taking"]
       },
       {
         "name": "서버 · 개발 · 보안",
-        "items": [
-          "devops",
-          "software-development",
-          "security",
-          "web",
-          "productivity",
-          "email",
-          "apple"
-        ]
+        "items": ["devops", "software-development", "security", "web", "productivity", "email", "apple"]
       }
     ]
   },
   "projects": [
     {
-      "id": 5,
-      "title": "AIHUB 24시간 쇼츠 제작 제어판",
-      "description": "오라클 서버 독립 제작 대기열과 Windows 제어판. 하루 최대 10편 목표, 20개 원본 시각 실험과 권리 확인된 스토리 소재 처리. 프레임 100개와 로컬 자동 테스트 검증; 서버 무인 실운영 및 공개 업로드는 확인 중.",
-      "tech": [
-        "Python",
-        "FFmpeg",
-        "Pillow",
-        "SQLite",
-        "Linux Cron",
-        "Tkinter"
-      ],
-      "status": "개발중",
-      "category": "유튜브자동화",
-      "highlights": [
-        "20개 독립 시각 실험 설계",
-        "하루 최대 10편 슬롯·중복 방지",
-        "영상 해시 및 디코딩 검증",
-        "기존 블로그·하네스와 분리된 제작 경로"
-      ],
-      "demo_url": "",
-      "repo_url": "https://github.com/dohyeon22",
-      "metric": "",
-      "created_by": "본인 + ChatGPT",
-      "date": "2026-11"
-    },
-    {
       "id": 1,
       "title": "티스토리 AI 무인 블로그 자동화 & GUI",
       "description": "Gemini 스트리밍 API + Pillow 썸네일 생성 + Playwright 카카오 세션 유지로 하루 2편 피크타임 자동 예약 발행. 원클릭 Tkinter 대시보드 포함.",
-      "tech": [
-        "Python",
-        "Playwright",
-        "Gemini API",
-        "Pillow",
-        "SQLite",
-        "Tkinter"
-      ],
+      "tech": ["Python", "Playwright", "Gemini API", "Pillow", "SQLite", "Tkinter"],
       "status": "완성",
       "category": "블로그자동화",
       "highlights": [
@@ -232,13 +163,7 @@
       "id": 2,
       "title": "블로그스팟 24시간 서버 자동화",
       "description": "오라클 클라우드 A1 서버에서 Cron으로 하루 2회 자동 실행되는 헤드리스 Blogger API v3 발행 엔진 및 OAuth2 토큰 자동 갱신.",
-      "tech": [
-        "Python",
-        "Google Blogger API v3",
-        "OAuth2",
-        "Oracle Cloud",
-        "Cron"
-      ],
+      "tech": ["Python", "Google Blogger API v3", "OAuth2", "Oracle Cloud", "Cron"],
       "status": "운영중",
       "category": "블로그자동화",
       "highlights": [
@@ -271,15 +196,7 @@
       "id": 3,
       "title": "AI-HUB 멀티 모델 하네스 & 서버 관제탑",
       "description": "여러 AI 모델(ChatGPT·Claude·Gemini·Hermes)이 협업해도 깨지지 않도록 디스코드 게이트웨이, MCP 4종, 비용 가드, SEO/영상 품질 게이트, DB 스냅샷, 인계 브리프를 자동 관리하는 중앙 하네스.",
-      "tech": [
-        "Python",
-        "FastAPI",
-        "SQLite",
-        "Hermes Agent",
-        "Discord Bot",
-        "GitHub MCP",
-        "Nginx HTTPS"
-      ],
+      "tech": ["Python", "FastAPI", "SQLite", "Hermes Agent", "Discord Bot", "GitHub MCP", "Nginx HTTPS"],
       "status": "완성",
       "category": "AI시스템",
       "highlights": [
@@ -318,13 +235,7 @@
       "id": 4,
       "title": "유튜브 쇼츠 AI 스튜디오 V4 파이프라인",
       "description": "썰·정보형·물리 시뮬레이션(공 반사) 등 다중 포맷 쇼츠 대본·이미지·TTS·영상을 자동 렌더링하고 유튜브 예약 게시를 지원하는 파이프라인.",
-      "tech": [
-        "Python",
-        "YouTube API",
-        "FFmpeg",
-        "Pillow",
-        "SQLite"
-      ],
+      "tech": ["Python", "YouTube API", "FFmpeg", "Pillow", "SQLite"],
       "status": "운영중",
       "category": "유튜브자동화",
       "highlights": [
