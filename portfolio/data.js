@@ -363,6 +363,59 @@ window.PORTFOLIO_SEED = {
       ]
     }
   ],
+  "credentials": {
+    "profile": {
+      "eyebrow": "🎂 20세 현역 AI 빌더 · 20s-build (김도현)",
+      "title": "빠른 실행력에 에이전트·보안 기본기를 더한 20세 빌더",
+      "bio": "20대의 속도로 최신 AI 에이전트·MCP·하네스 기술을 직접 실서비스에 적용합니다. 단순 시연이 아니라 24시간 클라우드 서버 가동과 공식 AI·보안 교육 이수를 통해 안정성까지 검증한 시스템을 만듭니다.",
+      "chips": [
+        "20세 (20s-build)",
+        "AI 에이전트 초급·중급 이수",
+        "CTF 보안 5대 분야 이수",
+        "24시간 클라우드 실운영"
+      ]
+    },
+    "items": [
+      {
+        "kind": "cert",
+        "date": "2026.11.20",
+        "title": "에이전틱 기초 중급",
+        "issuer": "DACON Education (데이콘)",
+        "desc": "멀티 스텝 AI 에이전트 설계 및 자율 실행 워크플로우 기초·중급 과정 이수",
+        "tags": [
+          "Agentic AI",
+          "에이전트 워크플로우",
+          "도구 연결"
+        ]
+      },
+      {
+        "kind": "cert",
+        "date": "2026.11.20",
+        "title": "에이전틱 기초 초급",
+        "issuer": "DACON Education (데이콘)",
+        "desc": "AI 에이전트의 구조와 프롬프트·추론·외부 도구 호출 원리 공식 교육 이수",
+        "tags": [
+          "LLM Agent",
+          "Tool Calling",
+          "기초 아키텍처"
+        ]
+      },
+      {
+        "kind": "cert",
+        "date": "2026.11.20",
+        "title": "CTF 해커톤 사전 교육",
+        "issuer": "DACON Education (데이콘)",
+        "desc": "웹해킹·시스템 해킹·포렌식·리버싱·암호학 등 5대 보안 핵심 분야 사전 교육 이수",
+        "tags": [
+          "웹해킹",
+          "시스템해킹",
+          "포렌식",
+          "리버싱",
+          "암호학"
+        ]
+      }
+    ]
+  },
   "last_updated": "2026-12-02",
   "_ai_instructions": "AI 에이전트 등록 규격: projects 배열에 {id(int), title, description, tech(array), status('완성'|'운영중'|'개발중'), category('블로그자동화'|'유튜브자동화'|'AI시스템'|'웹서비스'), highlights(array), demo_url, repo_url, metric, created_by, date('YYYY-MM')} 형식으로 추가하고 data.js 와 projects.json 을 함께 갱신하세요 (또는 portfolio_cli.py add 사용)."
 };
