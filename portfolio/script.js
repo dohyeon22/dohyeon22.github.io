@@ -44,6 +44,9 @@ async function loadData() {
   if (portfolioData && window.PORTFOLIO_SEED?.architecture && !portfolioData.architecture?.flow) {
     portfolioData.architecture = window.PORTFOLIO_SEED.architecture;
   }
+  if (portfolioData && window.PORTFOLIO_SEED?.credentials && !portfolioData.credentials) {
+    portfolioData.credentials = window.PORTFOLIO_SEED.credentials;
+  }
 
   renderAll();
 }
@@ -54,6 +57,7 @@ function renderAll() {
   renderProjects(portfolioData.projects || []);
   renderServices(portfolioData.services || []);
   renderArchitecture(portfolioData.architecture || window.PORTFOLIO_SEED?.architecture);
+  renderCredentials(portfolioData.credentials || window.PORTFOLIO_SEED?.credentials);
   renderToolsPreview();
   renderAdminList(portfolioData.projects || []);
   document.getElementById('stat-projects').textContent = (portfolioData.projects || []).length;
@@ -269,6 +273,48 @@ function renderArchitecture(arch) {
         </div>
       </div>
     `).join('');
+  }
+}
+
+function renderCredentials(cred) {
+  const bannerEl = document.getElementById('builder-banner');
+  const gridEl = document.getElementById('cred-grid');
+  if (!cred) return;
+
+  if (bannerEl && cred.profile) {
+    const p = cred.profile;
+    bannerEl.innerHTML = `
+      <div class="builder-main">
+        <div class="builder-eyebrow">${escapeHtml(p.eyebrow || '🎂 20세 AI 빌더 · 20s-build')}</div>
+        <div class="builder-name">${escapeHtml(p.title || '')}</div>
+        <p class="builder-bio">${escapeHtml(p.bio || '')}</p>
+      </div>
+      <div class="builder-chips">
+        ${(p.chips || []).map(c => `<span class="builder-chip">${escapeHtml(c)}</span>`).join('')}
+      </div>
+    `;
+  }
+
+  if (gridEl && Array.isArray(cred.items)) {
+    gridEl.innerHTML = cred.items.map(item => {
+      const isAward = item.kind === 'award';
+      return `
+        <div class="cred-card">
+          <div class="cred-top">
+            <span class="cred-type ${isAward ? 'cred-type-award' : 'cred-type-cert'}">
+              ${isAward ? '🏆 수상 경력' : '📜 공식 교육 이수'}
+            </span>
+            <span class="cred-date">${escapeHtml(item.date || '')}</span>
+          </div>
+          <h3 class="cred-title">${escapeHtml(item.title || '')}</h3>
+          <div class="cred-issuer">${escapeHtml(item.issuer || '')}</div>
+          <p class="cred-desc">${escapeHtml(item.desc || '')}</p>
+          <div class="cred-tags">
+            ${(item.tags || []).map(t => `<span class="cred-tag">${escapeHtml(t)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 }
 
