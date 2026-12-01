@@ -41,7 +41,7 @@ async function loadData() {
   if (!portfolioData && window.PORTFOLIO_SEED) {
     portfolioData = JSON.parse(JSON.stringify(window.PORTFOLIO_SEED));
   }
-  if (portfolioData && window.PORTFOLIO_SEED?.architecture && !portfolioData.architecture?.flow) {
+  if (portfolioData && window.PORTFOLIO_SEED?.architecture && (!portfolioData.architecture?.flow || !portfolioData.architecture?.glossary)) {
     portfolioData.architecture = window.PORTFOLIO_SEED.architecture;
   }
   if (portfolioData && window.PORTFOLIO_SEED?.credentials && !portfolioData.credentials) {
@@ -271,6 +271,19 @@ function renderArchitecture(arch) {
         <div class="arch-group-items">
           ${(g.items || []).map(it => `<span>${escapeHtml(it)}</span>`).join('')}
         </div>
+      </div>
+    `).join('');
+  }
+
+  const glossaryEl = document.getElementById('arch-glossary-grid');
+  if (glossaryEl && Array.isArray(arch.glossary)) {
+    glossaryEl.innerHTML = arch.glossary.map(item => `
+      <div class="glossary-item">
+        <div class="glossary-head">
+          <span class="glossary-term">${escapeHtml(item.term || '')}</span>
+          <span class="glossary-analogy">${escapeHtml(item.analogy || '')}</span>
+        </div>
+        <p class="glossary-desc">${escapeHtml(item.desc || '')}</p>
       </div>
     `).join('');
   }
