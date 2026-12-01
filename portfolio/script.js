@@ -41,8 +41,11 @@ async function loadData() {
   if (!portfolioData && window.PORTFOLIO_SEED) {
     portfolioData = JSON.parse(JSON.stringify(window.PORTFOLIO_SEED));
   }
-  if (portfolioData && window.PORTFOLIO_SEED?.architecture && (!portfolioData.architecture?.flow || !portfolioData.architecture?.glossary)) {
+  if (portfolioData && window.PORTFOLIO_SEED?.architecture && !portfolioData.architecture?.glossary?.some(g => (g.term || '').includes('Agent Skills'))) {
     portfolioData.architecture = window.PORTFOLIO_SEED.architecture;
+    if (portfolioData.owner && window.PORTFOLIO_SEED.owner?.skills) {
+      portfolioData.owner.skills = window.PORTFOLIO_SEED.owner.skills;
+    }
   }
   if (portfolioData && window.PORTFOLIO_SEED?.credentials && !portfolioData.credentials) {
     portfolioData.credentials = window.PORTFOLIO_SEED.credentials;
