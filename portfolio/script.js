@@ -41,7 +41,7 @@ async function loadData() {
   if (!portfolioData && window.PORTFOLIO_SEED) {
     portfolioData = JSON.parse(JSON.stringify(window.PORTFOLIO_SEED));
   }
-  if (portfolioData && !portfolioData.architecture && window.PORTFOLIO_SEED?.architecture) {
+  if (portfolioData && window.PORTFOLIO_SEED?.architecture && !portfolioData.architecture?.flow) {
     portfolioData.architecture = window.PORTFOLIO_SEED.architecture;
   }
 
@@ -226,17 +226,32 @@ function renderServices(services) {
 }
 
 function renderArchitecture(arch) {
+  const flowEl = document.getElementById('arch-flow');
   const grid = document.getElementById('arch-grid');
   const groupsEl = document.getElementById('arch-skill-groups');
   if (!grid || !arch) return;
   if (arch.title) document.getElementById('arch-title').textContent = arch.title;
   if (arch.subtitle) document.getElementById('arch-sub').textContent = arch.subtitle;
 
+  if (flowEl && Array.isArray(arch.flow)) {
+    flowEl.innerHTML = arch.flow.map(step => `
+      <div class="arch-flow-step">
+        <div class="arch-flow-top">
+          <span class="arch-flow-badge">${escapeHtml(step.badge || '')}</span>
+          <span class="arch-flow-metaphor">${escapeHtml(step.metaphor || '')}</span>
+        </div>
+        <div class="arch-flow-title">${escapeHtml(step.title || '')}</div>
+        <p class="arch-flow-desc">${escapeHtml(step.desc || '')}</p>
+      </div>
+    `).join('');
+  }
+
   grid.innerHTML = (arch.pillars || []).map(p => `
     <div class="arch-card">
       <div class="arch-card-head">
         <span class="arch-icon">${escapeHtml(p.icon || '⚙️')}</span>
         <h3>${escapeHtml(p.title)}</h3>
+        ${p.role ? `<span class="arch-role">${escapeHtml(p.role)}</span>` : ''}
       </div>
       <p class="arch-plain">${escapeHtml(p.plain)}</p>
       <div class="arch-specs">
