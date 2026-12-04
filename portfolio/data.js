@@ -33,39 +33,39 @@ window.PORTFOLIO_SEED = {
   },
   "services": [
     {
-      "id": "blog-auto",
-      "title": "블로그 완전 자동화 구축",
-      "description": "티스토리·블로그스팟 등 키워드 발굴부터 SEO 본문, 썸네일, 예약 발행까지 무인 파이프라인 구축. 애드센스 최적화 구조 포함.",
+      "id": "monitor-bot",
+      "title": "실시간 매물·키워드 감시 & 멀티 알림 봇",
+      "description": "중고 매물·가격·공고·재고를 24시간 웹 모니터링하고, 0원 룰 필터와 AI 채점을 거쳐 텔레그램·이메일·디스코드로 즉시 알림을 발송합니다.",
       "price": "기능별 협의",
       "tags": [
-        "티스토리",
-        "블로그스팟",
-        "애드센스",
-        "SEO"
+        "웹 모니터링",
+        "텔레그램·디스코드",
+        "AI 채점",
+        "중복 차단"
       ]
     },
     {
       "id": "yt-shorts",
-      "title": "유튜브 쇼츠 자동화 파이프라인",
-      "description": "AI 대본·이미지·TTS·자막·물리 시뮬레이션 영상 렌더링부터 다채널 예약 업로드까지 자동화.",
+      "title": "AI 쇼츠·콘텐츠 자동 생성 파이프라인",
+      "description": "주제 입력부터 AI 대본, TTS 음성 합성, FFmpeg 영상 편집·자막 렌더링, 규격 검증 및 예약 발행까지 원스톱 자동화 파이프라인을 구축합니다.",
       "price": "기능별 협의",
       "tags": [
-        "유튜브쇼츠",
-        "FFmpeg",
-        "AI영상",
-        "자동예약"
+        "AI 대본·TTS",
+        "FFmpeg 렌더링",
+        "자동 QA",
+        "예약 발행"
       ]
     },
     {
       "id": "server-harness",
-      "title": "24시간 서버 + 에이전트 · MCP · 하네스 구축",
-      "description": "AI가 내 노션·블로그·깃허브를 직접 다루고(MCP), 24시간 대신 일하되(에이전트), 헛돈 쓰거나 오류를 내지 않게 안전장치(하네스)까지 묶어 오라클 클라우드 서버에 구축합니다.",
+      "title": "24시간 클라우드 AI 관제 & 보안 하네스 구축",
+      "description": "Linux 클라우드 서버 위에 Discord 원격 관제, Multi-LLM 한도 자동 전환, Secret Guard 시크릿 차단 및 자동 백업 체계를 통합 구축합니다.",
       "price": "기능별 협의",
       "tags": [
-        "AI 에이전트",
-        "MCP 연결",
-        "AI 하네스",
-        "24시간 서버"
+        "Linux 클라우드",
+        "Discord 관제",
+        "Secret Guard",
+        "AI 하네스"
       ]
     }
   ],
@@ -262,179 +262,197 @@ window.PORTFOLIO_SEED = {
   "projects": [
     {
       "id": 1,
-      "title": "티스토리 AI 무인 블로그 자동화 & GUI",
-      "description": "Gemini 스트리밍 API + Pillow 썸네일 생성 + Playwright 카카오 세션 유지로 하루 2편 피크타임 자동 예약 발행. 원클릭 Tkinter 대시보드 포함.",
+      "title": "실시간 매물·키워드 감시 & 멀티 알림 봇",
+      "description": "공개 웹 매물·키워드를 24시간 추적해 노이즈(고장·업자·액세서리)를 1차 컷하고, AI 2단 가치 채점 후 텔레그램·이메일·디스코드로 실시간 알림을 발송하는 외주 특화 모니터링 시스템.",
       "tech": [
         "Python",
-        "Playwright",
-        "Gemini API",
-        "Pillow",
         "SQLite",
-        "Tkinter"
+        "Multi-Alert (Telegram/Email/Discord)",
+        "AI 2-Stage Scoring",
+        "Responsive Web Demo"
       ],
       "status": "완성",
-      "category": "블로그자동화",
+      "category": "모니터링·알림봇",
       "highlights": [
-        "11:00 / 19:00 KST 피크타임 자동 예약 발행",
-        "CTR 최적화 제목·표·FAQ HTML 자동 변주(저품질 회피)",
-        "1200x630 썸네일 안전영역 자동 생성",
-        "원클릭 GUI 제어판 & 주제 대기열 관리"
+        "웹 모니터링 + 텔레그램·이메일·디스코드 멀티 채널 실시간 알림 구조",
+        "1차 0원 규칙 필터(고장·업자·예산초과 즉시 컷) + 2차 AI 가성비 S/A/B/C 채점",
+        "SQLite 원장으로 동일 매물 중복 알림 0% 차단 및 가격 인하 시에만 재알림",
+        "비식별 인터랙티브 웹 대시보드 라이브 데모 탑재 (등급 필터·가격/점수 산점도)"
       ],
-      "demo_url": "https://20s-build.tistory.com",
+      "demo_url": "./demos/radar/",
       "repo_url": "https://github.com/dohyeon22",
-      "metric": "무인 예약발행 가동중",
-      "created_by": "본인 + Antigravity",
-      "date": "2026-11",
+      "metric": "라이브 웹 데모 · 중복 알림 0%",
+      "created_by": "본인 설계·구현",
+      "date": "2026-12",
       "screenshots": [
         {
-          "label": "GUI 대시보드 — 대기열 & 메가버튼",
-          "url": "https://i.imgur.com/placeholder1.png",
-          "emoji": "🖥️",
-          "desc": "티스토리 대시보드: 주제 대기열, 자동완성 버튼, 로그 콘솔"
-        },
-        {
-          "label": "티스토리 블로그 발행 결과",
-          "url": "https://20s-build.tistory.com",
-          "emoji": "📝",
-          "desc": "AI가 자동 생성·발행한 SEO 최적화 블로그 포스트"
-        },
-        {
-          "label": "썸네일 자동 생성 예시",
-          "url": "https://i.imgur.com/placeholder2.png",
-          "emoji": "🖼️",
-          "desc": "Pillow로 1200×630 안전영역 자동 렌더링"
+          "label": "라이브 웹 데모 — S/A/B/C 등급 필터 & 산점도",
+          "url": "./demos/radar/",
+          "emoji": "📊",
+          "desc": "브라우저에서 직접 필터링·정렬을 체험할 수 있는 비식별 라이브 대시보드"
         }
       ]
     },
     {
       "id": 2,
-      "title": "블로그스팟 24시간 서버 자동화",
-      "description": "오라클 클라우드 A1 서버에서 Cron으로 하루 2회 자동 실행되는 헤드리스 Blogger API v3 발행 엔진 및 OAuth2 토큰 자동 갱신.",
+      "title": "AI 쇼츠·콘텐츠 자동 생성 파이프라인",
+      "description": "주제 입력 → AI 대본 생성 → TTS 음성 합성 → FFmpeg 영상 편집·자막 렌더링 → 규격 QA 및 예약 발행까지 5단계 무인 콘텐츠 생산 아키텍처.",
       "tech": [
         "Python",
-        "Google Blogger API v3",
-        "OAuth2",
-        "Oracle Cloud",
-        "Cron"
-      ],
-      "status": "운영중",
-      "category": "블로그자동화",
-      "highlights": [
-        "PC를 꺼도 24시간 서버에서 자동 동작",
-        "OAuth2 Refresh Token 자동 갱신",
-        "SQLite 대기열 + 발행 로그 추적",
-        "유료/무료·대학 크레딧 API 멀티 라우팅 대비"
-      ],
-      "demo_url": "",
-      "repo_url": "https://github.com/dohyeon22",
-      "metric": "서버 Cron 연동 완료",
-      "created_by": "본인 + Antigravity",
-      "date": "2026-11",
-      "screenshots": [
-        {
-          "label": "오라클 서버 Cron 실행 로그",
-          "url": "",
-          "emoji": "☁️",
-          "desc": "PC 없이 24시간 서버에서 자동 발행되는 Cron 출력 로그"
-        },
-        {
-          "label": "Blogger API v3 발행 결과",
-          "url": "",
-          "emoji": "📰",
-          "desc": "OAuth2 자동 갱신 + AI 콘텐츠 → Blogger 발행 완료"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "title": "AI-HUB 멀티 모델 하네스 & 서버 관제탑",
-      "description": "여러 AI(ChatGPT·Claude·Gemini·Hermes)를 한 작업실에 묶어 외부 앱을 직접 조작하고(MCP 4종), 비용 폭주나 오류 없이 안전하게 협업하도록(하네스) 자동 통제하는 중앙 관제 시스템.",
-      "tech": [
-        "Python",
-        "FastAPI",
-        "SQLite",
-        "Hermes Agent",
-        "Discord Bot",
-        "GitHub MCP",
-        "Nginx HTTPS"
-      ],
-      "status": "완성",
-      "category": "AI시스템",
-      "highlights": [
-        "디스코드 한 줄 명령 → AI 에이전트가 68개 스킬 중 선택 실행",
-        "GitHub·Notion·WordPress·Gumroad 앱 표준 연결(MCP)",
-        "한도 초과(429) 자동 전환 · 비용 폭주 차단 · SEO/영상 품질 검수",
-        "매일 DB 자동 백업 & 다른 AI 작업 인수인계서(HANDOFF) 생성"
-      ],
-      "demo_url": "https://dohyeon-calc.duckdns.org",
-      "repo_url": "https://github.com/dohyeon22",
-      "metric": "통합 하네스 v2 가동",
-      "created_by": "본인 + AI 협업",
-      "date": "2026-11",
-      "screenshots": [
-        {
-          "label": "디스코드 Hermes 봇 원격 관제",
-          "url": "",
-          "emoji": "💬",
-          "desc": "디스코드에서 명령 → 68개 스킬 중 선택 실행 → 결과 보고"
-        },
-        {
-          "label": "오라클 서버 대학생 계산기 웹",
-          "url": "https://dohyeon-calc.duckdns.org",
-          "emoji": "🌐",
-          "desc": "24시간 Nginx HTTPS 서버에서 서비스 중인 무료 계산기"
-        },
-        {
-          "label": "MCP 4종 연동 구조",
-          "url": "",
-          "emoji": "🔌",
-          "desc": "GitHub·Notion·WordPress·Gumroad MCP 표준 연결 아키텍처"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "title": "유튜브 쇼츠 AI 스튜디오 V4 파이프라인",
-      "description": "썰·정보형·물리 시뮬레이션(공 반사) 등 다중 포맷 쇼츠 대본·이미지·TTS·영상을 자동 렌더링하고 유튜브 예약 게시를 지원하는 파이프라인.",
-      "tech": [
-        "Python",
-        "YouTube API",
-        "FFmpeg",
+        "LLM Script Engine",
+        "TTS Synthesis",
+        "FFmpeg · FFprobe",
         "Pillow",
         "SQLite"
       ],
       "status": "운영중",
-      "category": "유튜브자동화",
+      "category": "콘텐츠자동화",
       "highlights": [
-        "스토리형·랭킹형·물리 바운스 시뮬레이션 3종 엔진",
-        "FFprobe 기반 H.264/AAC 1080x1920 규격 자동 QA",
-        "일일 업로드 상한 및 다채널 확장 구조"
+        "5단계 자동화 흐름: 주제 입력 → 대본 생성 → TTS 음성 합성 → 영상 편집/렌더링 → 예약 발행",
+        "스토리형·랭킹형·시뮬레이션형 멀티 포맷 템플릿 자동 렌더링",
+        "FFprobe 기반 H.264/AAC 1080×1920 규격 자동 QA 및 실패 시 자동 복구",
+        "일일 발행 상한 및 대기열 제어로 안전한 다채널 확장 지원"
       ],
       "demo_url": "",
       "repo_url": "https://github.com/dohyeon22",
-      "metric": "V4 렌더링 파이프라인 완성",
-      "created_by": "본인 + ChatGPT",
+      "metric": "5단계 무인 렌더링 파이프라인",
+      "created_by": "본인 설계·구현",
       "date": "2026-11",
+      "screenshots": []
+    },
+    {
+      "id": 3,
+      "title": "24시간 클라우드 AI 관제실 & 에이전트 자동화",
+      "description": "Linux 클라우드(ARM64) 서버와 Discord 원격 관제를 결합하고, Secret Guard 시크릿 차단·자동 검증·무료 한도 가드레일을 통합한 보안 중심 AI 에이전트 관제 플랫폼.",
+      "tech": [
+        "Linux (Ubuntu ARM64)",
+        "Python",
+        "FastAPI",
+        "Discord Gateway",
+        "SQLite FTS5 RAG",
+        "systemd · Nginx HTTPS",
+        "Secret Guard"
+      ],
+      "status": "운영중",
+      "category": "클라우드·보안",
+      "highlights": [
+        "Linux 클라우드 24시간 상시 가동 + Discord 원격 명령·알림 다이어트 관제",
+        "배포·동기화 전 Secret Guard 자동 스캔으로 API 키·토큰·민감 경로 유출 0건 차단",
+        "Multi-LLM 한도 자동 전환(Failover) + 2진아웃 승격 + 3계층 메모리(Pinned & FTS5 Cold RAG)",
+        "클라우드 무료 티어(OCPU·RAM·디스크·트래픽) 자동 감시 및 일일 스냅샷 백업"
+      ],
+      "demo_url": "https://dohyeon-calc.duckdns.org",
+      "repo_url": "https://github.com/dohyeon22",
+      "metric": "24h 클라우드 · Secret Guard 보안",
+      "created_by": "본인 설계·구현",
+      "date": "2026-12",
+      "screenshots": []
+    },
+    {
+      "id": 4,
+      "title": "카페 브랜드 반응형 웹사이트 샘플 (cafe-brand)",
+      "description": "실사 히어로 이미지(hero.png)와 시그니처 메뉴 4종, 매장 철학, 위치·영업시간, 네이버 예약·SNS 버튼을 담은 소상공인용 원클릭 커스텀 정적 웹사이트.",
+      "tech": [
+        "HTML5",
+        "Responsive CSS",
+        "Vanilla JS",
+        "Static Web",
+        "Hero Photography"
+      ],
+      "status": "완성",
+      "category": "웹·외주샘플",
+      "highlights": [
+        "실사 hero.png 적용 + 외부 CDN·유료 리소스 없는 초고속 정적 웹",
+        "시그니처 메뉴 4종·매장 소개·위치·영업시간·예약/인스타 버튼 구성",
+        "하단 설정 블록에서 상호·색상·메뉴·링크만 바꾸면 즉시 납품 가능",
+        "모바일 1열 자동 재배치 반응형 레이아웃 지원"
+      ],
+      "demo_url": "./demos/cafe-brand/",
+      "repo_url": "https://github.com/dohyeon22",
+      "metric": "라이브 웹 데모 · 실사 적용",
+      "created_by": "본인 설계·구현",
+      "date": "2026-12",
       "screenshots": [
         {
-          "label": "물리 바운스 시뮬레이션 쇼츠",
-          "url": "",
-          "emoji": "🎬",
-          "desc": "공이 실시간으로 튀는 물리 엔진 쇼츠 — Python만으로 렌더링"
-        },
-        {
-          "label": "TOP5 랭킹형 쇼츠 프레임",
-          "url": "",
-          "emoji": "🏆",
-          "desc": "AI 대본 → Pillow 이미지 → FFmpeg 1080×1920 자동 편집"
-        },
-        {
-          "label": "유튜브 예약 게시 파이프라인",
-          "url": "",
-          "emoji": "📅",
-          "desc": "YouTube Data API v3로 자동 예약 업로드 & 상태 추적"
+          "label": "카페 브랜드 메인 히어로 실사",
+          "url": "./demos/cafe-brand/hero.png",
+          "emoji": "☕",
+          "desc": "실사 hero.png가 반영된 베이커리·카페 브랜드 소개 페이지"
         }
       ]
+    },
+    {
+      "id": 5,
+      "title": "다크 톤 비스트로·다이닝 메뉴판 웹 (bistro-menu)",
+      "description": "고급 다크 톤 디자인에 실사 hero.png, 시즌 메뉴판, 공간 안내, 예약 문의 섹션을 결합한 다이닝·바 전용 반응형 브랜드 웹사이트 샘플.",
+      "tech": [
+        "HTML5",
+        "Dark Theme CSS",
+        "Vanilla JS",
+        "Static Web",
+        "Hero Photography"
+      ],
+      "status": "완성",
+      "category": "웹·외주샘플",
+      "highlights": [
+        "실사 hero.png 기반 다크 톤 비스트로·다이닝 브랜드 무드 구현",
+        "시즌 메뉴판·공간 안내·예약 문의 원페이지 반응형 구조",
+        "빌드 과정 없이 브라우저 즉시 실행 및 정적 호스팅 원클릭 배포",
+        "하단 설정 블록으로 매장 정보·메뉴·예약 링크 간편 교체"
+      ],
+      "demo_url": "./demos/bistro-menu/",
+      "repo_url": "https://github.com/dohyeon22",
+      "metric": "라이브 웹 데모 · 다크 다이닝",
+      "created_by": "본인 설계·구현",
+      "date": "2026-12",
+      "screenshots": [
+        {
+          "label": "비스트로 다이닝 메인 히어로 실사",
+          "url": "./demos/bistro-menu/hero.png",
+          "emoji": "🍷",
+          "desc": "실사 hero.png가 반영된 다크 톤 다이닝·시즌 메뉴판 페이지"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "폴더 엑셀·CSV 원클릭 취합기 (FolderMerge.exe)",
+      "description": "폴더 안 여러 .xlsx/.csv 파일을 한 번에 통합하고 빈 행 및 기준 컬럼 중복을 자동 제거해 통합 데이터·취합 요약 시트로 저장하는 설치 불필요 Windows 단일 EXE 프로그램.",
+      "tech": [
+        "Python",
+        "PyInstaller (.exe)",
+        "Tkinter GUI",
+        "openpyxl",
+        "CSV UTF-8/BOM"
+      ],
+      "status": "완성",
+      "category": "업무자동화",
+      "highlights": [
+        "Python 설치 없이 바로 실행되는 단일 Windows 실행파일(FolderMerge.exe) 빌드 완료",
+        "폴더 내 .xlsx 및 UTF-8/BOM .csv 파일 일괄 병합 + 빈 행·중복 컬럼 자동 정리",
+        "결과 파일에 '통합 데이터'와 '취합 요약' 2개 시트 자동 생성",
+        "CLI --dry-run 미리보기 모드 및 비개발자용 사용 설명서 포함"
+      ],
+      "demo_url": "",
+      "repo_url": "https://github.com/dohyeon22",
+      "metric": "단일 EXE 빌드 완료 (FolderMerge.exe)",
+      "created_by": "본인 설계·구현",
+      "date": "2026-12",
+      "screenshots": []
+    }
+  ],
+  "archived_projects": [
+    {
+      "id": 101,
+      "title": "티스토리 AI 무인 블로그 자동화 & GUI (보관)",
+      "category": "블로그자동화",
+      "date": "2026-11"
+    },
+    {
+      "id": 102,
+      "title": "블로그스팟 24시간 서버 자동화 (보관)",
+      "category": "블로그자동화",
+      "date": "2026-11"
     }
   ],
   "credentials": {
@@ -490,6 +508,6 @@ window.PORTFOLIO_SEED = {
       }
     ]
   },
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-04",
   "_ai_instructions": "AI 에이전트 등록 규격: projects 배열에 {id(int), title, description, tech(array), status('완성'|'운영중'|'개발중'), category('블로그자동화'|'유튜브자동화'|'AI시스템'|'웹서비스'), highlights(array), demo_url, repo_url, metric, created_by, date('YYYY-MM')} 형식으로 추가하고 data.js 와 projects.json 을 함께 갱신하세요 (또는 portfolio_cli.py add 사용)."
 };

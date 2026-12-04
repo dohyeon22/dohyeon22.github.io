@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'portfolio_20s_build_data_v1';
+const STORAGE_KEY = 'portfolio_20s_build_data_v3_assets';
 let portfolioData = null;
 let activeCategory = 'ALL';
 let searchQuery = '';
@@ -75,6 +75,7 @@ function renderSkills(skills) {
 }
 
 const TOOLS_PREVIEW=[
+  {name:'📊 CSV 통합·중복 미리보기',desc:'CSV 2개 로컬 통합 · 중복 행 하이라이트',tag:'업무',url:'./tools/csv-merge-preview/'},
   {name:'🖱️ 오토클리커',desc:'CPS 측정 · 챌린지 모드',tag:'테스트',url:'./tools/clicker.html'},
   {name:'⌨️ 타이핑 속도',desc:'WPM · 정확도 실시간 측정',tag:'테스트',url:'./tools/typer.html'},
   {name:'🔑 비밀번호 생성기',desc:'강도 측정 · 10개 일괄 생성',tag:'보안',url:'./tools/password.html'},

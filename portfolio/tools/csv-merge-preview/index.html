@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV 2개 통합 · 중복 미리보기 | 무료 브라우저 웹 툴</title>
+  <meta name="description" content="서버 업로드 없이 브라우저 안에서 100% 로컬 처리로 CSV 2개를 통합하고 중복 행(원본 파일명·행 번호 표시)을 즉시 하이라이트합니다." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090a10;
+      --card: #161824;
+      --card2: #1c1f2e;
+      --border: #262a3d;
+      --accent: #7c6cff;
+      --accent2: #38bdf8;
+      --green: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --text: #eef0f8;
+      --muted: #9ba1bd;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: radial-gradient(ellipse 65% 40% at 50% 0%, rgba(124,108,255,.14), transparent 70%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px); background: rgba(9,10,16,.86);
+      border-bottom: 1px solid var(--border); padding: 13px 20px;
+    }
+    .nav-inner {
+      max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-title { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .pill-local {
+      font-size: .72rem; font-weight: 700; color: #4ade80;
+      background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.35);
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .nav-links { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; font-size: .84rem; font-weight: 600;
+      cursor: pointer; transition: all .16s ease; display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--accent); background: #23273a; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #6b5be8; }
+    .btn-green { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .btn-green:hover { background: #15803d; }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero { margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: .94rem; }
+
+    .drop-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 16px;
+    }
+    .drop-zone {
+      background: var(--card); border: 2px dashed var(--border); border-radius: var(--radius);
+      padding: 24px 18px; text-align: center; cursor: pointer; transition: all .18s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--accent); background: rgba(124,108,255,.08);
+    }
+    .drop-zone.loaded {
+      border-style: solid; border-color: rgba(34,197,94,.55); background: rgba(34,197,94,.06);
+    }
+    .drop-icon { font-size: 1.8rem; }
+    .drop-title { font-weight: 700; font-size: .96rem; }
+    .drop-sub { font-size: .8rem; color: var(--muted); }
+    .drop-zone input[type="file"] { display: none; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px; margin-bottom: 16px;
+    }
+    .toolbar-left, .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select {
+      background: #0e1018; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 9px; font-size: .84rem; font-family: inherit; outline: none;
+    }
+    select:focus { border-color: var(--accent); }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .kpi .lbl { font-size: .76rem; color: var(--muted); }
+    .kpi .val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+    .kpi .val.dup { color: #fbbf24; }
+    .kpi .val.ok { color: #4ade80; }
+
+    .table-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: auto; max-height: 460px; margin-bottom: 24px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+    th, td {
+      padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap;
+    }
+    thead th {
+      position: sticky; top: 0; z-index: 2; background: #1d2133; color: #cbd5e1; font-weight: 700;
+    }
+    tr.is-dup { background: rgba(245,158,11,.13); }
+    tr.is-dup td:first-child { border-left: 3px solid var(--warn); }
+    .badge-dup {
+      display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(245,158,11,.2); border: 1px solid rgba(245,158,11,.5); color: #fde68a;
+    }
+    .badge-ok {
+      display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(34,197,94,.14); border: 1px solid rgba(34,197,94,.38); color: #86efac;
+    }
+    .src-chip {
+      font-family: Consolas, monospace; font-size: .76rem; color: #93c5fd;
+      background: rgba(56,189,248,.1); padding: 2px 6px; border-radius: 6px;
+    }
+    .empty-state {
+      padding: 46px 20px; text-align: center; color: var(--muted); font-size: .92rem;
+    }
+
+    /* Kmong Conversion CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(124,108,255,.16), rgba(56,189,248,.1));
+      border: 1px solid rgba(124,108,255,.45); border-radius: 16px;
+      padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px;
+    }
+    .cta-text h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 6px; }
+    .cta-text p { font-size: .88rem; color: #cbd5e1; max-width: 680px; }
+    .cta-prices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .price-chip {
+      font-size: .8rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: rgba(15,23,42,.75); border: 1px solid rgba(124,108,255,.45); color: #e0e7ff;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-title">
+        <span>📊 CSV 2개 통합 · 중복 미리보기</span>
+        <span class="pill-local">🔒 100% 브라우저 로컬 처리</span>
+      </div>
+      <div class="nav-links">
+        <a class="btn" href="../">← 무료 툴 목록</a>
+        <a class="btn btn-primary" href="../../#contact">외주 문의 →</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <h1>CSV 2개 드래그 통합 &amp; 중복 행 하이라이트</h1>
+      <p>파일은 서버로 전송되지 않고 내 브라우저 안에서만 안전하게 처리됩니다. 통합 결과와 중복 행의 <strong>원본 파일명 · 행 번호</strong>를 즉시 확인해 보세요.</p>
+    </header>
+
+    <section class="drop-grid">
+      <label class="drop-zone" id="zone1">
+        <input type="file" id="file1" accept=".csv,text/csv" />
+        <div class="drop-icon">📄</div>
+        <div class="drop-title" id="name1">CSV 파일 1 드래그 또는 클릭</div>
+        <div class="drop-sub" id="meta1">UTF-8 CSV 지원 (예: 1주차_주문내역.csv)</div>
+      </label>
+      <label class="drop-zone" id="zone2">
+        <input type="file" id="file2" accept=".csv,text/csv" />
+        <div class="drop-icon">📄</div>
+        <div class="drop-title" id="name2">CSV 파일 2 드래그 또는 클릭</div>
+        <div class="drop-sub" id="meta2">UTF-8 CSV 지원 (예: 2주차_주문내역.csv)</div>
+      </label>
+    </section>
+
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <button type="button" class="btn btn-primary" id="btnSample">✨ 샘플 CSV 2개 체험하기</button>
+        <button type="button" class="btn" id="btnReset">↺ 초기화</button>
+      </div>
+      <div class="toolbar-right">
+        <select id="dupKeySelect" title="중복 판별 기준 컬럼">
+          <option value="__ALL__">중복 기준: 전체 행 일치</option>
+        </select>
+        <select id="viewMode" title="표시 필터">
+          <option value="all">전체 통합 보기</option>
+          <option value="dup">중복 행만 보기</option>
+          <option value="unique">중복 제거 미리보기</option>
+        </select>
+        <button type="button" class="btn btn-green" id="btnDownload">⬇ 현재 결과 CSV 저장</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="lbl">통합 전체 행</div><div class="val" id="kpiTotal">0</div></div>
+      <div class="kpi"><div class="lbl">고유 행 (중복 제외)</div><div class="val ok" id="kpiUnique">0</div></div>
+      <div class="kpi"><div class="lbl">중복 감지 행</div><div class="val dup" id="kpiDup">0</div></div>
+      <div class="kpi"><div class="lbl">현재 표시 행</div><div class="val" id="kpiShown">0</div></div>
+    </section>
+
+    <section class="table-wrap" id="tableWrap">
+      <div class="empty-state">
+        CSV 파일 2개를 올려보거나 상단의 <strong>✨ 샘플 CSV 2개 체험하기</strong> 버튼을 눌러 즉시 테스트해 보세요.
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <div class="cta-text">
+        <h2>💼 반복되는 엑셀·CSV 정리를 자동화하고 싶으신가요?</h2>
+        <p>브라우저 미리보기로 확인하신 구조를 그대로 확장해, 실제 업무 양식에 맞춘 통합·중복 검토 시트 정리 또는 폴더 전체를 1클릭으로 합치는 Windows 실행 프로그램을 제작해 드립니다.</p>
+        <div class="cta-prices">
+          <span class="price-chip">📊 500행 이상 대용량 정리 · 10,000원</span>
+          <span class="price-chip">⚡ 폴더 원클릭 Windows 실행기 제작 · 39,000원</span>
+        </div>
+      </div>
+      <div>
+        <a class="btn btn-primary" href="../../#contact" style="padding:12px 20px;font-size:.92rem;">포트폴리오 문의 섹션으로 이동 →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = { files: [null, null], headers: [], merged: [], shown: [] };
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cur += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ',') { row.push(cur.trim()); cur = ""; }
+          else if (ch === '\r' && next === '\n') { row.push(cur.trim()); rows.push(row); row = []; cur = ""; i++; }
+          else if (ch === '\n' || ch === '\r') { row.push(cur.trim()); rows.push(row); row = []; cur = ""; }
+          else { cur += ch; }
+        }
+      }
+      if (cur.length > 0 || row.length > 0) { row.push(cur.trim()); rows.push(row); }
+      return rows.filter((r) => r.some((cell) => cell !== ""));
+    }
+
+    function loadFileObj(slotIndex, fileName, text) {
+      const parsed = parseCSV(text);
+      if (parsed.length < 2) {
+        alert(`${fileName}: 헤더와 최소 1개 이상의 데이터 행이 필요합니다.`);
+        return;
+      }
+      const headers = parsed[0];
+      const records = parsed.slice(1).map((cols, idx) => {
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = cols[i] ?? ""; });
+        return { source_file: fileName, source_row: idx + 2, data: obj };
+      });
+      state.files[slotIndex] = { name: fileName, headers, records };
+
+      const zone = $(slotIndex === 0 ? "zone1" : "zone2");
+      zone.classList.add("loaded");
+      $(slotIndex === 0 ? "name1" : "name2").textContent = `✅ ${fileName}`;
+      $(slotIndex === 0 ? "meta1" : "meta2").textContent = `${records.length}행 · 컬럼 ${headers.length}개 로드됨`;
+      rebuildMerged();
+    }
+
+    function rebuildMerged() {
+      const active = state.files.filter(Boolean);
+      if (active.length === 0) {
+        state.headers = [];
+        state.merged = [];
+        renderTable();
+        return;
+      }
+
+      const headerSet = [];
+      active.forEach((f) => f.headers.forEach((h) => { if (!headerSet.includes(h)) headerSet.push(h); }));
+      state.headers = headerSet;
+
+      const sel = $("dupKeySelect");
+      const prevKey = sel.value;
+      sel.innerHTML = `<option value="__ALL__">중복 기준: 전체 행 일치</option>` +
+        headerSet.map((h) => `<option value="${esc(h)}">중복 기준: ${esc(h)} 컬럼</option>`).join("");
+      if ([...sel.options].some((o) => o.value === prevKey)) sel.value = prevKey;
+
+      const keyCol = sel.value;
+      const rawRows = [];
+      active.forEach((f) => f.records.forEach((r) => rawRows.push(r)));
+
+      const counts = new Map();
+      rawRows.forEach((r) => {
+        const sig = keyCol === "__ALL__"
+          ? headerSet.map((h) => (r.data[h] ?? "").toLowerCase()).join("||")
+          : String(r.data[keyCol] ?? "").toLowerCase();
+        r._sig = sig;
+        counts.set(sig, (counts.get(sig) || 0) + 1);
+      });
+
+      const seen = new Set();
+      state.merged = rawRows.map((r) => {
+        const isDup = (counts.get(r._sig) || 0) > 1;
+        const isFirst = !seen.has(r._sig);
+        seen.add(r._sig);
+        return { ...r, isDup, isFirst };
+      });
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const wrap = $("tableWrap");
+      if (state.merged.length === 0) {
+        $("kpiTotal").textContent = "0";
+        $("kpiUnique").textContent = "0";
+        $("kpiDup").textContent = "0";
+        $("kpiShown").textContent = "0";
+        wrap.innerHTML = `<div class="empty-state">CSV 파일 2개를 올려보거나 상단의 <strong>✨ 샘플 CSV 2개 체험하기</strong> 버튼을 눌러 즉시 테스트해 보세요.</div>`;
+        state.shown = [];
+        return;
+      }
+
+      const mode = $("viewMode").value;
+      let list = state.merged;
+      if (mode === "dup") list = state.merged.filter((r) => r.isDup);
+      else if (mode === "unique") list = state.merged.filter((r) => r.isFirst);
+      state.shown = list;
+
+      const total = state.merged.length;
+      const uniqueCnt = state.merged.filter((r) => r.isFirst).length;
+      const dupCnt = state.merged.filter((r) => r.isDup).length;
+
+      $("kpiTotal").textContent = total.toLocaleString();
+      $("kpiUnique").textContent = uniqueCnt.toLocaleString();
+      $("kpiDup").textContent = dupCnt.toLocaleString();
+      $("kpiShown").textContent = list.length.toLocaleString();
+
+      const previewLimit = 300;
+      const sliced = list.slice(0, previewLimit);
+
+      const thead = `<tr>
+        <th>상태</th>
+        <th>원본 파일명</th>
+        <th>행 번호</th>
+        ${state.headers.map((h) => `<th>${esc(h)}</th>`).join("")}
+      </tr>`;
+
+      const tbody = sliced.map((r) => `
+        <tr class="${r.isDup ? "is-dup" : ""}">
+          <td>${r.isDup ? `<span class="badge-dup">중복</span>` : `<span class="badge-ok">정상</span>`}</td>
+          <td><span class="src-chip">${esc(r.source_file)}</span></td>
+          <td>#${r.source_row}</td>
+          ${state.headers.map((h) => `<td>${esc(r.data[h] ?? "")}</td>`).join("")}
+        </tr>
+      `).join("");
+
+      const limitNote = list.length > previewLimit
+        ? `<div style="padding:10px 14px;font-size:.8rem;color:#fbbf24;border-top:1px solid var(--border);">※ 미리보기는 상위 ${previewLimit}행까지 표시합니다. (전체 ${list.length.toLocaleString()}행은 CSV 저장 또는 500행 이상 대용량 정리 서비스 이용)</div>`
+        : "";
+
+      wrap.innerHTML = `<table><thead>${thead}</thead><tbody>${tbody}</tbody></table>${limitNote}`;
+    }
+
+    function bindDropZone(slotIndex, zoneId, inputId) {
+      const zone = $(zoneId);
+      const input = $(inputId);
+      const handleFile = (file) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => loadFileObj(slotIndex, file.name, String(reader.result || ""));
+        reader.readAsText(file, "utf-8");
+      };
+      input.addEventListener("change", (e) => handleFile(e.target.files[0]));
+      zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("dragover"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("dragover");
+        handleFile(e.dataTransfer.files[0]);
+      });
+    }
+
+    bindDropZone(0, "zone1", "file1");
+    bindDropZone(1, "zone2", "file2");
+
+    $("dupKeySelect").addEventListener("change", rebuildMerged);
+    $("viewMode").addEventListener("change", renderTable);
+
+    $("btnSample").addEventListener("click", () => {
+      const sample1 = [
+        "주문번호,고객명,상품명,금액,주문일",
+        "ORD-1001,김민수,아메리카노 원두 500g,18000,2026-12-01",
+        "ORD-1002,이서연,드립백 선물세트,29000,2026-12-01",
+        "ORD-1003,박지훈,콜드브루 보틀 1L,15000,2026-12-02",
+        "ORD-1004,최유진,디카페인 원두 200g,12000,2026-12-02"
+      ].join("\n");
+      const sample2 = [
+        "주문번호,고객명,상품명,금액,주문일",
+        "ORD-1003,박지훈,콜드브루 보틀 1L,15000,2026-12-02",
+        "ORD-1004,최유진,디카페인 원두 200g,12000,2026-12-02",
+        "ORD-1005,정하늘,바닐라 시럽 750ml,14500,2026-12-03",
+        "ORD-1006,한도윤,에스프레소 블렌드 1kg,32000,2026-12-04"
+      ].join("\n");
+      loadFileObj(0, "1주차_주문내역.csv", sample1);
+      loadFileObj(1, "2주차_주문내역.csv", sample2);
+    });
+
+    $("btnReset").addEventListener("click", () => {
+      state.files = [null, null];
+      state.headers = [];
+      state.merged = [];
+      state.shown = [];
+      ["zone1", "zone2"].forEach((id) => $(id).classList.remove("loaded"));
+      $("name1").textContent = "CSV 파일 1 드래그 또는 클릭";
+      $("meta1").textContent = "UTF-8 CSV 지원 (예: 1주차_주문내역.csv)";
+      $("name2").textContent = "CSV 파일 2 드래그 또는 클릭";
+      $("meta2").textContent = "UTF-8 CSV 지원 (예: 2주차_주문내역.csv)";
+      $("file1").value = "";
+      $("file2").value = "";
+      renderTable();
+    });
+
+    $("btnDownload").addEventListener("click", () => {
+      if (!state.shown || state.shown.length === 0) {
+        alert("저장할 데이터가 없습니다. 먼저 CSV를 업로드하거나 샘플을 체험해 보세요.");
+        return;
+      }
+      const csvEsc = (v) => {
+        const s = String(v ?? "");
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const cols = ["상태", "원본파일명", "원본행번호", ...state.headers];
+      const lines = [cols.map(csvEsc).join(",")];
+      state.shown.forEach((r) => {
+        const rowVals = [r.isDup ? "중복" : "정상", r.source_file, r.source_row, ...state.headers.map((h) => r.data[h] ?? "")];
+        lines.push(rowVals.map(csvEsc).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `csv_merge_${$("viewMode").value}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
