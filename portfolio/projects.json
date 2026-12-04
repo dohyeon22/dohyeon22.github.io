@@ -242,14 +242,7 @@
       "metric": "라이브 웹 데모 · 중복 알림 0%",
       "created_by": "본인 설계·구현",
       "date": "2026-12",
-      "screenshots": [
-        {
-          "label": "라이브 웹 데모 — S/A/B/C 등급 필터 & 산점도",
-          "url": "./demos/radar/",
-          "emoji": "📊",
-          "desc": "브라우저에서 직접 필터링·정렬을 체험할 수 있는 비식별 라이브 대시보드"
-        }
-      ]
+      "screenshots": []
     },
     {
       "id": 2,
@@ -313,7 +306,6 @@
         {
           "label": "카페 브랜드 메인 히어로 실사",
           "url": "./demos/cafe-brand/hero.png",
-          "emoji": "☕",
           "desc": "실사 hero.png가 반영된 베이커리·카페 브랜드 소개 페이지"
         }
       ]
@@ -340,7 +332,6 @@
         {
           "label": "비스트로 다이닝 메인 히어로 실사",
           "url": "./demos/bistro-menu/hero.png",
-          "emoji": "🍷",
           "desc": "실사 hero.png가 반영된 다크 톤 다이닝·시즌 메뉴판 페이지"
         }
       ]

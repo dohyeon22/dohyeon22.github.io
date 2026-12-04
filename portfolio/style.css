@@ -700,12 +700,12 @@ body {
 .btn-primary:hover { box-shadow: 0 4px 24px rgba(124, 108, 255, .5); transform: translateY(-2px); }
 
 .shot-modal-box {
-  max-width: 820px;
+  max-width: 920px;
 }
 .shot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
 }
 .shot-card {
   background: var(--card);
@@ -717,16 +717,25 @@ body {
 }
 .shot-card:hover {
   border-color: var(--accent);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 .shot-visual {
-  width: 100%; height: 148px;
-  background: linear-gradient(135deg, #161824 0%, #1c1f2e 100%);
-  display: flex; align-items: center; justify-content: center;
+  width: 100%;
+  min-height: 220px;
+  max-height: 480px;
+  background: #0d0f17;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  text-decoration: none;
 }
 .shot-visual img {
-  width: 100%; height: 100%; object-fit: cover;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  display: block;
 }
 .shot-no-img {
   background: linear-gradient(135deg, #161824 0%, #1c1f2e 100%);

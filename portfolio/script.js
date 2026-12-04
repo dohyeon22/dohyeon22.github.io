@@ -121,33 +121,37 @@ function _ensureShotModal() {
   return _shotModal;
 }
 
+function isRealImageUrl(u) {
+  if (!u || typeof u !== 'string') return false;
+  const trimmed = u.trim();
+  if (/placeholder/i.test(trimmed)) return false;
+  const allowedPrefix = /^(https?:\/\/|\.\/|screenshots\/|demos\/)/i.test(trimmed);
+  const imageExt = /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(trimmed);
+  return allowedPrefix && imageExt;
+}
+
+function getRealShots(project) {
+  return (project?.screenshots || []).filter(s => s && isRealImageUrl(s.url));
+}
+
 function openShotModal(project) {
   const m = _ensureShotModal();
   if (!m) return;
+  const shots = getRealShots(project);
+  if (!shots.length) return;
   document.getElementById('shot-modal-title').textContent = project.title;
   const grid = document.getElementById('shot-grid');
-  const shots = project.screenshots || [];
-  if (!shots.length) {
-    grid.innerHTML = '<div class="shot-empty">📂 스크린샷이 아직 등록되지 않았습니다.<br><span>데모 링크나 GitHub에서 확인하세요.</span></div>';
-  } else {
-    grid.innerHTML = shots.map(s => {
-      const hasImg = s.url && /^https?:\/\//i.test(s.url) && !/placeholder/i.test(s.url);
-      return `
-        <div class="shot-card">
-          <div class="shot-visual ${hasImg ? '' : 'shot-no-img'}">
-            ${hasImg
-              ? `<img src="${escapeHtml(s.url)}" alt="${escapeHtml(s.label)}" loading="lazy" onerror="this.parentElement.classList.add('shot-no-img');this.remove();this.parentElement.innerHTML+='<span class=shot-emoji>${escapeHtml(s.emoji||'🖼️')}</span>'">`
-              : `<span class="shot-emoji">${escapeHtml(s.emoji || '🖼️')}</span>`
-            }
-          </div>
-          <div class="shot-info">
-            <div class="shot-label">${escapeHtml(s.label)}</div>
-            <div class="shot-desc">${escapeHtml(s.desc)}</div>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
+  grid.innerHTML = shots.map(s => `
+    <div class="shot-card">
+      <a class="shot-visual" href="${escapeHtml(s.url)}" target="_blank" rel="noopener" title="원본 크기로 보기">
+        <img src="${escapeHtml(s.url)}" alt="${escapeHtml(s.label || project.title)}" loading="lazy">
+      </a>
+      <div class="shot-info">
+        <div class="shot-label">${escapeHtml(s.label || '작업 스크린샷')}</div>
+        ${s.desc ? `<div class="shot-desc">${escapeHtml(s.desc)}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
   m.classList.add('open');
   m.setAttribute('aria-hidden', 'false');
 }
@@ -176,10 +180,10 @@ function renderProjects(projects) {
   }
 
   grid.innerHTML = filtered.map(p => {
-    const safeUrl = (u) => (u && /^https?:\/\//i.test(u)) ? u : '';
+    const safeUrl = (u) => (u && /^(https?:\/\/|\.\/)/i.test(u.trim())) ? u.trim() : '';
     const demo = safeUrl(p.demo_url);
     const repo = safeUrl(p.repo_url);
-    const hasShots = (p.screenshots || []).length > 0;
+    const realShots = getRealShots(p);
     return `
       <div class="project-card" data-pid="${p.id}">
         <div class="project-top">
@@ -198,7 +202,7 @@ function renderProjects(projects) {
         <div class="project-links">
           ${demo ? `<a class="project-link" href="${escapeHtml(demo)}" target="_blank" rel="noopener">실제 보기 ↗</a>` : ''}
           ${repo ? `<a class="project-link" href="${escapeHtml(repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
-          <button type="button" class="project-link btn-shot" data-pid="${p.id}">📸 작업 미리보기</button>
+          ${realShots.length > 0 ? `<button type="button" class="project-link btn-shot" data-pid="${p.id}">📸 작업 미리보기 (${realShots.length})</button>` : ''}
         </div>
         <div class="project-meta">
           <span>제작: ${escapeHtml(p.created_by || '본인')}</span>
