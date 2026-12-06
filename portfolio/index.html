@@ -7,7 +7,7 @@
   <meta name="description" content="반복 업무의 흐름을 원클릭으로 바꾸는 실무 자동화 · 모니터링 봇 스튜디오 도플로우 (DoFlow). 매일 1시간 걸리는 매물 검색·엑셀 정산을 원클릭 프로그램으로 10초 만에 끝내드립니다.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css?v=20261207">
 </head>
 <body>
 
@@ -39,8 +39,7 @@
         </p>
         <div class="hero-actions">
           <a href="https://open.kakao.com/o/sscR9h0i" target="_blank" rel="noopener noreferrer" class="btn btn-kakao btn-lg">카카오톡 1:1 빠른 문의</a>
-          <!-- 크몽 링크 연결: script.js 상단 KMONG_URL 입력 시 자동 연결 -->
-          <a href="#contact" class="btn btn-primary btn-lg" data-kmong-link>크몽 외주 문의</a>
+          <a href="https://kmong.com/@AIHUB자동화" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" data-kmong-link>크몽 외주 문의</a>
           <a href="#showcase" class="btn btn-outline btn-lg">실제 시연 화면 보기</a>
         </div>
         <p class="hero-meta">
@@ -74,8 +73,11 @@
                 class="demo-gif"
                 loading="eager"
                 data-fallback="radar"
+                hidden
+                onload="if(this.naturalWidth>0){this.hidden=false;this.style.display='block';var f=document.getElementById('fallback-radar');if(f)f.hidden=true;}"
+                onerror="this.hidden=true;this.style.display='none';var f=document.getElementById('fallback-radar');if(f)f.hidden=false;"
               >
-              <div class="media-fallback" id="fallback-radar" hidden>
+              <div class="media-fallback" id="fallback-radar">
                 <div class="mock-feed">
                   <div class="mock-feed-head">
                     <span class="mock-dot"></span>
@@ -157,8 +159,11 @@
                 class="demo-gif"
                 loading="eager"
                 data-fallback="excel"
+                hidden
+                onload="if(this.naturalWidth>0){this.hidden=false;this.style.display='block';var f=document.getElementById('fallback-excel');if(f)f.hidden=true;}"
+                onerror="this.hidden=true;this.style.display='none';var f=document.getElementById('fallback-excel');if(f)f.hidden=false;"
               >
-              <div class="media-fallback" id="fallback-excel" hidden>
+              <div class="media-fallback" id="fallback-excel">
                 <div class="mock-excel">
                   <div class="mock-excel-top">
                     <span>폴더 선택: 2026_12_거래처정산/ (파일 14개)</span>
@@ -382,8 +387,7 @@
             카카오톡 1:1 빠른 문의
           </a>
           <div class="contact-sub-actions">
-            <!-- 크몽 링크 연결: script.js 상단 KMONG_URL에 실제 크몽 서비스 URL을 넣으세요 -->
-            <a href="#kmong-link-here" class="btn btn-accent-light" id="kmong-main-btn" data-kmong-link>
+            <a href="https://kmong.com/@AIHUB자동화" target="_blank" rel="noopener noreferrer" class="btn btn-accent-light" id="kmong-main-btn" data-kmong-link>
               크몽에서 외주 문의하기
             </a>
             <a href="./demos/radar/" target="_blank" rel="noopener" class="btn btn-dark-outline">
@@ -457,7 +461,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js"></script>
-<script src="script.js"></script>
+<script src="./data.js?v=20261207"></script>
+<script src="./script.js?v=20261207"></script>
 </body>
 </html>

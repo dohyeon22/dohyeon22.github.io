@@ -5,7 +5,7 @@
  * 실제 크몽 서비스 URL을 아래 문자열에 입력하면 페이지 내 모든 '크몽 외주 문의' 버튼에 자동 연결됩니다.
  * 예: const KMONG_URL = 'https://kmong.com/gig/123456';
  */
-const KMONG_URL = '';
+const KMONG_URL = 'https://kmong.com/@AIHUB자동화';
 
 function showToast(message) {
   const el = document.getElementById('toast');
@@ -52,11 +52,13 @@ function setupDemoFallbacks() {
 
     const showFallback = () => {
       img.hidden = true;
+      img.style.display = 'none';
       fallback.hidden = false;
     };
 
     const showImage = () => {
       img.hidden = false;
+      img.style.display = 'block';
       fallback.hidden = true;
     };
 

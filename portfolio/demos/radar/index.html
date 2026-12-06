@@ -163,7 +163,7 @@ footer{margin-top:32px;color:var(--mute);font-size:12px;text-align:center}
   <footer id="foot"></footer>
 </div>
 
-<script src="data.js"></script>
+<script src="./data.js?v=20261207"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -179,7 +179,7 @@ function initData() {
     render();
     return;
   }
-  fetch('./data.json')
+  fetch('./data.json?v=20261207')
     .then(r => r.json())
     .then(json => { DATA = json; render(); })
     .catch(() => {

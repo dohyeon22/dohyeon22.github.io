@@ -5,7 +5,7 @@ window.PORTFOLIO_SEED = {
     "description": "매일 1시간 걸리는 매물 검색·엑셀 정산을 원클릭 프로그램(.exe)과 24시간 클라우드 봇으로 10초 만에 끝내드립니다.",
     "contact": {
       "kakao_openchat": "https://open.kakao.com/o/sscR9h0i",
-      "kmong": "",
+      "kmong": "https://kmong.com/@AIHUB자동화",
       "email": "dohyeon2233@naver.com",
       "demo": "./demos/radar/"
     },
