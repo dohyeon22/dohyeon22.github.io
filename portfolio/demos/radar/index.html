@@ -3,172 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karrot Laptop Radar — 24시간 중고 노트북 가성비 감시 대시보드</title>
-<meta name="description" content="당근마켓 중고 노트북 매물을 24시간 감시하고 AI가 가성비를 S/A/B/C로 채점하는 알림봇 데모 대시보드">
+<title>실시간 매물 감시 대시보드 데모 | 도플로우 (DoFlow)</title>
+<meta name="description" content="중고 노트북 매물을 24시간 감시하고 노이즈를 걸러낸 뒤 시세 대비 가성비를 S/A/B/C로 채점하는 알림 봇 대시보드 데모">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
 <style>
-:root{--bg:#0b0f17;--panel:#121826;--panel2:#18203a;--line:#232c47;--text:#e8ecf6;--sub:#93a0bd;--mute:#5d6a88;
---S:#f5c542;--A:#34d399;--B:#60a5fa;--C:#8b97b3;--drop:#f43f5e;--accent:#ff8a3d;--radius:16px}
+:root{
+  --bg:#0d111a;
+  --panel:#141a28;
+  --panel2:#1a2234;
+  --line:#252f47;
+  --text:#eef1f8;
+  --sub:#9ba6bf;
+  --mute:#697591;
+  --S:#f5c542;
+  --A:#34d399;
+  --B:#60a5fa;
+  --C:#94a3b8;
+  --drop:#f43f5e;
+  --accent:#ff8a3d;
+  --deal-bg:rgba(52,211,153,.13);
+  --deal-line:rgba(52,211,153,.35);
+  --deal-ink:#6ee7b7;
+  --radius:14px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(1200px 600px at 10% -10%,#16203a 0,transparent 60%),var(--bg);color:var(--text);
-font:14px/1.55 -apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;min-height:100vh}
-.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 60px}
-header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
-h1{font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
-h1 small{display:block;font-size:12.5px;color:var(--sub);font-weight:400;margin-top:2px}
+[hidden]{display:none !important}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.55 'Pretendard',-apple-system,'Malgun Gothic',sans-serif;
+  min-height:100vh;
+  word-break:keep-all;
+}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 20px 64px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.back-link{color:var(--sub);text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.back-link:hover{color:var(--text);border-color:#445275}
+.demo-note{font-size:12.5px;color:#ffb866;background:#2a1d0c;border:1px solid #6b4a1e;border-radius:999px;padding:4px 12px;font-weight:600}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+h1{font-size:23px;letter-spacing:-.4px;font-weight:800}
+h1 small{display:block;font-size:13px;color:var(--sub);font-weight:400;margin-top:4px}
 .badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--sub)}
-.pill.mock{border-color:#6b4a1e;color:#ffb866;background:#2a1d0c}
-.pill.live{border-color:#14532d;color:#6ee7b7;background:#0b2a1d}
-.mode-switch{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
-.mode-choice{border-radius:999px;padding:5px 10px;color:var(--sub);font-size:12px;text-decoration:none;white-space:nowrap}
-.mode-choice.active.mock{background:#2a1d0c;color:#ffb866}.mode-choice.active.live{background:#0b2a1d;color:#6ee7b7}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-.stat b{display:block;font-size:26px;letter-spacing:-.5px}.stat span{font-size:12px;color:var(--sub)}
-.stat.hot b{color:var(--A)}.stat.drop b{color:var(--drop)}
+.stat b{display:block;font-size:26px;letter-spacing:-.5px}
+.stat span{font-size:12px;color:var(--sub)}
+.stat.hot b{color:var(--A)}
+.stat.drop b{color:var(--drop)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
-.panel h2{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.panel h2{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .panel h2 small{color:var(--mute);font-weight:400}
-#chart{width:100%;height:260px;display:block}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.chip{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer;transition:.15s}
-.chip:hover{color:var(--text);border-color:#3a4670}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#1a0d02;font-weight:700}
-.chip[data-f=S].on{background:var(--S);border-color:var(--S)}.chip[data-f=A].on{background:var(--A);border-color:var(--A)}
-.chip[data-f=B].on{background:var(--B);border-color:var(--B)}.chip[data-f=C].on{background:var(--C);border-color:var(--C)}
+#chart{width:100%;height:245px;display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;transition:.15s;font-family:inherit;font-weight:600}
+.chip:hover{color:var(--text);border-color:#445275}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#1a0d02}
+.chip[data-f=S].on{background:var(--S);border-color:var(--S)}
+.chip[data-f=A].on{background:var(--A);border-color:var(--A)}
+.chip[data-f=B].on{background:var(--B);border-color:var(--B)}
+.chip[data-f=C].on{background:var(--C);border-color:var(--C)}
 .chip[data-f=drop].on{background:var(--drop);border-color:var(--drop);color:#fff}
-select,input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 12px;font-size:13px;outline:none}
+select,input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-size:13px;outline:none;font-family:inherit}
+input[type=search]{min-width:240px}
+input[type=search]:focus,select:focus{border-color:#536694}
 .sp{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:11px;transition:.18s}
-.card:hover{transform:translateY(-2px);border-color:#3a4670}
-.card.g-S{box-shadow:0 0 0 1px #5a4710 inset,0 8px 30px -14px #f5c54266}
-.rank{position:absolute;top:-9px;left:14px;background:#0b0f17;border:1px solid var(--line);border-radius:999px;font-size:11px;padding:1px 9px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px;transition:.18s}
+.card:hover{transform:translateY(-2px);border-color:#445275}
+.card.g-S{box-shadow:0 0 0 1px rgba(245,197,66,.35) inset,0 10px 28px -16px rgba(245,197,66,.45)}
 .top{display:flex;gap:12px;align-items:flex-start}
-.grade{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#0b0f17}
+.grade{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:21px;font-weight:800;color:#0d111a}
 .gr-S{background:var(--S)}.gr-A{background:var(--A)}.gr-B{background:var(--B)}.gr-C{background:var(--C)}
-.ttl{font-weight:650;font-size:14px;line-height:1.35;word-break:keep-all}
-.meta{font-size:12px;color:var(--sub);margin-top:3px}
+.ttl{font-weight:700;font-size:14.5px;line-height:1.38}
+.meta{font-size:12.5px;color:var(--sub);margin-top:4px}
+.price-wrap{display:flex;flex-direction:column;gap:6px}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.price b{font-size:22px;letter-spacing:-.5px}.price s{color:var(--mute);font-size:13px}
+.price b{font-size:22px;letter-spacing:-.5px}
+.price s{color:var(--mute);font-size:13px}
+.deal-pill{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--deal-bg);border:1px solid var(--deal-line);color:var(--deal-ink)}
+.deal-pill.over{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.28);color:#cbd5e1}
 .badge-drop{background:#3b0d18;color:#ff8fa3;border:1px solid #7a1c33;border-radius:999px;font-size:11.5px;padding:2px 9px;font-weight:700}
 .bar{height:7px;background:#0b0f17;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;border-radius:999px}
-.scoreline{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:-4px}
+.scoreline{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:5px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.spec{font-size:11.5px;background:#0e1424;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:#b9c4de}
-.ai{background:#0d1322;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px}
-.ai h4{font-size:11.5px;color:var(--accent);margin-bottom:5px;letter-spacing:.2px}
-.ai li{list-style:none;font-size:12.5px;color:#cdd5ea;padding-left:12px;position:relative;margin:3px 0}
+.spec{font-size:11.5px;background:#0e1424;border:1px solid var(--line);border-radius:7px;padding:3px 8px;color:#c3cde3}
+.ai{background:#0e1422;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px}
+.ai h4{font-size:12px;color:var(--accent);margin-bottom:5px}
+.ai li{list-style:none;font-size:12.5px;color:#d2daec;padding-left:12px;position:relative;margin:3px 0}
 .ai li::before{content:"•";position:absolute;left:0;color:var(--accent)}
-.foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
-a.go{background:var(--accent);color:#1a0d02;text-decoration:none;font-weight:700;border-radius:10px;padding:6px 12px;font-size:12.5px}
-a.go.off{background:#2a3250;color:var(--sub);pointer-events:none}
-.sent{color:#6ee7b7}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}th{color:var(--sub);font-weight:600}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);padding-top:4px;border-top:1px solid rgba(37,47,71,.6)}
+.sent{color:#6ee7b7;font-weight:600}
+.sample-tag{background:#1f273c;color:#b4bfda;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+th{color:var(--sub);font-weight:600}
 .empty{padding:40px;text-align:center;color:var(--sub);border:1px dashed var(--line);border-radius:var(--radius)}
-footer{margin-top:30px;color:var(--mute);font-size:12px;text-align:center}
-@media (max-width:560px){.wrap{padding:16px 12px 40px}h1{font-size:18px}.stat b{font-size:22px}}
+footer{margin-top:32px;color:var(--mute);font-size:12px;text-align:center}
+@media (max-width:560px){
+  .wrap{padding:16px 12px 40px}
+  h1{font-size:19px}
+  .stat b{font-size:22px}
+  .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="../../">포트폴리오로 돌아가기</a>
+    <span class="demo-note">외주 시연용 데모 화면 (예시 매물 8건 · 노이즈 컷 4건)</span>
+  </div>
+
   <header>
-    <h1><span>🥕</span><span>Karrot Laptop Radar<small>24시간 중고 노트북 가성비 감시 · 2단 AI 채점 · 디스코드 알림</small></span></h1>
-    <div class="badges"><span class="pill" id="modeBadge">로딩 중…</span><span class="pill" id="updated"></span><span class="pill" id="cond"></span></div>
-    <nav class="mode-switch" aria-label="데이터 모드">
-      <a id="mockMode" class="mode-choice" href="./">Mock 데모</a>
-      <a id="liveMode" class="mode-choice" href="?src=live">실제 수집(Live)</a>
-    </nav>
+    <div>
+      <h1>실시간 중고 노트북 매물 감시 대시보드<small>0원 규칙 필터로 노이즈 차단 · 시세 대비 가성비 자동 채점 · 텔레그램/디스코드 즉시 알림</small></h1>
+    </div>
+    <div class="badges">
+      <span class="pill" id="updated"></span>
+      <span class="pill" id="cond">알림 기준: 80점 이상 (S·A급)</span>
+    </div>
   </header>
 
   <section class="stats" id="stats"></section>
 
   <section class="panel">
-    <h2>가격 vs 가성비 점수 <small>왼쪽 위일수록 싸고 점수가 높은 꿀매물 · 점에 마우스를 올리면 매물명</small></h2>
-    <svg id="chart" viewBox="0 0 900 260" preserveAspectRatio="none" role="img" aria-label="가격 대비 가성비 점수 산점도"></svg>
+    <h2>가격 vs 가성비 점수 분포 <small>왼쪽 위에 있을수록 가격이 낮고 시세 대비 유리한 매물입니다</small></h2>
+    <svg id="chart" viewBox="0 0 900 245" preserveAspectRatio="none" role="img" aria-label="가격 대비 가성비 점수 산점도"></svg>
   </section>
 
   <section class="toolbar">
-    <button class="chip on" data-f="all">전체</button>
-    <button class="chip" data-f="S">S 💎</button><button class="chip" data-f="A">A 🍯</button>
-    <button class="chip" data-f="B">B</button><button class="chip" data-f="C">C</button>
-    <button class="chip" data-f="drop">🔻 가격 인하</button><button class="chip" data-f="cut">🚫 노이즈 컷</button>
+    <button type="button" class="chip on" data-f="all">전체 (8)</button>
+    <button type="button" class="chip" data-f="S">S등급</button>
+    <button type="button" class="chip" data-f="A">A등급</button>
+    <button type="button" class="chip" data-f="B">B등급</button>
+    <button type="button" class="chip" data-f="C">C등급</button>
+    <button type="button" class="chip" data-f="drop">가격 인하</button>
+    <button type="button" class="chip" data-f="cut">노이즈 컷 (4)</button>
     <span class="sp"></span>
-    <input type="search" id="q" placeholder="매물/지역 검색">
-    <select id="sort">
-      <option value="score">가성비 점수 높은 순</option><option value="price">낮은 가격 순</option>
-      <option value="drop">가격 인하폭 큰 순</option><option value="recent">최근 수집 순</option>
+    <input type="search" id="q" placeholder="모델명·지역 검색 (예: 맥북, 광주)">
+    <select id="sort" aria-label="정렬 기준">
+      <option value="score">가성비 점수 높은 순</option>
+      <option value="price">낮은 가격 순</option>
+      <option value="drop">가격 인하폭 큰 순</option>
+      <option value="recent">최근 등록 순</option>
     </select>
   </section>
 
   <section id="list" class="grid"></section>
   <section id="cutBox" class="panel" hidden>
-    <h2>🚫 0원 룰 필터로 컷된 매물 <small id="cutCnt"></small></h2>
-    <table><thead><tr><th>매물</th><th>가격</th><th>컷 사유</th></tr></thead><tbody id="cutBody"></tbody></table>
+    <h2>0원 규칙 필터로 자동 제외된 노이즈 매물 <small id="cutCnt"></small></h2>
+    <table>
+      <thead><tr><th>매물명</th><th>가격</th><th>자동 차단 사유</th></tr></thead>
+      <tbody id="cutBody"></tbody>
+    </table>
   </section>
   <footer id="foot"></footer>
 </div>
 
+<script src="data.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won = n => Number(n).toLocaleString('ko-KR') + '원';
-const safeUrl = u => /^https:\/\/www\.daangn\.com\//.test(u || '') ? u : '';
-const COLOR = {S:'#f5c542', A:'#34d399', B:'#60a5fa', C:'#8b97b3'};
-let DATA = null, filter = 'all';
+const COLOR = {S:'#f5c542', A:'#34d399', B:'#60a5fa', C:'#94a3b8'};
+let DATA = null;
+let filter = 'all';
 
-function loadData() {
-  const isLive = new URLSearchParams(location.search).get('src') === 'live';
-  const src = isLive ? 'data_live.js' : 'data.js';
-  $('#mockMode').classList.toggle('active', !isLive);
-  $('#mockMode').classList.toggle('mock', !isLive);
-  $('#liveMode').classList.toggle('active', isLive);
-  $('#liveMode').classList.toggle('live', isLive);
-  const s = document.createElement('script');
-  s.src = src + '?ts=' + Date.now();
-  s.onload = () => { DATA = window.RADAR_DATA; render(); };
-  s.onerror = () => { $('#list').innerHTML = '<div class="empty">정적 데모 데이터 파일(' + esc(src) + ')을 읽지 못했습니다.</div>'; $('#modeBadge').textContent = '데이터 없음'; };
-  document.head.appendChild(s);
+function initData() {
+  if (window.RADAR_DATA) {
+    DATA = window.RADAR_DATA;
+    render();
+    return;
+  }
+  fetch('./data.json')
+    .then(r => r.json())
+    .then(json => { DATA = json; render(); })
+    .catch(() => {
+      $('#list').innerHTML = '<div class="empty">데모 데이터 파일을 불러오지 못했습니다.</div>';
+    });
 }
 
 function renderStats() {
   const s = DATA.stats;
-  const defs = [['수집 매물', s.collected, ''], ['노이즈 컷', s.cut, ''], ['AI 채점', s.scored, ''],
-                ['S·A 꿀매물', s.top_grade, 'hot'], ['가격 인하', s.price_drops, 'drop'], ['알림 발송', s.alerts_sent, '']];
-  $('#stats').innerHTML = defs.map(d => '<div class="stat ' + d[2] + '"><b>' + esc(d[1]) + '</b><span>' + esc(d[0]) + '</span></div>').join('');
-  const mb = $('#modeBadge');
-  mb.textContent = DATA.mode === 'mock' ? '🧪 시연 데이터(mock)' : '🟢 실제 수집 스냅샷 (비식별)';
-  mb.className = 'pill ' + (DATA.mode === 'mock' ? 'mock' : 'live');
-  $('#updated').textContent = '갱신 ' + DATA.generated_at;
-  const st = DATA.settings;
-  $('#cond').textContent = '개인 검색 조건 비공개 · 비식별 데모';
+  const defs = [
+    ['수집 매물', s.collected + '건', ''],
+    ['노이즈 차단', s.cut + '건', ''],
+    ['채점 완료', s.scored + '건', ''],
+    ['S·A급 추천', s.top_grade + '건', 'hot'],
+    ['가격 인하 감지', s.price_drops + '건', 'drop'],
+    ['알림 발송', s.alerts_sent + '건', '']
+  ];
+  $('#stats').innerHTML = defs.map(d =>
+    '<div class="stat ' + d[2] + '"><b>' + esc(d[1]) + '</b><span>' + esc(d[0]) + '</span></div>'
+  ).join('');
+  $('#updated').textContent = DATA.generated_at;
 }
 
 function renderChart(items) {
   const pts = items.filter(i => i.status === 'scored');
-  const svg = $('#chart'), W = 900, H = 260, L = 46, R = 14, T = 12, B = 30;
+  const svg = $('#chart');
+  const W = 900, H = 245, L = 46, R = 18, T = 14, B = 28;
   if (!pts.length) { svg.innerHTML = ''; return; }
-  const maxP = Math.max(...pts.map(p => p.price)) * 1.08;
-  const x = p => L + (p / maxP) * (W - L - R), y = sc => T + (1 - sc / 100) * (H - T - B);
+  const maxP = Math.max(...pts.map(p => p.price)) * 1.1;
+  const x = p => L + (p / maxP) * (W - L - R);
+  const y = sc => T + (1 - sc / 100) * (H - T - B);
   let g = '';
   [0, 25, 50, 65, 80, 90, 100].forEach(v => {
-    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#232c47" stroke-width="1"' + ([80, 90].includes(v) ? ' stroke-dasharray="4 4"' : '') + '/>';
-    g += '<text x="6" y="' + (y(v) + 4) + '" fill="#5d6a88" font-size="11">' + v + '</text>';
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#252f47" stroke-width="1"' + ([80, 90].includes(v) ? ' stroke-dasharray="4 4"' : '') + '/>';
+    g += '<text x="6" y="' + (y(v) + 4) + '" fill="#697591" font-size="11">' + v + '</text>';
   });
   for (let i = 0; i <= 4; i++) {
     const p = maxP * i / 4;
-    g += '<text x="' + x(p) + '" y="' + (H - 8) + '" fill="#5d6a88" font-size="11" text-anchor="middle">' + Math.round(p / 10000) + '만</text>';
+    g += '<text x="' + x(p) + '" y="' + (H - 8) + '" fill="#697591" font-size="11" text-anchor="middle">' + Math.round(p / 10000) + '만</text>';
   }
-  g += pts.map(p => '<circle cx="' + x(p.price) + '" cy="' + y(p.score) + '" r="' + (p.drop_amount ? 9 : 7) + '" fill="' + COLOR[p.grade] + '" fill-opacity=".85" stroke="' + (p.drop_amount ? '#f43f5e' : '#0b0f17') + '" stroke-width="2"><title>' + esc(p.grade + ' ' + p.score + '점 · ' + won(p.price) + ' · ' + p.title) + '</title></circle>').join('');
+  g += pts.map(p =>
+    '<circle cx="' + x(p.price) + '" cy="' + y(p.score) + '" r="' + (p.drop_amount ? 9 : 7) + '" fill="' + COLOR[p.grade] + '" fill-opacity=".88" stroke="' + (p.drop_amount ? '#f43f5e' : '#0d111a') + '" stroke-width="2"><title>' +
+    esc(p.grade + '급 ' + p.score + '점 · ' + won(p.price) + ' · ' + p.title) + '</title></circle>'
+  ).join('');
   svg.innerHTML = g;
 }
 
 function visible() {
   const q = $('#q').value.trim().toLowerCase();
-  let items = DATA.listings.filter(i => {
+  const items = DATA.listings.filter(i => {
     if (q && !(i.title + ' ' + i.region).toLowerCase().includes(q)) return false;
     if (filter === 'cut') return i.status === 'cut';
     if (i.status !== 'scored') return false;
@@ -176,49 +237,87 @@ function visible() {
     return filter === 'all' || i.grade === filter;
   });
   const by = $('#sort').value;
-  const cmp = {score: (a, b) => (b.score || 0) - (a.score || 0), price: (a, b) => a.price - b.price,
-               drop: (a, b) => b.drop_amount - a.drop_amount, recent: (a, b) => String(b.first_seen_at).localeCompare(String(a.first_seen_at))};
+  const cmp = {
+    score: (a, b) => (b.score || 0) - (a.score || 0),
+    price: (a, b) => a.price - b.price,
+    drop: (a, b) => (b.drop_amount || 0) - (a.drop_amount || 0),
+    recent: (a, b) => String(b.first_seen_at).localeCompare(String(a.first_seen_at))
+  };
   return items.sort(cmp[by]);
 }
 
-function card(i, rank) {
-  const sp = i.specs || {}, chips = [sp.cpu_label, sp.ram_gb ? 'RAM ' + sp.ram_gb + 'GB' : '', sp.storage_gb ? (sp.storage_type || 'ssd').toUpperCase() + ' ' + (sp.storage_gb >= 1000 ? (sp.storage_gb / 1000) + 'TB' : sp.storage_gb + 'GB') : '', sp.gpu_label].filter(Boolean);
-  const url = safeUrl(i.url);
-  const drop = i.drop_amount ? '<span class="badge-drop">🔻 가격 인하 ▼' + esc(won(i.drop_amount)) + ' (' + esc(i.drop_pct) + '%)</span>' : '';
+function card(i) {
+  const sp = i.specs || {};
+  const chips = [
+    sp.cpu_label,
+    sp.ram_gb ? 'RAM ' + sp.ram_gb + 'GB' : '',
+    sp.storage_gb ? (sp.storage_type || 'ssd').toUpperCase() + ' ' + (sp.storage_gb >= 1000 ? (sp.storage_gb / 1000) + 'TB' : sp.storage_gb + 'GB') : '',
+    sp.gpu_label
+  ].filter(Boolean);
+
   const prev = i.prev_price ? '<s>' + esc(won(i.prev_price)) + '</s>' : '';
-  return '<article class="card g-' + esc(i.grade) + '"><span class="rank">#' + rank + '</span>' +
-    '<div class="top"><div class="grade gr-' + esc(i.grade) + '">' + esc(i.grade) + '</div><div><div class="ttl">' + esc(i.title) + '</div>' +
-    '<div class="meta">📍 ' + esc(i.region || '지역 미표기') + (i.posted_text ? ' · ' + esc(i.posted_text) : '') + '</div></div></div>' +
-    '<div class="price">' + prev + '<b>' + esc(won(i.price)) + '</b>' + drop + '</div>' +
-    '<div><div class="bar"><i style="width:' + Math.max(3, i.score) + '%;background:' + COLOR[i.grade] + '"></i></div>' +
-    '<div class="scoreline"><span>가성비 ' + esc(i.score) + '점</span><span>추정 적정가 ' + esc(won(i.fair_price)) + (i.value_ratio ? ' (×' + esc(i.value_ratio) + ')' : '') + '</span></div></div>' +
+  const diffClass = (i.price_diff_text || '').includes('비쌈') ? 'deal-pill over' : 'deal-pill';
+  const diffPill = i.price_diff_text ? '<span class="' + diffClass + '">' + esc(i.price_diff_text) + '</span>' : '';
+  const drop = i.drop_amount ? '<span class="badge-drop">가격 인하 -' + esc(won(i.drop_amount)) + '</span>' : '';
+
+  return '<article class="card g-' + esc(i.grade) + '">' +
+    '<div class="top">' +
+      '<div class="grade gr-' + esc(i.grade) + '">' + esc(i.grade) + '</div>' +
+      '<div>' +
+        '<div class="ttl">' + esc(i.title) + '</div>' +
+        '<div class="meta">' + esc(i.region) + (i.posted_text ? ' · ' + esc(i.posted_text) : '') + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="price-wrap">' +
+      '<div class="price">' + prev + '<b>' + esc(won(i.price)) + '</b>' + diffPill + '</div>' +
+      (drop ? '<div>' + drop + '</div>' : '') +
+    '</div>' +
+    '<div>' +
+      '<div class="bar"><i style="width:' + Math.max(4, i.score) + '%;background:' + COLOR[i.grade] + '"></i></div>' +
+      '<div class="scoreline"><span>가성비 ' + esc(i.score) + '점</span><span>추정 시세 ' + esc(won(i.fair_price)) + '</span></div>' +
+    '</div>' +
     '<div class="chips">' + chips.map(c => '<span class="spec">' + esc(c) + '</span>').join('') + '</div>' +
-    '<div class="ai"><h4>🤖 AI 3줄 판단' + (i.scorer === 'ai+rule' ? ' · AI 보정' : ' · 규칙 채점') + '</h4><ul>' + (i.reasons || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></div>' +
-    '<div class="foot"><span class="' + (i.alerted ? 'sent' : '') + '">' + (i.alerted ? '✅ 디스코드 알림 발송' : '— 알림 기준 미달') + '</span>' +
-    '<a class="go' + (url ? '' : ' off') + '" href="' + esc(url || '#') + '" target="_blank" rel="noopener noreferrer">' + (url ? '당근에서 보기 ↗' : '시연 데이터') + '</a></div></article>';
+    '<div class="ai">' +
+      '<h4>자동 분석 요약' + (i.scorer === 'ai+rule' ? ' · AI + 규칙 검증' : ' · 규칙 채점') + '</h4>' +
+      '<ul>' + (i.reasons || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+    '</div>' +
+    '<div class="foot">' +
+      '<span class="' + (i.alerted ? 'sent' : '') + '">' + (i.alerted ? '텔레그램·디스코드 알림 발송됨' : '알림 기준(80점) 미만') + '</span>' +
+      '<span class="sample-tag">시연 예시 매물</span>' +
+    '</div>' +
+  '</article>';
 }
 
 function render() {
   if (!DATA) return;
-  renderStats(); renderChart(DATA.listings);
-  const items = visible(), isCut = filter === 'cut';
-  $('#list').hidden = isCut; $('#cutBox').hidden = !isCut;
+  renderStats();
+  renderChart(DATA.listings);
+  const items = visible();
+  const isCut = filter === 'cut';
+  $('#list').hidden = isCut;
+  $('#cutBox').hidden = !isCut;
   if (isCut) {
     $('#cutCnt').textContent = items.length + '건';
-    $('#cutBody').innerHTML = items.map(i => '<tr><td>' + esc(i.title) + '</td><td>' + esc(won(i.price)) + '</td><td>' + esc(i.cut_reason) + '</td></tr>').join('');
+    $('#cutBody').innerHTML = items.map(i =>
+      '<tr><td>' + esc(i.title) + '</td><td>' + esc(won(i.price)) + '</td><td>' + esc(i.cut_reason) + '</td></tr>'
+    ).join('');
   } else {
-    $('#list').innerHTML = items.length ? items.map((i, n) => card(i, n + 1)).join('') : '<div class="empty">조건에 맞는 매물이 없습니다.</div>';
+    $('#list').innerHTML = items.length
+      ? items.map(card).join('')
+      : '<div class="empty">조건에 맞는 매물이 없습니다.</div>';
   }
-  $('#foot').textContent = '개인정보 비식별 처리 · 정적 포트폴리오 데모 (수집·알림 실행 없음)';
+  $('#foot').textContent = '실제 제작 시 의뢰하신 품목·지역·가격 조건에 맞춰 텔레그램, 디스코드, 이메일 알림으로 연동해 드립니다.';
 }
 
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
-  b.classList.add('on'); filter = b.dataset.f; render();
+  b.classList.add('on');
+  filter = b.dataset.f;
+  render();
 }));
 $('#q').addEventListener('input', render);
 $('#sort').addEventListener('change', render);
-loadData();
+initData();
 </script>
 </body>
 </html>

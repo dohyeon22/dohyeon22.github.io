@@ -1,0 +1,22 @@
+# Local backups & temporary files
+_backups/
+*.bak
+*.tmp
+*.log
+manage_images.log
+capture_demos.py
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini

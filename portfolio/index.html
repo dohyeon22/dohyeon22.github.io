@@ -1,389 +1,461 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>20s-build (dohyeon22) | AI 자동화 & 수익형 시스템 포트폴리오</title>
-<meta name="description" content="블로그·유튜브·24시간 서버 파이프라인과 AI 하네스를 직접 구축하고 외주 개발하는 20s-build 포트폴리오">
-<link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>도플로우 (DoFlow) | 실무 자동화 · 모니터링 봇 스튜디오</title>
+  <meta name="description" content="반복 업무의 흐름을 원클릭으로 바꾸는 실무 자동화 · 모니터링 봇 스튜디오 도플로우 (DoFlow). 매일 1시간 걸리는 매물 검색·엑셀 정산을 원클릭 프로그램으로 10초 만에 끝내드립니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#about" class="nav-logo">20s<span class="accent">-build</span> <span class="logo-sub">@dohyeon22</span></a>
-    <div class="nav-links">
-      <a href="#about">소개</a>
-      <a href="#projects">에이스 3종</a>
-      <a href="#services">외주·서비스</a>
-      <a href="#architecture">기술 기반</a>
-      <a href="#credentials">경력·인증</a>
-      <a href="#tools">무료 툴</a>
-      <!-- 크몽 링크 자리 표시자: 실제 크몽 URL 발급 후 href 교체 -->
-      <a href="#contact" class="btn btn-primary" style="padding:7px 14px;font-size:13px">크몽 외주 문의</a>
-      <button type="button" class="btn-admin-open" id="open-admin-btn">⚙ 포폴 관리</button>
-    </div>
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand">도플로우 <span class="brand-en">DoFlow</span></a>
+    <nav class="nav-menu" aria-label="주요 메뉴">
+      <a href="#showcase">작동 시연</a>
+      <a href="#services">제작 분야</a>
+      <a href="#trust">수상·경력</a>
+      <a href="#more-work">추가 작업</a>
+    </nav>
+    <a href="https://open.kakao.com/o/sscR9h0i" target="_blank" rel="noopener noreferrer" class="btn btn-kakao btn-sm">카카오톡 1:1 빠른 문의</a>
   </div>
-</nav>
+</header>
 
-<section class="hero" id="about">
-  <div class="hero-bg"></div>
-  <div class="container">
-    <div class="badge">⚡ 20세 AI 빌더 · Agent · MCP · Harness Systems</div>
-    <h1 class="hero-title">AI로 <span class="gradient-text">실제로 돈 버는 구조</span>를<br>직접 설계하고 구축합니다</h1>
-    <p class="hero-sub" id="hero-desc">단순 프롬프트가 아닙니다. 스스로 일하는 <strong>AI 에이전트</strong>, 외부 앱과 연결하는 <strong>MCP</strong>, 실수와 과금을 막는 안전장치 <strong>하네스</strong>를 하나로 묶어 24시간 무인 시스템을 구축합니다.</p>
-    <div class="hero-btns">
-      <a href="./demos/radar/" target="_blank" rel="noopener" class="btn btn-primary">📊 실시간 감시 봇 라이브 데모</a>
-      <a href="#projects" class="btn btn-outline">에이스 3종 보기</a>
-      <!-- KMONG_CTA_PLACEHOLDER: 실제 크몽 서비스 링크 확정 시 href 교체 -->
-      <a href="#contact" class="btn btn-outline" data-cta="kmong-top">💼 외주 · 자동화 제작 문의 (크몽)</a>
-      <button type="button" class="btn btn-ghost" id="hero-add-btn">+ 프로젝트 추가</button>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-num" id="stat-projects">6</span><span class="stat-label">대표 구축 시스템 · 샘플</span></div>
-      <div class="stat"><span class="stat-num">24h</span><span class="stat-label">Linux 클라우드 무인 가동</span></div>
-      <div class="stat"><span class="stat-num">Secret Guard</span><span class="stat-label">자동 검증 · 보안 하네스</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="skills-bar">
-  <div class="container">
-    <div class="skills-scroll" id="skills-bar"></div>
-  </div>
-</section>
-
-<section class="section" id="projects">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">구축 프로젝트 · 실전 외주 샘플</h2>
-      <p class="section-sub">에이스 3종 자동화 시스템 + 즉시 시연 가능한 소상공인 웹 샘플 &amp; 원클릭 EXE 업무 자동화</p>
-    </div>
-
-    <div class="filter-bar">
-      <div class="filter-tabs" id="filter-tabs">
-        <button type="button" class="filter-tab active" data-cat="ALL">전체 (6)</button>
-        <button type="button" class="filter-tab" data-cat="모니터링·알림봇">모니터링·알림봇</button>
-        <button type="button" class="filter-tab" data-cat="콘텐츠자동화">콘텐츠자동화</button>
-        <button type="button" class="filter-tab" data-cat="클라우드·보안">클라우드·보안</button>
-        <button type="button" class="filter-tab" data-cat="웹·외주샘플">웹·외주샘플</button>
-        <button type="button" class="filter-tab" data-cat="업무자동화">업무자동화</button>
-      </div>
-      <input type="search" id="project-search" class="search-input" placeholder="키워드·기술스택 검색 (예: Telegram, FFmpeg, EXE, 카페)...">
-    </div>
-
-    <div class="project-grid" id="project-grid"></div>
-  </div>
-</section>
-
-<section class="section section-dark" id="services">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">외주 · 구축 서비스</h2>
-      <p class="section-sub">개인 수익화부터 반복 업무 자동화까지 필요한 시스템을 맞춰 드립니다</p>
-    </div>
-    <div class="service-grid" id="service-grid"></div>
-    <div class="service-note">
-      💬 원하는 플랫폼(티스토리·블로그스팟·유튜브·웹앱·24시간 서버)과 목적을 알려주시면 구조와 견적을 바로 안내드립니다.
-    </div>
-  </div>
-</section>
-
-<section class="section" id="process">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">진행 프로세스</h2>
-    </div>
-    <div class="process-steps">
-      <div class="process-step">
-        <div class="step-num">01</div>
-        <h3>목표·트래픽 설계</h3>
-        <p>수익 모델, 타깃 플랫폼, API/비용 제약 사항을 먼저 분석합니다.</p>
-      </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step">
-        <div class="step-num">02</div>
-        <h3>에이전트 · MCP · 하네스</h3>
-        <p>앱 연동(MCP), 한도 자동 전환 두뇌, 실수·비용 차단 안전장치(하네스)를 설계합니다.</p>
-      </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step">
-        <div class="step-num">03</div>
-        <h3>개발 · 실전 검증</h3>
-        <p>로컬 GUI 또는 24시간 서버 배포 후 실제 발행·오류 테스트를 통과합니다.</p>
-      </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step">
-        <div class="step-num">04</div>
-        <h3>원클릭 인계</h3>
-        <p>비개발자도 버튼 하나로 쓸 수 있게 실행 파일과 가이드를 전달합니다.</p>
+<main id="top">
+  <!-- ── 히어로 ───────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          매일 1시간 걸리는 매물 검색·엑셀 정산,<br>
+          <span class="hero-mark">원클릭 프로그램으로 10초 만에</span> 끝내드립니다
+        </h1>
+        <p class="hero-desc">
+          반복 업무의 흐름을 원클릭으로 바꾸는 실무 자동화 · 모니터링 봇 스튜디오 <strong>도플로우 (DoFlow)</strong>입니다.
+          하루 종일 새로고침하던 매물 확인과 파일 수십 개를 합치던 엑셀 정산을 더블클릭 한 번으로 끝내는 전용 프로그램으로 제작합니다.
+        </p>
+        <div class="hero-actions">
+          <a href="https://open.kakao.com/o/sscR9h0i" target="_blank" rel="noopener noreferrer" class="btn btn-kakao btn-lg">카카오톡 1:1 빠른 문의</a>
+          <!-- 크몽 링크 연결: script.js 상단 KMONG_URL 입력 시 자동 연결 -->
+          <a href="#contact" class="btn btn-primary btn-lg" data-kmong-link>크몽 외주 문의</a>
+          <a href="#showcase" class="btn btn-outline btn-lg">실제 시연 화면 보기</a>
+        </div>
+        <p class="hero-meta">
+          정보보안 해커톤 Top 6 입상 · 설치 없는 원클릭 프로그램(.exe) &amp; 24시간 클라우드 봇 제작
+        </p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section section-arch" id="architecture">
-  <div class="container">
-    <div class="arch-header">
-      <span class="arch-eyebrow">SYSTEM BLUEPRINT · 핵심 작동 구조</span>
-      <h2 class="arch-title" id="arch-title">두뇌(멀티 AI) · 표준 연결(MCP) · 스킬 · 안전장치(하네스) 통합 구조</h2>
-      <p class="arch-sub" id="arch-sub">어려운 개발 용어 대신, AI가 어떻게 내 앱과 연결되어 실수·한도 걱정 없이 끝까지 일하는지 핵심 구조로 보여드립니다.</p>
-    </div>
-    <div class="arch-flow" id="arch-flow"></div>
-    <div class="arch-grid" id="arch-grid"></div>
-    <details class="arch-details" id="arch-skills-details">
-      <summary>📦 서버 에이전트 모듈형 스킬 18개 분야(총 68개) 구성 펼쳐보기</summary>
-      <div class="arch-skill-groups" id="arch-skill-groups"></div>
-    </details>
-    <details class="arch-details" id="arch-glossary-details">
-      <summary>📖 AI 핵심 용어 14종 한눈에 정리 (멀티모달 · MCP · 스킬 · 오케스트레이션 · 하네스)</summary>
-      <div class="glossary-grid" id="arch-glossary-grid"></div>
-    </details>
-  </div>
-</section>
+  <!-- ── 핵심 시연 쇼케이스 (GIF/영상 2종) ────────────────── -->
+  <section class="showcase-section" id="showcase">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>말보다 먼저, 실제로 돌아가는 화면을 확인하세요</h2>
+        <p>의뢰가 가장 많은 두 가지 자동화 프로그램의 실제 작동 모습입니다.</p>
+      </div>
 
-<!-- ── 경력·수료·빌더 프로필 섹션 ─────────────────────────── -->
-<section class="section section-dark" id="credentials">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">빌더 프로필 · 수료 &amp; 수상 경력</h2>
-      <p class="section-sub">20세 현역 AI 빌더의 빠른 실행력과 공식 교육·보안 이수 내역입니다</p>
-    </div>
-    <div class="builder-banner" id="builder-banner"></div>
-    <div class="cred-grid" id="cred-grid"></div>
-  </div>
-</section>
-
-<!-- ── 무료 툴 섹션 ─────────────────────────── -->
-<section class="section" id="tools">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">🛠️ 직접 만든 무료 웹 툴</h2>
-      <p class="section-sub">설치·로그인·광고 없이 브라우저에서 바로 쓰는 개발·생산성 도구 13종</p>
-    </div>
-    <div class="tool-preview-grid" id="tool-preview-grid"></div>
-    <div style="text-align:center;margin-top:28px">
-      <a href="./tools/" class="btn btn-primary" target="_blank" rel="noopener">모든 툴 보기 →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ── 하위 매크로·프로그램 섹션은 에이스 3종 집중을 위해 메인 노출 제외(보관) ──
-<section class="section section-dark" id="programs">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">⚡ 매크로 · 자동화 프로그램</h2>
-      <p class="section-sub">설치형 Python 프로그램 — 게임·반복 업무 자동화, 오토클리커, 매크로 녹화</p>
-    </div>
-    <div class="prog-grid">
-
-      <div class="prog-card">
-        <div class="prog-top">
-          <span class="prog-icon">🖱️</span>
-          <div>
-            <div class="prog-name">오토클리커</div>
-            <div class="prog-tags"><span class="ptag">게임</span><span class="ptag">자동화</span></div>
+      <!-- 시연 1: 실시간 매물 감시 알림 봇 -->
+      <article class="showcase-item">
+        <div class="showcase-media">
+          <div class="window-frame">
+            <div class="window-bar">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win-title">실시간 매물 감시 알림 봇 · 작동 시연</span>
+              <span class="win-pill">24시간 자동 감시</span>
+            </div>
+            <div class="media-stage" data-demo-stage="radar">
+              <img
+                src="./assets/demos/radar-bot.gif"
+                alt="실시간 매물 감시 알림 봇 시연 GIF"
+                class="demo-gif"
+                loading="eager"
+                data-fallback="radar"
+              >
+              <div class="media-fallback" id="fallback-radar" hidden>
+                <div class="mock-feed">
+                  <div class="mock-feed-head">
+                    <span class="mock-dot"></span>
+                    <span>실시간 알림 수신 미리보기</span>
+                    <span class="mock-time">방금 전</span>
+                  </div>
+                  <div class="mock-row highlight">
+                    <span class="mock-grade s">S</span>
+                    <div class="mock-text">
+                      <strong>[예시] 맥북 에어 M2 16GB · 광주 서구</strong>
+                      <span>920,000원 · 시세 대비 18만 원 저렴 · 텔레그램 발송 완료</span>
+                    </div>
+                  </div>
+                  <div class="mock-row">
+                    <span class="mock-grade a">A</span>
+                    <div class="mock-text">
+                      <strong>[예시] LG 그램 16 i5-1340P 16GB · 서울 마포구</strong>
+                      <span>760,000원 · 시세 대비 15만 원 저렴 · 중복 알림 차단</span>
+                    </div>
+                  </div>
+                  <div class="mock-row muted">
+                    <span class="mock-grade cut">컷</span>
+                    <div class="mock-text">
+                      <strong>[자동 제외] 액정 파손 부품용 · 업자 대량 매물</strong>
+                      <span>0원 규칙 필터로 노이즈 매물 알림 전 단계에서 차단</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <p class="prog-desc">초당 클릭 수(CPS) 조절, 왼쪽·오른쪽·휠 클릭, 고정 위치 지정, F6 핫키 토글</p>
-        <div class="prog-hotkeys">F6 시작/정지</div>
-      </div>
 
-      <div class="prog-card">
-        <div class="prog-top">
-          <span class="prog-icon">⏺</span>
-          <div>
-            <div class="prog-name">매크로 레코더</div>
-            <div class="prog-tags"><span class="ptag">자동화</span><span class="ptag">반복작업</span></div>
+        <div class="showcase-body">
+          <p class="showcase-kicker">실시간 모니터링 · 멀티 알림</p>
+          <h3>실시간 매물 감시 알림 봇</h3>
+          <p class="showcase-lead">
+            조건에 맞는 매물이 올라오면 10초 안에 텔레그램·디스코드·이메일로 알려드립니다.
+            업자 글, 파손품, 액세서리 같은 잡글은 먼저 걸러내고 시세보다 저렴한 매물만 추립니다.
+          </p>
+
+          <dl class="compare-list">
+            <div>
+              <dt>기존 방식</dt>
+              <dd>매일 1시간씩 앱을 새로고침하며 시세와 스펙을 직접 비교</dd>
+            </div>
+            <div>
+              <dt>자동화 후</dt>
+              <dd>24시간 백그라운드 감시, S·A급 매물과 가격 인하 건만 중복 없이 알림</dd>
+            </div>
+          </dl>
+
+          <ul class="plain-checks">
+            <li>1차 규칙 필터로 고장품·업자·예산 초과 매물 즉시 제외</li>
+            <li>동일 매물 중복 알림 0건, 판매자가 가격을 내렸을 때만 재알림</li>
+            <li>수집 내역을 한눈에 확인하는 전용 웹 대시보드 함께 제공</li>
+          </ul>
+
+          <div class="showcase-actions">
+            <a href="./demos/radar/" target="_blank" rel="noopener" class="btn btn-primary">라이브 대시보드 직접 써보기</a>
+            <a href="https://open.kakao.com/o/sscR9h0i" target="_blank" rel="noopener noreferrer" class="btn btn-text">카카오톡으로 비슷한 봇 문의</a>
           </div>
         </div>
-        <p class="prog-desc">마우스·키보드 동작 녹화 → 속도 조절 재생, JSON 저장/불러오기, 반복 루프</p>
-        <div class="prog-hotkeys">F7 녹화 · F8 정지 · F9 재생</div>
-      </div>
+      </article>
 
-      <div class="prog-card">
-        <div class="prog-top">
-          <span class="prog-icon">⌨️</span>
-          <div>
-            <div class="prog-name">오토타이퍼</div>
-            <div class="prog-tags"><span class="ptag">게임 채팅</span><span class="ptag">폼 자동화</span></div>
+      <!-- 시연 2: 엑셀 원클릭 통합 정산기 -->
+      <article class="showcase-item reverse">
+        <div class="showcase-media">
+          <div class="window-frame">
+            <div class="window-bar">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win-title">FolderMerge.exe · 엑셀 원클릭 통합 정산기</span>
+              <span class="win-pill">Windows 단일 EXE</span>
+            </div>
+            <div class="media-stage" data-demo-stage="excel">
+              <img
+                src="./assets/demos/excel-merge.gif"
+                alt="엑셀 원클릭 통합 정산기 시연 GIF"
+                class="demo-gif"
+                loading="eager"
+                data-fallback="excel"
+              >
+              <div class="media-fallback" id="fallback-excel" hidden>
+                <div class="mock-excel">
+                  <div class="mock-excel-top">
+                    <span>폴더 선택: 2026_12_거래처정산/ (파일 14개)</span>
+                    <span class="mock-done">통합 완료 · 1.8초</span>
+                  </div>
+                  <table class="mock-table">
+                    <thead>
+                      <tr><th>원본 파일</th><th>주문번호</th><th>금액</th><th>처리 상태</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>smartstore_1201.xlsx</td><td>ORD-8841</td><td>128,000원</td><td class="ok">통합됨</td></tr>
+                      <tr><td>coupang_1201.csv</td><td>ORD-8842</td><td>64,500원</td><td class="ok">통합됨</td></tr>
+                      <tr class="dup-row"><td>coupang_re_1201.csv</td><td>ORD-8842</td><td>64,500원</td><td class="warn">중복 자동 제거</td></tr>
+                      <tr><td>cafe24_1201.xlsx</td><td>ORD-8843</td><td>215,000원</td><td class="ok">통합됨</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <p class="prog-desc">지정 텍스트를 설정 속도로 자동 타이핑, 줄 단위 엔터 포함, 딜레이 설정</p>
-        <div class="prog-hotkeys">F10 시작 · F11 정지</div>
-      </div>
 
-      <div class="prog-card">
-        <div class="prog-top">
-          <span class="prog-icon">🎯</span>
-          <div>
-            <div class="prog-name">픽셀 감지 클리커</div>
-            <div class="prog-tags"><span class="ptag">로블록스</span><span class="ptag">게임 파밍</span></div>
+        <div class="showcase-body">
+          <p class="showcase-kicker">업무 자동화 · 설치 불필요 EXE</p>
+          <h3>엑셀 원클릭 통합 정산기</h3>
+          <p class="showcase-lead">
+            폴더 안에 흩어진 <code>.xlsx</code>, <code>.csv</code> 파일 수십 개를 버튼 한 번으로 합칩니다.
+            빈 행 정리와 기준 컬럼 중복 제거까지 끝낸 뒤, 통합 데이터와 취합 요약 시트로 바로 저장합니다.
+          </p>
+
+          <dl class="compare-list">
+            <div>
+              <dt>기존 방식</dt>
+              <dd>쇼핑몰·거래처별 엑셀을 하나씩 열어 복사·붙여넣기하고 중복 주문 수작업 확인</dd>
+            </div>
+            <div>
+              <dt>자동화 후</dt>
+              <dd>폴더만 고르고 실행 버튼 클릭, 10초 만에 정산 완료 파일 생성</dd>
+            </div>
+          </dl>
+
+          <ul class="plain-checks">
+            <li>파이썬이나 별도 프로그램 설치 없이 <code>FolderMerge.exe</code> 더블클릭 실행</li>
+            <li>한글 깨짐(UTF-8/BOM) 자동 처리 및 기준 열 중복 데이터 자동 정리</li>
+            <li>고객사 실무 양식에 맞춘 맞춤 필터·합계 시트 커스텀 제작 가능</li>
+          </ul>
+
+          <div class="showcase-actions">
+            <a href="./tools/csv-merge-preview/" target="_blank" rel="noopener" class="btn btn-primary">브라우저에서 CSV 통합 체험</a>
+            <a href="https://open.kakao.com/o/sscR9h0i" target="_blank" rel="noopener noreferrer" class="btn btn-text">카카오톡으로 맞춤 제작 문의</a>
           </div>
         </div>
-        <p class="prog-desc">화면 특정 색상 감지 시 자동 클릭, 색상 허용치·스캔 반경 조절, 로블록스 등 게임에 활용</p>
-        <div class="prog-hotkeys">F12 시작/정지</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 외주 제작 분야 (에디토리얼 2단 리스트) ─────────────── -->
+  <section class="services-section" id="services">
+    <div class="wrap split-layout">
+      <div class="split-sticky">
+        <h2>이런 반복 업무를<br>자동화해 드립니다</h2>
+        <p>
+          기획서가 없어도 괜찮습니다. 지금 손으로 반복하고 계신 화면이나 엑셀 파일을 보여주시면
+          가능 여부와 예상 일정, 비용을 군더더기 없이 안내드립니다.
+        </p>
+        <div class="work-flow-note">
+          <strong>보통 이렇게 진행합니다</strong>
+          <p>
+            현재 업무 방식과 예시 파일을 먼저 확인한 뒤, 완성 전에 핵심 기능이 돌아가는 시연 화면을 공유합니다.
+            수정을 거쳐 비개발자도 바로 실행할 수 있는 실행 파일과 사용 설명서로 전달해 드립니다.
+          </p>
+        </div>
       </div>
 
-    </div>
-    <div class="prog-dl-box">
-      <span class="prog-dl-icon">📦</span>
-      <div>
-        <div class="prog-dl-title">Python 3.10+ 필요 · 설치 방법</div>
-        <code class="prog-dl-code">pip install pyautogui pynput pillow</code>
+      <div class="ledger-list" id="service-ledger">
+        <div class="ledger-row">
+          <div class="ledger-main">
+            <h3>매물·가격·공고 실시간 감시 알림 봇</h3>
+            <p>중고 매물, 쇼핑몰 재고, 입찰·지원사업 공고 등 자주 확인해야 하는 웹 페이지를 24시간 감시해 원하는 조건의 새 글만 텔레그램·이메일·디스코드로 보냅니다.</p>
+          </div>
+          <div class="ledger-meta">
+            <span>24시간 클라우드 봇 / PC 실행파일</span>
+            <strong>기능별 협의</strong>
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div class="ledger-main">
+            <h3>엑셀·CSV 일괄 취합 &amp; 정산 자동화</h3>
+            <p>여러 채널에서 내려받은 주문서·매출 파일을 한 번에 합치고, 중복 행 제거·열 정리·거래처별 요약 시트 생성까지 버튼 한 번으로 끝냅니다.</p>
+          </div>
+          <div class="ledger-meta">
+            <span>Windows 단일 EXE 납품</span>
+            <strong>기능별 협의</strong>
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div class="ledger-main">
+            <h3>반복 콘텐츠·쇼츠 자동 생성 파이프라인</h3>
+            <p>주제만 입력하면 대본 생성, 음성 합성(TTS), 자막과 영상 렌더링, 규격 검증 및 예약 발행 대기열 정리까지 이어지는 제작 흐름을 구축합니다.</p>
+          </div>
+          <div class="ledger-meta">
+            <span>로컬 GUI / 서버 파이프라인</span>
+            <strong>기능별 협의</strong>
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div class="ledger-main">
+            <h3>수집 데이터 조회용 웹 대시보드 &amp; 사내 도구</h3>
+            <p>봇이 모은 데이터를 표·차트·필터로 확인하는 대시보드나, 팀에서 매일 쓰는 간단한 브라우저 기반 업무 유틸리티를 가볍게 만들어 드립니다.</p>
+          </div>
+          <div class="ledger-meta">
+            <span>정적 웹 / Python FastAPI</span>
+            <strong>기능별 협의</strong>
+          </div>
+        </div>
       </div>
-      <a href="https://github.com/dohyeon22" target="_blank" rel="noopener" class="btn btn-outline prog-dl-btn">GitHub →</a>
     </div>
-  </div>
-</section>
-── 보관 종료 ── -->
+  </section>
 
-<section class="section section-dark" id="contact">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">연락 · 외주 문의</h2>
-      <p class="section-sub">자동화 구축 의뢰, 협업, 기술 문의 모두 편하게 보내주세요</p>
-    </div>
-    <div class="contact-cards">
-      <!-- KMONG_PROFILE_URL 자리 표시자: 크몽 서비스 URL 등록 후 href 교체 -->
-      <a class="contact-card" href="#contact" id="kmong-cta-link" title="크몽 외주 문의 안내 (이메일로도 바로 문의 가능)" onclick="showToast('크몽 서비스 링크 연결 예정 — 이메일로도 바로 문의 가능합니다'); return false;">
-        <div class="contact-icon">💼</div>
-        <div class="contact-label">크몽 외주 · 자동화 제작 문의</div>
-        <div class="contact-value">kmong.com (링크 연결 예정)</div>
-      </a>
-      <button type="button" class="contact-card contact-btn" id="copy-email-btn">
-        <div class="contact-icon">✉️</div>
-        <div class="contact-label">이메일 (클릭하여 복사)</div>
-        <div class="contact-value" id="contact-email-txt">dohyeon2233@naver.com</div>
-      </button>
-      <a class="contact-card" href="https://github.com/dohyeon22" target="_blank" rel="noopener">
-        <div class="contact-icon">🐙</div>
-        <div class="contact-label">GitHub</div>
-        <div class="contact-value">github.com/dohyeon22</div>
-      </a>
-      <a class="contact-card" href="./demos/radar/" target="_blank" rel="noopener">
-        <div class="contact-icon">📊</div>
-        <div class="contact-label">실시간 감시 봇 라이브 데모</div>
-        <div class="contact-value">./demos/radar/ 바로 체험 →</div>
-      </a>
-    </div>
-  </div>
-</section>
+  <!-- ── 신뢰 섹션 (해커톤 Top 6 메인 강조 + 수료 내역 축소) ── -->
+  <section class="trust-section" id="trust">
+    <div class="wrap">
+      <div class="trust-layout">
+        <div class="award-spotlight">
+          <span class="award-label">주요 수상 경력</span>
+          <h2>정보보안 해커톤 Top 6 입상</h2>
+          <p class="award-copy">
+            업무 자동화 프로그램은 고객사의 계정, 거래처 엑셀, API 키처럼 민감한 정보를 직접 다룹니다.
+            정보보안 해커톤 실전 입상 경험과 24시간 Linux 서버 운영 경험을 바탕으로,
+            단순히 "돌아가기만 하는 코드"가 아니라 시크릿 유출 차단과 오류 복구까지 챙긴 안정적인 프로그램을 만듭니다.
+          </p>
+          <div class="builder-line">
+            <div>
+              <strong>도플로우 (DoFlow)</strong>
+              <span>정보보안 해커톤 Top 6 입상 · 설치 없는 원클릭 프로그램(.exe) &amp; 24시간 클라우드 봇 제작</span>
+            </div>
+          </div>
+        </div>
 
-<footer class="footer">
-  <div class="container">
-    <span class="nav-logo">20s<span class="accent">-build</span></span>
-    <p>© 2026 dohyeon22 (20s-build). AI로 만들고 AI 하네스로 운영합니다.</p>
-    <p class="footer-note" id="last-updated-note">최근 업데이트: 2026-11-28 · GitHub & 오라클 서버 하네스 자동 연동</p>
+        <aside class="trust-aside">
+          <div class="trust-block">
+            <h3>작업 시 지키는 원칙</h3>
+            <ul class="principle-list">
+              <li>코드와 배포 파일에 API 키·비밀번호를 절대 하드코딩하지 않습니다.</li>
+              <li>납품 전 실제 데이터 기준 예외 상황(빈 행, 한글 인코딩, 중복 요청)을 먼저 테스트합니다.</li>
+              <li>개발 환경 설치 없이 바로 실행하는 파일과 짧은 가이드를 함께 드립니다.</li>
+            </ul>
+          </div>
+
+          <div class="edu-footnote">
+            <h4>기타 교육 이수</h4>
+            <ul>
+              <li><span>에이전틱 AI 기초·중급 과정 이수</span><small>DACON Education · 2026.11</small></li>
+              <li><span>CTF 해커톤 사전 교육 (웹·시스템·포렌식 등 5개 분야)</span><small>DACON Education · 2026.11</small></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 추가 제작 사례 & 무료 웹 툴 (간결한 리스트) ───────── -->
+  <section class="more-section" id="more-work">
+    <div class="wrap">
+      <div class="section-head compact">
+        <h2>그 외 직접 만들어 운영하는 작업들</h2>
+        <p>포트폴리오용 장식이 아니라 실제로 가동하거나 바로 열어 써볼 수 있는 결과물만 남겼습니다.</p>
+      </div>
+
+      <div class="archive-list">
+        <div class="archive-row">
+          <div class="archive-info">
+            <h3>AI 쇼츠·콘텐츠 5단계 자동 생성 파이프라인</h3>
+            <p>주제 입력부터 대본, TTS 음성 합성, FFmpeg 영상·자막 렌더링, FFprobe 1080×1920 규격 자동 검증까지 무인 처리하는 콘텐츠 제작 시스템입니다.</p>
+          </div>
+          <div class="archive-right">
+            <span class="archive-tag">운영중 · Python · FFmpeg</span>
+          </div>
+        </div>
+
+        <div class="archive-row">
+          <div class="archive-info">
+            <h3>24시간 클라우드 원격 관제 시스템</h3>
+            <p>PC를 꺼두어도 자동화 봇이 멈추지 않도록 Linux 클라우드 서버에서 24시간 가동하고, 장애 발생 시 자동 복구·일일 백업·디스코드 상태 알림을 수행합니다.</p>
+          </div>
+          <div class="archive-right">
+            <span class="archive-tag">운영중 · Linux · FastAPI</span>
+          </div>
+        </div>
+
+        <div class="archive-row">
+          <div class="archive-info">
+            <h3>설치 없이 바로 쓰는 무료 웹 툴 14종</h3>
+            <p>CSV 2개 통합·중복 하이라이트 도구, QR코드 생성기, JSON 포맷터, 비밀번호 생성기 등 서버 전송 없이 브라우저 안에서 바로 동작하는 도구 모음입니다.</p>
+          </div>
+          <div class="archive-right">
+            <a href="./tools/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">무료 웹 툴 열기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 하단 연락처 & 크몽 외주 문의 (GitHub 카드 제거) ───── -->
+  <section class="contact-section" id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <h2>매일 손으로 하던 작업,<br>한 줄로 편하게 물어보세요</h2>
+          <p>
+            "매일 거래처 엑셀 10개를 합쳐야 한다", "특정 사이트에 원하는 조건의 글이 올라오면 바로 알고 싶다"처럼
+            상황만 알려주셔도 제작 가능 여부와 예상 비용을 바로 답변드립니다.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="https://open.kakao.com/o/sscR9h0i" target="_blank" rel="noopener noreferrer" class="btn btn-kakao btn-lg" id="kakao-main-btn">
+            카카오톡 1:1 빠른 문의
+          </a>
+          <div class="contact-sub-actions">
+            <!-- 크몽 링크 연결: script.js 상단 KMONG_URL에 실제 크몽 서비스 URL을 넣으세요 -->
+            <a href="#kmong-link-here" class="btn btn-accent-light" id="kmong-main-btn" data-kmong-link>
+              크몽에서 외주 문의하기
+            </a>
+            <a href="./demos/radar/" target="_blank" rel="noopener" class="btn btn-dark-outline">
+              매물 감시 데모 열기
+            </a>
+          </div>
+          <p class="contact-hint" id="kmong-hint"></p>
+          <p class="contact-email-note">
+            이메일 보조 문의: <button type="button" class="inline-copy-btn" id="copy-email-btn"><span id="contact-email-txt">dohyeon2233@naver.com</span></button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 개발자용 구조 설명 (맨 아래 접힘 섹션) ─────────────── -->
+  <section class="tech-notes-section" id="tech-details">
+    <div class="wrap">
+      <details class="tech-accordion">
+        <summary>
+          <span>개발·운영 기술 구조 자세히 보기 (MCP · AI 하네스 · Oracle Cloud)</span>
+          <span class="summary-toggle" aria-hidden="true">펼치기</span>
+        </summary>
+        <div class="tech-accordion-body">
+          <p class="tech-intro">
+            비개발자 의뢰인께는 필요한 결과물만 깔끔하게 전달드리며, 기술적인 운영 구조가 궁금한 분을 위해
+            현재 실서비스에 적용 중인 백엔드·에이전트·보안 구성을 정리해 두었습니다.
+          </p>
+
+          <div class="tech-columns">
+            <div class="tech-col">
+              <h4>Oracle Cloud 24시간 무인 서버</h4>
+              <p>Ubuntu ARM64 환경에 Nginx 리버스 프록시, Let's Encrypt HTTPS, FastAPI, systemd 자동 재시작과 매일 04:00 SQLite 스냅샷 백업을 구성해 PC를 꺼도 봇이 중단되지 않습니다.</p>
+            </div>
+            <div class="tech-col">
+              <h4>표준 도구 연결 (MCP) &amp; 원격 관제</h4>
+              <p>GitHub, Notion, WordPress 등 외부 앱을 표준 규격(MCP)으로 연결하고, Discord 게이트웨이와 FTS5 문맥 검색(RAG)을 결합해 원격으로 작업 상태를 제어합니다.</p>
+            </div>
+            <div class="tech-col">
+              <h4>AI 하네스 &amp; Secret Guard 보안</h4>
+              <p>모델 외부에서 429 한도 초과 자동 전환, 비용 상한 잠금, 중복 실행 방지, 배포 전 Secret Guard 시크릿 스캔을 강제해 예기치 않은 과금과 정보 유출을 막습니다.</p>
+            </div>
+          </div>
+
+          <div class="tech-stack-line" id="tech-stack-list">
+            <span>Python</span>
+            <span>Playwright</span>
+            <span>FastAPI</span>
+            <span>SQLite · FTS5</span>
+            <span>PyInstaller (.exe)</span>
+            <span>openpyxl</span>
+            <span>FFmpeg · FFprobe</span>
+            <span>Oracle Cloud (ARM64)</span>
+            <span>Nginx · systemd</span>
+            <span>MCP</span>
+            <span>Secret Guard</span>
+            <span>Telegram · Discord Bot</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>도플로우 (DoFlow)</span>
+    <span id="last-updated-note">반복 업무의 흐름을 원클릭으로 바꾸는 실무 자동화 · 모니터링 봇 스튜디오</span>
   </div>
 </footer>
 
-<div class="modal-backdrop" id="admin-modal" aria-hidden="true">
-  <div class="modal">
-    <div class="modal-header">
-      <div>
-        <h3>⚙ 포트폴리오 관리 & 원클릭 등록</h3>
-        <p class="modal-sub">여기서 추가한 항목은 즉시 미리보기되며 JSON 다운로드 또는 GitHub에 바로 반영할 수 있습니다.</p>
-      </div>
-      <button type="button" class="modal-close" id="close-admin-btn">✕</button>
-    </div>
-
-    <div class="modal-body">
-      <div class="admin-grid">
-        <form id="add-project-form" class="admin-form">
-          <h4>새 프로젝트 추가</h4>
-          <label>프로젝트명 *
-            <input type="text" id="f-title" required placeholder="예: 네이버 스마트스토어 상품 자동 등록기">
-          </label>
-          <div class="form-row">
-            <label>카테고리
-              <select id="f-category">
-                <option value="블로그자동화">블로그자동화</option>
-                <option value="유튜브자동화">유튜브자동화</option>
-                <option value="AI시스템">AI시스템</option>
-                <option value="웹서비스">웹서비스</option>
-              </select>
-            </label>
-            <label>상태
-              <select id="f-status">
-                <option value="완성">완성</option>
-                <option value="운영중">운영중</option>
-                <option value="개발중">개발중</option>
-              </select>
-            </label>
-          </div>
-          <label>한 줄 요약 / 설명 *
-            <textarea id="f-desc" rows="3" required placeholder="무엇을 자동화하고 어떤 효과가 있는지 적어주세요."></textarea>
-          </label>
-          <label>핵심 기능/성과 (쉼표 또는 줄바꿈으로 구분)
-            <textarea id="f-highlights" rows="2" placeholder="하루 100건 자동 수집, 크레딧 비용 90% 절감"></textarea>
-          </label>
-          <div class="form-row">
-            <label>사용 기술 (쉼표 구분)
-              <input type="text" id="f-tech" placeholder="Python, Playwright, Gemini API">
-            </label>
-            <label>제작자 / AI
-              <input type="text" id="f-creator" value="본인 + AI">
-            </label>
-          </div>
-          <div class="form-row">
-            <label>결과/데모 링크 (선택)
-              <input type="url" id="f-demo" placeholder="https://...">
-            </label>
-            <label>핵심 지표 배지 (선택)
-              <input type="text" id="f-metric" placeholder="예: 일 방문자 2,000+">
-            </label>
-          </div>
-          <button type="submit" class="btn btn-primary full-width">+ 포트폴리오에 즉시 추가</button>
-        </form>
-
-        <div class="admin-side">
-          <h4>저장 · AI 연동 · GitHub 반영</h4>
-          <p class="side-help">브라우저에서 추가한 목록은 이 PC에 임시 저장됩니다. 영구 반영하려면 아래 버튼을 쓰세요.</p>
-          <div class="admin-actions">
-            <button type="button" class="btn btn-outline full-width" id="export-json-btn">⬇ projects.json 다운로드</button>
-            <button type="button" class="btn btn-outline full-width" id="export-datajs-btn">⬇ data.js 다운로드</button>
-            <button type="button" class="btn btn-outline full-width" id="copy-ai-prompt-btn">🤖 다른 AI용 자동등록 명령 복사</button>
-            <button type="button" class="btn btn-ghost full-width" id="reset-local-btn">↺ 기본(원본) 데이터로 되돌리기</button>
-          </div>
-
-          <div class="gh-push-box">
-            <h5>🐙 GitHub Pages 바로 푸시 (선택)</h5>
-            <p class="side-help">GitHub 토큰(Personal Access Token)을 입력하면 <code>dohyeon22/dohyeon22.github.io</code>에 즉시 커밋됩니다.</p>
-            <input type="password" id="gh-pat-input" placeholder="ghp_... 토큰 입력">
-            <button type="button" class="btn btn-primary full-width" id="push-github-btn">🚀 GitHub Pages에 즉시 배포</button>
-            <div id="admin-status-msg" class="admin-status"></div>
-          </div>
-
-          <div class="admin-list-box">
-            <h5>등록된 프로젝트 (<span id="admin-count">0</span>)</h5>
-            <ul id="admin-project-list"></ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<!-- 스크린샷 미리보기 모달 -->
-<div class="modal-backdrop" id="shot-modal" aria-hidden="true" role="dialog" aria-modal="true">
-  <div class="modal shot-modal-box">
-    <div class="modal-header">
-      <div>
-        <h3>📸 작업 미리보기</h3>
-        <div class="modal-sub" id="shot-modal-title"></div>
-      </div>
-      <button type="button" class="modal-close" id="shot-modal-close" aria-label="닫기">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="shot-grid" id="shot-grid"></div>
-    </div>
-  </div>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
 <script src="script.js"></script>

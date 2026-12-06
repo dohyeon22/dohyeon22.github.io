@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔧 JSON 포맷터 | 20s-build tools</title>
+<title>🔧 JSON 포맷터 | 도플로우 (DoFlow) tools</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
 <style>
@@ -45,7 +45,7 @@ textarea::placeholder{color:var(--text2)}
 <body>
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">20s<span class="accent">-build</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ JSON 포맷터</span></a>
+    <a href="index.html" class="nav-logo">도플로우 <span class="accent">DoFlow</span> <span style="color:var(--text2);font-size:.8rem;font-weight:400">/ JSON 포맷터</span></a>
     <a href="index.html" class="back-btn">← 툴 목록</a>
   </div>
 </nav>
@@ -66,7 +66,7 @@ textarea::placeholder{color:var(--text2)}
 
   <div class="pane">
     <div class="pane-hdr"><span>INPUT</span></div>
-    <textarea id="inp" placeholder='{"name":"20s-build","tools":13,"active":true}' oninput="onInput(this.value)" spellcheck="false"></textarea>
+    <textarea id="inp" placeholder='{"name":"도플로우 (DoFlow)","tools":13,"active":true}' oninput="onInput(this.value)" spellcheck="false"></textarea>
   </div>
 
   <div class="pane">
@@ -88,7 +88,7 @@ function render(s){const el=document.getElementById('out');if(!s){el.innerHTML='
 function setSt(m,c){const el=document.getElementById('st');el.textContent=m;el.className='status '+c}
 function cpOut(){const t=document.getElementById('out').textContent;if(t)navigator.clipboard.writeText(t).then(()=>setSt('✓ 복사됨','ok'))}
 
-document.getElementById('inp').value='{"name":"20s-build","tools":["JSON포맷터","비밀번호생성기","뽀모도로"],"year":2026,"active":true,"links":{"portfolio":"https://dohyeon22.github.io/portfolio/"}}';
+document.getElementById('inp').value='{"name":"도플로우 (DoFlow)","tools":["JSON포맷터","비밀번호생성기","뽀모도로"],"year":2026,"active":true,"links":{"portfolio":"https://dohyeon22.github.io/portfolio/"}}';
 fmt();
 </script>
 </body>
